@@ -26,17 +26,15 @@ views:
         # The filter card will filter entities for their state
       - type: entity-filter
         entities:
-           - device_tracker.daniel_phone
-           - device_tracker.hhaim_phone
-           - device_tracker.nitay_phone
-           - device_tracker.nitay_pc
-           - device_tracker.rivi_phone
-           - device_tracker.sony_ps
-           - device_tracker.tv
-           - device_tracker.tv_wifi
-           - device_tracker.daniel_phone1
-           - device_tracker.daniel_phone2
-           - variable.tracker_neta
+          - device_tracker.person_daniel
+          - device_tracker.person_hhaim
+          - device_tracker.person_neta
+          - device_tracker.person_nitay
+          - device_tracker.person_rivi
+          - device_tracker.person_nicho
+          - device_tracker.monitor_dev_tvliving
+          - device_tracker.person_household
+          - variable.tracker_neta
 
         state_filter:
           - 'home'
@@ -102,23 +100,7 @@ views:
           - entity: switch.garage
             name: Garage
             icon: mdi:garage
-
-      - type: entity-filter
-        entities:
-          - device_tracker.cam1
-          - device_tracker.cam2
-          - device_tracker.cam3
-          - device_tracker.cam4
-          - device_tracker.cam5
-          - device_tracker.alarm
-          - device_tracker.solaredge
-
-        state_filter:
-          - 'not_home'
-        card:
-          type: glance
-          title: Camera issues
-
+    
       - type: glance
         entities:
           - entity: sensor.se_energy_cur
