@@ -6,61 +6,6 @@ input_boolean:
     name: neta_at_home
 
 
-device_tracker:
-   #- platform: ping
-   #  interval_seconds: 60
-   #  consider_home: 400
-   #  hosts:
-   #    tv           : tv.hhaim.home
-     
-
-     # huawei_ws7200  can scan all the network using arp/ipv6 so there is no need the others 
-   - platform: huawei_ws7200  
-     interval_seconds: 20
-     consider_home: 400
-     host: 10.0.0.145
-     username: !secret ap_user3
-     password: !secret ap_password3
-     firmware: ws7200
-     zname: work
-
-     # huawei_ws7200  can scan all the network using arp/ipv6 so there is no need the others 
-   - platform: huawei_ws7200  
-     interval_seconds: 20
-     consider_home: 400
-     host: 10.0.0.146
-     username: !secret ap_user3
-     password: !secret ap_password3
-     firmware: ws7200
-     zname: tv
-
-     # huawei_ws7200  can scan all the network using arp/ipv6 so there is no need the others 
-   - platform: huawei_ws7200  
-     interval_seconds: 20
-     consider_home: 400
-     host: 10.0.0.147
-     username: !secret ap_user3
-     password: !secret ap_password3
-     firmware: ws7200
-     zname: k1
-
-   - platform: huawei_ws7200  
-     interval_seconds: 20
-     consider_home: 400
-     host: 10.0.0.148
-     username: !secret ap_user3
-     password: !secret ap_password3
-     firmware: ws7200
-     zname: washing
-
-   - platform: luci  
-     interval_seconds: 20
-     consider_home: 400
-     host: 10.0.0.138
-     username: !secret ap_user4
-     password: !secret ap_password4
-
-
 #dummy 
 variable:
       tracker_neta: 
@@ -71,22 +16,11 @@ variable:
            unit_of_measurement: ""
            icon: mdi:human-child 
 
-
 group: 
 
   device_tracker:
     name: Tracker
     entities:
-       - device_tracker.daniel_phone
-       - device_tracker.hhaim_phone
-       - device_tracker.nitay_phone
-       - device_tracker.nitay_pc
-       - device_tracker.rivi_phone
-       - device_tracker.sony_ps
-       - device_tracker.tv
-       - device_tracker.tv_wifi
-       - device_tracker.daniel_phone1
-       - device_tracker.daniel_phone2
        - variable.tracker_neta
 
 
