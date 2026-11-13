@@ -43,6 +43,7 @@ services:
     - ALLOWEDIPS=10.13.13.0/24,10.0.0.0/24
     ports:
     - "51820:51820/udp"
+    - "8787:8080/tcp"
     volumes:
     - ./cfg/wireguard:/config
     - /lib/modules:/lib/modules:ro
@@ -77,7 +78,32 @@ services:
     - ./cfg/dnscrypt-proxy:/etc/dnscrypt-proxy
     network_mode: host  
 
-         
+  wg-track:
+    image: "${WG_TRACK_IMAGE}"
+    network_mode: "service:wireguard"
+    depends_on:
+      wireguard:
+        condition: service_started
+        restart: true
+    user: "0:0"
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN]
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      WG_SIM: "0"
+      TZ: ${TZ}
+    volumes:
+      - ./cfg/wg-track-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health/live"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+
 
 #network_mode: service:wireguard
 #    networks:
