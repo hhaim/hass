@@ -1,0 +1,227 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configurazione Modbus SolarEdge",
+        "menu_options": {
+          "scan_fast": "Scansione rapida degli inverter",
+          "scan_full": "Scansione completa degli inverter",
+          "manual_list": "Configurazione manuale"
+        },
+        "menu_option_descriptions": {
+          "scan_fast": "Scansione dei primi 32 ID dispositivo Modbus (1-32)",
+          "scan_full": "Scansione di tutti gli ID dispositivo Modbus (1-247)",
+          "manual_list": "Inserisci manualmente un elenco di ID dispositivo inverter"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Inverter SolarEdge rilevato",
+        "description": "È stato trovato un gateway SolarEdge Modbus/TCP a {host}:{port}. Configurarlo ora?",
+        "data": {
+          "name": "Prefisso sensore"
+        },
+        "data_description": {
+          "name": "Aggiunto all'inizio del nome di ogni dispositivo, seguito dal dispositivo, ad esempio I1 per l'inverter 1. Gli ID delle entità vengono creati da questi nomi."
+        }
+      },
+      "manual": {
+        "title": "Configurazione Modbus manuale",
+        "data": {
+          "name": "Prefisso sensore",
+          "host": "Indirizzo IP dell'inverter",
+          "port": "Porta Modbus/TCP",
+          "device_list": "Elenco ID dispositivi inverter",
+          "bypass_device_check": "Salta la convalida dell'ID dispositivo"
+        },
+        "data_description": {
+          "name": "Aggiunto all'inizio del nome di ogni dispositivo, seguito dal dispositivo, ad esempio I1 per l'inverter 1. Gli ID delle entità vengono creati da questi nomi.",
+          "host": "Indirizzo IP o nome host dell'inverter con Modbus/TCP abilitato. Con più inverter, usa l'inverter leader.",
+          "port": "Porta Modbus/TCP impostata sull'inverter. Il valore predefinito di SolarEdge è 1502.",
+          "device_list": "ID dispositivo Modbus dei tuoi inverter. Usa un elenco (1,3,10), un intervallo (1-4) o entrambi (1-3,5,10). Un singolo inverter usa normalmente 1.",
+          "bypass_device_check": "Aggiungi l'elenco degli ID dispositivo senza verificare che ciascun ID risponda come inverter SolarEdge. Usa questa opzione solo se il controllo fallisce per un dispositivo che sai essere corretto, ad esempio uno offline durante la configurazione."
+        }
+      },
+      "scan_ask_host": {
+        "title": "Cerca inverter SolarEdge",
+        "data": {
+          "name": "Prefisso sensore",
+          "host": "Indirizzo IP dell'inverter",
+          "port": "Porta Modbus/TCP"
+        },
+        "data_description": {
+          "name": "Aggiunto all'inizio del nome di ogni dispositivo, seguito dal dispositivo, ad esempio I1 per l'inverter 1. Gli ID delle entità vengono creati da questi nomi.",
+          "host": "Indirizzo IP o nome host dell'inverter con Modbus/TCP abilitato. Con più inverter, usa l'inverter leader.",
+          "port": "Porta Modbus/TCP impostata sull'inverter. Il valore predefinito di SolarEdge è 1502."
+        }
+      },
+      "scan_complete": {
+        "title": "Scansione completata"
+      },
+      "features_info": {
+        "title": "Batterie e controlli non sono ancora abilitati",
+        "description": "Per impostazione predefinita, sono abilitate solo le funzionalità ufficialmente documentate da SolarEdge: inverter, inverter Synergy e contatori.\n\nIl monitoraggio della batteria e tutte le funzionalità di controllo in lettura/scrittura (controllo della batteria, controllo del limite del sito) si basano su documentazione non pubblicata da SolarEdge. Queste funzionalità sono disabilitate per impostazione predefinita e devono essere attivate separatamente dalle opzioni di configurazione dell'integrazione dopo l'aggiunta di questo hub.\n\nNon tutti gli inverter supportano queste funzionalità tramite Modbus. Potrebbe essere necessario contattare l'assistenza SolarEdge per far abilitare l'accesso a batteria e controlli sul proprio impianto."
+      },
+      "reconfigure": {
+        "title": "Configurazione Modbus SolarEdge",
+        "data": {
+          "host": "Indirizzo IP dell'inverter",
+          "port": "Porta Modbus/TCP",
+          "device_list": "Elenco ID dispositivi inverter"
+        },
+        "data_description": {
+          "host": "Indirizzo IP o nome host dell'inverter con Modbus/TCP abilitato. Con più inverter, usa l'inverter leader.",
+          "port": "Porta Modbus/TCP impostata sull'inverter. Il valore predefinito di SolarEdge è 1502.",
+          "device_list": "ID dispositivo Modbus dei tuoi inverter. Usa un elenco (1,3,10), un intervallo (1-4) o entrambi (1-3,5,10). Un singolo inverter usa normalmente 1."
+        }
+      }
+    },
+    "error": {
+      "already_configured": "Il dispositivo è già configurato!",
+      "invalid_device_id": "L'ID del dispositivo deve essere compreso tra 1 e 247.",
+      "invalid_inverter_count": "Deve essere compreso tra 1 e 32 inverter.",
+      "invalid_host": "Indirizzo IP non valido.",
+      "invalid_tcp_port": "L'intervallo di porte valido è compreso tra 1 e 65535.",
+      "invalid_range_format": "L'immissione sembra un intervallo ma è consentito solo un '-' per intervallo.",
+      "invalid_range_lte": "L'ID iniziale in un intervallo deve essere inferiore o uguale all'ID finale.",
+      "empty_device_id": "L'elenco ID contiene un valore vuoto o non definito.",
+      "scan_failed": "Scansione degli inverter non riuscita. Verificare la connessione e riprovare."
+    },
+    "abort": {
+      "already_configured": "L'host e la porta sono già configurati in un altro hub.",
+      "cannot_connect": "Impossibile connettersi al dispositivo rilevato.",
+      "reconfigure_successful": "La riconfigurazione ha avuto successo"
+    },
+    "progress": {
+      "scanning_for_inverters": "Ricerca degli inverter SolarEdge in corso..."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opzioni Modbus SolarEdge",
+        "data": {
+          "scan_interval": "Frequenza di polling (secondi)",
+          "close_after_polling": "Chiudi la connessione dopo il polling",
+          "detect_meters": "Misuratori di rilevamento automatico",
+          "detect_batteries": "Rilevamento automatico delle batterie",
+          "detect_extras": "Rileva automaticamente entità aggiuntive",
+          "advanced_power_control": "Opzioni di controllo della potenza",
+          "request_timeout": "Timeout richiesta Modbus (secondi)",
+          "sleep_after_write": "Ritardo comando inverter (secondi)"
+        },
+        "data_description": {
+          "scan_interval": "Ogni quanto, in secondi, leggere i dati dagli inverter.",
+          "close_after_polling": "Chiude la connessione Modbus/TCP dopo ogni interrogazione riuscita. Attivalo se anche qualcos'altro si connette all'inverter, perché accetta una sola connessione alla volta.",
+          "detect_meters": "Cerca i contatori collegati a ciascun inverter all'avvio dell'integrazione.",
+          "detect_batteries": "Cerca le batterie collegate a ciascun inverter all'avvio dell'integrazione. Il supporto delle batterie usa registri che SolarEdge non documenta ufficialmente.",
+          "detect_extras": "Verifica se ciascun inverter supporta Global Dynamic Power Control e Advanced Power Control e aggiunge le relative entità se trovate.",
+          "advanced_power_control": "Mostra poi il passaggio Opzioni di controllo della potenza per attivare o disattivare il controllo dell'accumulo e il controllo del limite del sito.",
+          "request_timeout": "Quanto tempo, in secondi, attendere una risposta a ogni richiesta Modbus.",
+          "sleep_after_write": "Secondi di attesa tra le richieste a un inverter dopo che gli è stato scritto un comando. Alcuni inverter hanno bisogno di tempo per elaborare un comando prima di rispondere di nuovo. 0 lo disattiva."
+        }
+      },
+      "adv_pwr_ctl": {
+        "title": "Opzioni di controllo della potenza",
+        "data": {
+          "adv_storage_control": "Abilita il controllo dell'archiviazione",
+          "adv_site_limit_control": "Abilita il controllo dei limiti del sito"
+        },
+        "data_description": {
+          "adv_storage_control": "Aggiunge entità che modificano le impostazioni di controllo dell'accumulo della batteria sull'inverter.",
+          "adv_site_limit_control": "Aggiunge entità che modificano i limiti di esportazione e produzione del sito sull'inverter."
+        },
+        "description": "Avvertenza: queste opzioni possono violare i contratti dei servizi pubblici, alterare la fatturazione dei servizi pubblici, potrebbero richiedere apparecchiature speciali e sovrascrivere la fornitura da parte di SolarEdge o dell'installatore. Utilizzare a proprio rischio! I parametri regolabili nei registri Modbus sono destinati alla memorizzazione a lungo termine. Modifiche periodiche potrebbero danneggiare la memoria flash."
+      },
+      "battery_options": {
+        "title": "Opzioni batteria",
+        "data": {
+          "allow_battery_energy_reset": "Consenti il ripristino dell'energia della batteria",
+          "battery_energy_reset_cycles": "Cicli di aggiornamento per ripristinare l'energia della batteria",
+          "battery_rating_adjust": "Regolazione della potenza della batteria (percentuale)"
+        },
+        "data_description": {
+          "allow_battery_energy_reset": "Alcune batterie riportano totali di energia che diminuiscono o si azzerano. Se disattivato, un valore inferiore viene ignorato e viene mantenuto l'ultimo valore. Se attivato, il valore inferiore viene accettato.",
+          "battery_energy_reset_cycles": "Numero di interrogazioni consecutive in cui deve essere visto un valore di energia della batteria inferiore prima che venga accettato. Usato solo quando Consenti l'azzeramento dell'energia della batteria è attivo.",
+          "battery_rating_adjust": "Percentuale oltre l'energia nominale della batteria che la sua energia disponibile può raggiungere prima che il valore sia considerato non valido. Usalo se la tua batteria riporta più della sua capacità nominale."
+        }
+      }
+    },
+    "error": {
+      "invalid_scan_interval": "L'intervallo valido è compreso tra 1 e 86400 secondi.",
+      "invalid_request_timeout": "L'intervallo valido è compreso tra 1 e 60 secondi.",
+      "invalid_sleep_interval": "L'intervallo valido è compreso tra 0 e 60 secondi.",
+      "invalid_percent": "L'intervallo valido è compreso tra 0 e 100%."
+    }
+  },
+  "issues": {
+    "check_configuration": {
+      "title": "Controllare la configurazione Modbus",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Controllare la configurazione Modbus",
+            "description": "Si è verificato un errore durante il tentativo di aprire una connessione Modbus/TCP.\n\nPer favore conferma la tua configurazione",
+            "data": {
+              "host": "Indirizzo IP dell'inverter",
+              "port": "Porta Modbus/TCP",
+              "device_list": "Elenco ID dispositivi inverter"
+            },
+            "data_description": {
+              "host": "Indirizzo IP o nome host dell'inverter con Modbus/TCP abilitato. Con più inverter, usa l'inverter leader.",
+              "port": "Porta Modbus/TCP impostata sull'inverter. Il valore predefinito di SolarEdge è 1502.",
+              "device_list": "ID dispositivo Modbus dei tuoi inverter. Usa un elenco (1,3,10), un intervallo (1-4) o entrambi (1-3,5,10). Un singolo inverter usa normalmente 1."
+            }
+          }
+        },
+        "error": {
+          "invalid_device_id": "L'ID del dispositivo deve essere compreso tra 1 e 247.",
+          "invalid_inverter_count": "Deve essere compreso tra 1 e 32 inverter.",
+          "invalid_host": "Indirizzo IP non valido.",
+          "invalid_tcp_port": "L'intervallo di porte valido è compreso tra 1 e 65535.",
+          "invalid_range_format": "L'immissione sembra un intervallo ma è consentito solo un '-' per intervallo.",
+          "invalid_range_lte": "L'ID iniziale in un intervallo deve essere inferiore o uguale all'ID finale.",
+          "empty_device_id": "L'elenco ID contiene un valore vuoto o non definito.",
+          "already_configured": "L'host e la porta sono già configurati in un altro hub."
+        }
+      }
+    },
+    "setup_inverter_id_failed": {
+      "title": "ID dispositivo inverter non valido",
+      "description": "L'ID dispositivo inverter {device_id} su {host} non risponde o non è un inverter SolarEdge valido. È stato ignorato. Se il dispositivo è stato sostituito o il suo ID è cambiato, aggiorna l'elenco degli ID dispositivo inverter nella configurazione dell'hub. Altrimenti controlla il dispositivo e la connessione Modbus/TCP."
+    },
+    "setup_timed_out": {
+      "title": "Timeout della configurazione",
+      "description": "La configurazione dell'hub su {host} non è terminata entro {timeout} secondi. Era in attesa dell'ID dispositivo {device_id}. Controlla il dispositivo e la connessione Modbus/TCP. Se il dispositivo è stato rimosso o il suo ID è cambiato, aggiorna l'elenco degli ID dispositivo inverter nella configurazione dell'hub. Il registro di Home Assistant mostra il passaggio su cui la configurazione era in attesa."
+    },
+    "detect_timeout_gpc": {
+      "title": "Timeout di controllo della potenza dinamica globale (Inverter {device_id})",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Timeout di controllo della potenza dinamica globale",
+            "description": "L'ID dispositivo inverter {device_id} su {host} non ha risposto dopo diversi tentativi durante la lettura dei dati per i controlli di potenza dinamica globali. Queste entità non saranno disponibili finché il problema non sarà risolto.\n\nConferma per tentare nuovamente il rilevamento di questa funzione al prossimo polling. Disabilita l'opzione di rilevamento automatico delle entità aggiuntive se l'inverter ha problemi a leggere questi sensori."
+          }
+        }
+      }
+    },
+    "detect_timeout_apc": {
+      "title": "Timeout di controllo della potenza avanzata (Inverter {device_id})",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Timeout di controllo della potenza avanzata",
+            "description": "L'ID dispositivo inverter {device_id} su {host} non ha risposto dopo diversi tentativi durante la lettura dei dati per i controlli di potenza avanzati. Queste entità non saranno disponibili finché il problema non sarà risolto.\n\nConferma per tentare nuovamente il rilevamento di questa funzione al prossimo polling. Disabilita l'opzione di rilevamento automatico delle entità aggiuntive se l'inverter ha problemi a leggere questi sensori."
+          }
+        }
+      }
+    },
+    "deprecated_yaml_modbus": {
+      "title": "Configurazione YAML Modbus non più supportata",
+      "description": "La sezione `modbus` sotto `solaredge_modbus_multi` in `configuration.yaml` non è più supportata e viene ignorata. Rimuovila dalla tua configurazione YAML."
+    },
+    "deprecated_keep_modbus_open": {
+      "title": "Opzione \"Mantieni aperta la connessione Modbus\" sostituita",
+      "description": "L'opzione \"Mantieni aperta la connessione Modbus\" è stata sostituita da \"Chiudi la connessione dopo il polling\" nella configurazione di questa integrazione. Controlla la nuova opzione se hai bisogno dello stesso comportamento."
+    }
+  }
+}

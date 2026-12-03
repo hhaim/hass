@@ -103,10 +103,12 @@ views:
     
       - type: glance
         entities:
-          - entity: sensor.se_energy_cur
-          - entity: sensor.se_energy_day
-          - entity: sensor.se_energy_month
-          - entity: sensor.se_energy_year
+          - entity: sensor.solaredge_i1_ac_energy
+            name: Lifetime production
+          - entity: sensor.solaredge_i1_ac_power
+            name: Current power
+          - entity: sensor.solaredge_i1_status
+            name: Inverter status
           - entity: sensor.input_eng_total
             name: total
             icon: mdi:transmission-tower
