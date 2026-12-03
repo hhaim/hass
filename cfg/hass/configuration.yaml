@@ -162,27 +162,6 @@ notify:
 recorder:
   purge_keep_days: 20
   db_url: !secret recorder_db_url
-  exclude:
-    domains:
-      - device_tracker
-    entities:
-      - group.room0
-      - switch.door_lamp0
-      - switch.garden_lamp0
-      - switch.ac3
-  include:
-    entities:
-      - device_tracker.hhaim_phone
-      - device_tracker.daniel_phone
-      - device_tracker.nitay_phone
-      - device_tracker.nitay_pc
-      - device_tracker.rivi_phone
-      - device_tracker.sony_ps
-      - device_tracker.tv
-      - device_tracker.tv_wifi
-      - device_tracker.daniel_phone1
-      - device_tracker.daniel_phone2
-      - variable.tracker_neta
 
 
 #xiaomi_aqara:
@@ -196,28 +175,12 @@ hebcal:
 
 system_health:
 
-
 influxdb:
   host: !secret local_host
   port: 8428
   username: !secret influx_user
   password: !secret influx_password
   database: hass_db
-  exclude:
-    domains:
-      #- binary_sensor
-      - device_tracker
-    entities:
-      - switch.door_lamp0
-      - switch.garden_lamp0
-      - group.room0
-      - switch.ac3
-  
-  include:
-    entities:
-      - binary_sensor.google
-      - binary_sensor.home
-      - binary_sensor.cloudflare
 
 prometheus:
   namespace: hass
@@ -225,19 +188,29 @@ prometheus:
     include_domains:
       - sensor
 
-# Example configuration.yaml entry for template platform
-sensor:
+template:
+  - sensor:
+      - name: SolarEdge Current Power
+        default_entity_id: sensor.se_energy_cur
+        device_class: power
+        state_class: measurement
+        unit_of_measurement: kW
+        availability: "{{ is_number(states('sensor.solaredge_i1_ac_power')) }}"
+        state: "{{ (states('sensor.solaredge_i1_ac_power') | float(0) / 1000) | round(0) }}"
 
-  - platform: template
-    sensors:
-      se_energy_year:
-        value_template: "{{ (states('sensor.solaredge_energy_this_year') | float / 1000) | round(0) }}"
-      se_energy_month:
-        value_template: "{{ (states('sensor.solaredge_energy_this_month') | float / 1000) | round(0) }}"
-      se_energy_day:
-        value_template: "{{ (states('sensor.solaredge_energy_today') | float / 1000) | round(0) }}"
-      se_energy_cur:
-        value_template: "{{ (states('sensor.solaredge_current_power') | float / 1000) | round(0) }}"
+utility_meter:
+  se_energy_day:
+    source: sensor.solaredge_i1_ac_energy
+    cycle: daily
+    periodically_resetting: false
+  se_energy_month:
+    source: sensor.solaredge_i1_ac_energy
+    cycle: monthly
+    periodically_resetting: false
+  se_energy_year:
+    source: sensor.solaredge_i1_ac_energy
+    cycle: yearly
+    periodically_resetting: false
        
 lovelace:
   ## put here

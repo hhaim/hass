@@ -93,20 +93,21 @@ services:
     environment:
       TZ: ${TZ}
 
-  appdaemon:
-      container_name: appdaemon
-      #4.1.0 4.5.11
-      image: acockburn/appdaemon:4.5.12
-      #3.0.5
-      #user: "${UID}:${GID}"
-      depends_on:
-       - homeassistant
-      volumes:
-        - /etc/localtime:/etc/localtime:ro
-        - ./cfg/hass:/conf
-      restart: always
-      environment:
-        TZ: ${TZ}      
+  # moved to appdgo 
+  #appdaemon:
+  #    container_name: appdaemon
+  #    #4.1.0 4.5.11
+  #    image: acockburn/appdaemon:4.5.12
+  #    #3.0.5
+  #    #user: "${UID}:${GID}"
+  #    depends_on:
+  #     - homeassistant
+  #    volumes:
+  #      - /etc/localtime:/etc/localtime:ro
+  #      - ./cfg/hass:/conf
+  #    restart: always
+  #    environment:
+  #      TZ: ${TZ}      
 
   #tasmotaadmin:
   #    container_name: tasmotaadmin
@@ -295,8 +296,26 @@ services:
       PAGEFIRE_LOG_LEVEL: "info"
     restart: unless-stopped
 
+  appdgo:
+    image: "${APPDGO_IMAGE}"
+    platform: linux/amd64
+    restart: unless-stopped
+    ports:
+      - 8084:8080
+    environment:
+      APPDGO_ADMIN_PASSWORD: "${APPDGO_ADMIN_PASSWORD:?Set APPDGO_ADMIN_PASSWORD in .env}"
+    volumes:
+      - appdgo-db:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/healthz"]
+      interval: 60s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
 
 volumes:
+  appdgo-db:
   hass_nas_20:
     driver: local
     driver_opts:

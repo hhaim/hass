@@ -127,13 +127,13 @@ avr_wakeuup:
   class: AutoTurnAVR130
 
 
-doorbell_button:
-  module: heat_app
-  class: HomeButtonClick
+#doorbell_button:
+#  module: heat_app
+#  class: HomeButtonClick
 
-room0_button:
-  module: heat_app
-  class: Room0ButtonClick
+#room0_button:
+#  module: heat_app
+#  class: Room0ButtonClick
 
 # watchdog 
 boiler_timer_off:
@@ -150,18 +150,18 @@ cam6_timer_off:
   input_time:  input_number.boiler_timer_time
   switchs : [switch.cam6on]
 
-boiler_automation:
-  module: heat_app
-  class: CBoilerAutomation
-  switch: switch.b0
-  temp: sensor.btemp0
-  input_automation: input_boolean.boiler_auto_enable
-  input_temp_min:   input_number.boiler_temp_min
-  input_temp_max:   input_number.boiler_temp_max
-  sensor_eff_power: variable.boiler_eff_power0
-  sensor_eff_solar:  variable.boiler_eff_solar0
-  input_sensor:  sensor.solaredge_current_power
-  input_min: 3000
+#boiler_automation:
+#  module: heat_app
+#  class: CBoilerAutomation
+#  switch: switch.b0
+#  temp: sensor.btemp0
+#  input_automation: input_boolean.boiler_auto_enable
+#  input_temp_min:   input_number.boiler_temp_min
+#  input_temp_max:   input_number.boiler_temp_max
+#  sensor_eff_power: variable.boiler_eff_power0
+#  sensor_eff_solar:  variable.boiler_eff_solar0
+#  input_sensor:  sensor.solaredge_current_power
+#  input_min: 3000
 
   
 
@@ -183,64 +183,64 @@ boiler_automation:
 
 
 
-enter_lamp:
-  module: heat_app
-  class: OutdoorLampWithPir
-  switch: group.garden_i0
-  sensor: group.garden_entrance0
-  delay: 60
-  schedule: 
-       - { mode: a, start: { t: "17:00:00", d: 1}, end: { t: "22:00:00", d: 1} }
-       - { mode: a, start: { t: "17:00:00", d: 2}, end: { t: "22:00:00", d: 2} }
-       - { mode: a, start: { t: "17:00:00", d: 3}, end: { t: "22:00:00", d: 3} }
-       - { mode: a, start: { t: "17:00:00", d: 4}, end: { t: "22:00:00", d: 4} }
-       - { mode: a, start: { t: "17:00:00", d: 5}, end: { t: "22:00:00", d: 5} }
-       - { mode: a, start: { t: "17:00:00", d: 6}, end: { t: "22:00:00", d: 6} }
-       - { mode: a, start: { t: "17:00:00", d: 7}, end: { t: "22:00:00", d: 7} }
+#enter_lamp:
+#  module: heat_app
+#  class: OutdoorLampWithPir
+#  switch: group.garden_i0
+#  sensor: group.garden_entrance0
+#  delay: 60
+#  schedule: 
+#       - { mode: a, start: { t: "17:00:00", d: 1}, end: { t: "22:00:00", d: 1} }
+#       - { mode: a, start: { t: "17:00:00", d: 2}, end: { t: "22:00:00", d: 2} }
+#      - { mode: a, start: { t: "17:00:00", d: 3}, end: { t: "22:00:00", d: 3} }
+#       - { mode: a, start: { t: "17:00:00", d: 4}, end: { t: "22:00:00", d: 4} }
+#       - { mode: a, start: { t: "17:00:00", d: 5}, end: { t: "22:00:00", d: 5} }
+#       - { mode: a, start: { t: "17:00:00", d: 6}, end: { t: "22:00:00", d: 6} }
+#       - { mode: a, start: { t: "17:00:00", d: 7}, end: { t: "22:00:00", d: 7} }
 
 
-garden_lamp:
-  module: heat_app
-  class: OutdoorLampWithPir
-  switch: group.garden_i1
-  sensor: group.garden_entrance0
-  delay: 15
-  schedule: 
-    - { mode: b, start: { t: "16:00:00", d: 0}, end: { t: "23:55:00", d: 0} }
+#garden_lamp:
+#  module: heat_app
+#  class: OutdoorLampWithPir
+#  switch: group.garden_i1
+#  sensor: group.garden_entrance0
+#  delay: 15
+#  schedule: 
+#    - { mode: b, start: { t: "16:00:00", d: 0}, end: { t: "23:55:00", d: 0} }
 
 
-room0:
-  module: heat_app
-  class: OutdoorLampWithPir
-  switch: group.lamps_r0
-  sensor: group.room0
-  delay: 30
-  schedule:
-      - { mode: b, start: { t: "16:00:00", d: 0}, end: { t: "23:55:00", d: 0} }
+#room0:
+#  module: heat_app
+#  class: OutdoorLampWithPir
+#  switch: group.lamps_r0
+#  sensor: group.room0
+#  delay: 30
+#  schedule:
+#      - { mode: b, start: { t: "16:00:00", d: 0}, end: { t: "23:55:00", d: 0} }
+#
+#  disable_auto_on: True
 
-  disable_auto_on: True
+#acroom0off:
+#  module: heat_app
+#  class: OutdoorLampWithPir
+#  switch: switch.ac1
+#  sensor: group.room0
+#  delay: 30
+#  schedule:
+#      - { mode: a, start: { t: "01:30:00", d: 1}, end: { t: "01:31:05", d: 1} }
+#
+#  disable_auto_on: True
 
-acroom0off:
-  module: heat_app
-  class: OutdoorLampWithPir
-  switch: switch.ac1
-  sensor: group.room0
-  delay: 30
-  schedule:
-      - { mode: a, start: { t: "01:30:00", d: 1}, end: { t: "01:31:05", d: 1} }
-
-  disable_auto_on: True
-
-acroom0off1:
-  module: heat_app
-  class: OutdoorLampWithPir
-  switch: input_boolean.ac1_input
-  sensor: group.room0
-  delay: 30
-  schedule:
-      - { mode: a, start: { t: "01:30:00", d: 1}, end: { t: "01:31:05", d: 1} }
-
-  disable_auto_on: True
+#acroom0off1:
+#  module: heat_app
+#  class: OutdoorLampWithPir
+#  switch: input_boolean.ac1_input
+#  sensor: group.room0
+#  delay: 30
+#  schedule:
+#      - { mode: a, start: { t: "01:30:00", d: 1}, end: { t: "01:31:05", d: 1} }
+#
+#  disable_auto_on: True
 
 water_monitor:
   module: heat_app

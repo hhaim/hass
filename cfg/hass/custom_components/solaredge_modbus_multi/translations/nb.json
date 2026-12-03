@@ -1,0 +1,227 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SolarEdge Modbus-konfigurasjon",
+        "menu_options": {
+          "scan_fast": "Rask skanning etter vekselrettere",
+          "scan_full": "Komplett skanning etter vekselrettere",
+          "manual_list": "Manuell oppsett"
+        },
+        "menu_option_descriptions": {
+          "scan_fast": "Skann de første 32 Modbus-enhets-IDer (1-32)",
+          "scan_full": "Skann alle Modbus-enhets-IDer (1-247)",
+          "manual_list": "Skriv inn en liste over vekselretter-enhets-IDer manuelt"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Oppdaget SolarEdge-vekselretter",
+        "description": "En SolarEdge Modbus/TCP-gateway ble funnet på {host}:{port}. Sette den opp nå?",
+        "data": {
+          "name": "Sensorprefiks"
+        },
+        "data_description": {
+          "name": "Legges til i starten av hvert enhetsnavn, etterfulgt av enheten, f.eks. I1 for inverter 1. Entitets-ID-er lages fra disse navnene."
+        }
+      },
+      "manual": {
+        "title": "Manuell Modbus-konfigurasjon",
+        "data": {
+          "name": "Sensorvoorvoegsel",
+          "host": "IP-adres van omvormer",
+          "port": "Modbus/TCP-poort",
+          "device_list": "Inverter-enhetsliste",
+          "bypass_device_check": "Hopp over validering av enhets-ID"
+        },
+        "data_description": {
+          "name": "Legges til i starten av hvert enhetsnavn, etterfulgt av enheten, f.eks. I1 for inverter 1. Entitets-ID-er lages fra disse navnene.",
+          "host": "IP-adresse eller vertsnavn til inverteren med Modbus/TCP aktivert. Med flere invertere bruker du leder-inverteren.",
+          "port": "Modbus/TCP-porten som er satt på inverteren. SolarEdge-standarden er 1502.",
+          "device_list": "Modbus-enhets-ID-er for inverterne dine. Bruk en liste (1,3,10), et område (1-4) eller begge (1-3,5,10). En enkelt inverter bruker vanligvis 1.",
+          "bypass_device_check": "Legg til enhets-ID-listen uten å koble til for å sjekke at hver ID svarer som en SolarEdge-vekselretter. Bruk dette bare hvis kontrollen mislykkes for en enhet du vet er riktig, for eksempel en som er frakoblet under oppsettet."
+        }
+      },
+      "scan_ask_host": {
+        "title": "Søk etter SolarEdge-invertere",
+        "data": {
+          "name": "Sensorvoorvoegsel",
+          "host": "IP-adres van omvormer",
+          "port": "Modbus/TCP-poort"
+        },
+        "data_description": {
+          "name": "Legges til i starten av hvert enhetsnavn, etterfulgt av enheten, f.eks. I1 for inverter 1. Entitets-ID-er lages fra disse navnene.",
+          "host": "IP-adresse eller vertsnavn til inverteren med Modbus/TCP aktivert. Med flere invertere bruker du leder-inverteren.",
+          "port": "Modbus/TCP-porten som er satt på inverteren. SolarEdge-standarden er 1502."
+        }
+      },
+      "scan_complete": {
+        "title": "Skanning fullført"
+      },
+      "features_info": {
+        "title": "Batterier og kontroller er ikke aktivert ennå",
+        "description": "Som standard er kun offisielt dokumenterte SolarEdge-funksjoner aktivert: vekselrettere, Synergy-vekselrettere og målere.\n\nBatteriovervåking og alle lese-/skrivekontrollfunksjoner (batterikontroll, stedsgrensekontroll) er basert på dokumentasjon som SolarEdge ikke publiserer. Disse er deaktivert som standard og må aktiveres separat fra integrasjonens konfigurasjonsalternativer etter at denne huben er lagt til.\n\nIkke alle vekselrettere støtter dette over Modbus. Du må kanskje kontakte SolarEdge-support for å få tilgang til batteri- og kontrollfunksjoner aktivert på anlegget ditt."
+      },
+      "reconfigure": {
+        "title": "SolarEdge Modbus-konfigurasjon",
+        "data": {
+          "host": "IP-adres van omvormer",
+          "port": "Modbus/TCP-poort",
+          "device_list": "Inverter-enhetsliste"
+        },
+        "data_description": {
+          "host": "IP-adresse eller vertsnavn til inverteren med Modbus/TCP aktivert. Med flere invertere bruker du leder-inverteren.",
+          "port": "Modbus/TCP-porten som er satt på inverteren. SolarEdge-standarden er 1502.",
+          "device_list": "Modbus-enhets-ID-er for inverterne dine. Bruk en liste (1,3,10), et område (1-4) eller begge (1-3,5,10). En enkelt inverter bruker vanligvis 1."
+        }
+      }
+    },
+    "error": {
+      "already_configured": "Enheten er allerede konfigurert",
+      "invalid_device_id": "Enhets-ID må være mellom 1 og 247.",
+      "invalid_inverter_count": "Må være mellom 1 og 32 omformere.",
+      "invalid_host": "Ugyldig IP-adresse.",
+      "invalid_tcp_port": "Gyldig portområde er 1 til 65535.",
+      "invalid_range_format": "Oppføring ser ut som et område, men bare én '-' per område er tillatt.",
+      "invalid_range_lte": "Start-ID i et område må være mindre enn eller lik slutt-ID.",
+      "empty_device_id": "ID-listen inneholder en tom eller udefinert verdi.",
+      "scan_failed": "Klarte ikke å skanne etter vekselrettere. Kontroller tilkoblingen og prøv igjen."
+    },
+    "abort": {
+      "already_configured": "Vert og port er allerede konfigurert i en annen hub.",
+      "cannot_connect": "Kunne ikke koble til den oppdagede enheten.",
+      "reconfigure_successful": "Omkonfigureringen var vellykket"
+    },
+    "progress": {
+      "scanning_for_inverters": "Søker etter SolarEdge-vekselrettere..."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SolarEdge Modbus-alternativer",
+        "data": {
+          "scan_interval": "Avstemningsfrekvens (sekunder)",
+          "close_after_polling": "Lukk tilkoblingen etter avstemning",
+          "detect_meters": "Automatisk oppdagelse av målere",
+          "detect_batteries": "Automatisk gjenkjenning av batterier",
+          "detect_extras": "Automatisk oppdage flere enheter",
+          "advanced_power_control": "Strømkontrollalternativer",
+          "request_timeout": "Tidsavbrudd for Modbus-forespørsel (sekunder)",
+          "sleep_after_write": "Inverter Command Delay (sekunder)"
+        },
+        "data_description": {
+          "scan_interval": "Hvor ofte, i sekunder, data leses fra inverterne.",
+          "close_after_polling": "Lukk Modbus/TCP-tilkoblingen etter hver vellykket avlesning. Slå på dette hvis noe annet også kobler til inverteren, fordi den bare godtar én tilkobling om gangen.",
+          "detect_meters": "Se etter målere koblet til hver inverter når integrasjonen starter.",
+          "detect_batteries": "Se etter batterier koblet til hver inverter når integrasjonen starter. Batteristøtte bruker registre som SolarEdge ikke offisielt dokumenterer.",
+          "detect_extras": "Sjekk om hver inverter støtter Global Dynamic Power Control og Advanced Power Control, og legg til entitetene deres hvis de finnes.",
+          "advanced_power_control": "Vis trinnet Alternativer for effektstyring etterpå, for å slå lagringsstyring og grensestyring for anlegget av eller på.",
+          "request_timeout": "Hvor lenge, i sekunder, det ventes på svar på hver Modbus-forespørsel.",
+          "sleep_after_write": "Sekunder å vente mellom forespørsler til en inverter etter at en kommando er skrevet til den. Noen invertere trenger tid til å behandle en kommando før de svarer igjen. 0 slår dette av."
+        }
+      },
+      "adv_pwr_ctl": {
+        "title": "Strømkontrollalternativer",
+        "data": {
+          "adv_storage_control": "Aktiver lagringskontroll",
+          "adv_site_limit_control": "Aktiver Site Limit Control"
+        },
+        "data_description": {
+          "adv_storage_control": "Legg til entiteter som endrer innstillingene for batterilagringsstyring på inverteren.",
+          "adv_site_limit_control": "Legg til entiteter som endrer anleggets eksport- og produksjonsgrenser på inverteren."
+        },
+        "description": "Advarsel: Disse alternativene kan bryte forsyningsavtaler, endre forbruksfaktureringen, kan kreve spesialutstyr og overskrive klargjøring av SolarEdge eller installatøren. Bruk på eget ansvar! Justerbare parametere i Modbus-registre er beregnet for langtidslagring. Periodiske endringer kan skade flashminnet."
+      },
+      "battery_options": {
+        "title": "Batterialternativer",
+        "data": {
+          "allow_battery_energy_reset": "La batterienergien tilbakestilles",
+          "battery_energy_reset_cycles": "Oppdater sykluser for å tilbakestille batterienergi",
+          "battery_rating_adjust": "Justering av batterikapasitet (prosent)"
+        },
+        "data_description": {
+          "allow_battery_energy_reset": "Noen batterier rapporterer energitotaler som går ned eller nullstilles. Når av, ignoreres en lavere verdi og den siste verdien beholdes. Når på, godtas den lavere verdien.",
+          "battery_energy_reset_cycles": "Antall avlesninger på rad der en lavere batterienergiverdi må sees før den godtas. Brukes bare når Tillat nullstilling av batterienergi er slått på.",
+          "battery_rating_adjust": "Prosent over batteriets nominelle energi som tilgjengelig energi kan nå før verdien regnes som ugyldig. Bruk dette hvis batteriet ditt rapporterer mer enn den nominelle verdien."
+        }
+      }
+    },
+    "error": {
+      "invalid_scan_interval": "Gyldig intervall er 1 til 86400 sekunder.",
+      "invalid_request_timeout": "Gyldig intervall er 1 til 60 sekunder.",
+      "invalid_sleep_interval": "Gyldig intervall er 0 til 60 sekunder.",
+      "invalid_percent": "Gyldig område er 0 til 100 prosent."
+    }
+  },
+  "issues": {
+    "check_configuration": {
+      "title": "Sjekk Modbus-konfigurasjon",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Sjekk Modbus-konfigurasjon",
+            "description": "Det oppstod en feil under forsøk på å åpne en Modbus/TCP-tilkobling.\n\nBekreft konfigurasjonen.",
+            "data": {
+              "host": "IP-adres van omvormer",
+              "port": "Modbus/TCP-poort",
+              "device_list": "Inverter-enhetsliste"
+            },
+            "data_description": {
+              "host": "IP-adresse eller vertsnavn til inverteren med Modbus/TCP aktivert. Med flere invertere bruker du leder-inverteren.",
+              "port": "Modbus/TCP-porten som er satt på inverteren. SolarEdge-standarden er 1502.",
+              "device_list": "Modbus-enhets-ID-er for inverterne dine. Bruk en liste (1,3,10), et område (1-4) eller begge (1-3,5,10). En enkelt inverter bruker vanligvis 1."
+            }
+          }
+        },
+        "error": {
+          "invalid_device_id": "Enhets-ID må være mellom 1 og 247.",
+          "invalid_inverter_count": "Må være mellom 1 og 32 omformere.",
+          "invalid_host": "Ugyldig IP-adresse.",
+          "invalid_tcp_port": "Gyldig portområde er 1 til 65535.",
+          "invalid_range_format": "Oppføring ser ut som et område, men bare én '-' per område er tillatt.",
+          "invalid_range_lte": "Start-ID i et område må være mindre enn eller lik slutt-ID.",
+          "empty_device_id": "ID-listen inneholder en tom eller udefinert verdi.",
+          "already_configured": "Vert og port er allerede konfigurert i en annen hub."
+        }
+      }
+    },
+    "setup_inverter_id_failed": {
+      "title": "Ugyldig omformer-enhets-ID",
+      "description": "Omformer-enhets-ID {device_id} på {host} svarer ikke eller er ikke en gyldig SolarEdge-omformer. Den er hoppet over. Hvis enheten er byttet ut eller ID-en er endret, oppdater listen over omformer-enhets-ID-er i hub-konfigurasjonen. Kontroller ellers enheten og Modbus/TCP-tilkoblingen."
+    },
+    "setup_timed_out": {
+      "title": "Tidsavbrudd under oppsett",
+      "description": "Oppsettet av huben på {host} ble ikke fullført innen {timeout} sekunder. Det ventet på enhets-ID {device_id}. Kontroller enheten og Modbus/TCP-tilkoblingen. Hvis enheten er fjernet eller ID-en er endret, oppdater listen over omformer-enhets-ID-er i hub-konfigurasjonen. Home Assistant-loggen viser hvilket trinn oppsettet ventet på."
+    },
+    "detect_timeout_gpc": {
+      "title": "Global dynamisk kraftkontroll timeout (Omformer {device_id})",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Global dynamisk kraftkontroll timeout",
+            "description": "Omformer-enhets-ID {device_id} på {host} svarte ikke etter flere forsøk under lesing av data for global dynamisk kraftkontroll. Disse enhetene er utilgjengelige til dette er løst.\n\nBekreft for å prøve å oppdage denne funksjonen igjen ved neste avlesning. Deaktiver alternativet for automatisk oppdagelse av flere enheter hvis omformeren har problemer med å lese disse sensorene."
+          }
+        }
+      }
+    },
+    "detect_timeout_apc": {
+      "title": "Avansert timeout for strømkontroll (Omformer {device_id})",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Avansert timeout for strømkontroll",
+            "description": "Omformer-enhets-ID {device_id} på {host} svarte ikke etter flere forsøk under lesing av data for avanserte strømkontroller. Disse enhetene er utilgjengelige til dette er løst.\n\nBekreft for å prøve å oppdage denne funksjonen igjen ved neste avlesning. Deaktiver alternativet for automatisk oppdagelse av flere enheter hvis omformeren har problemer med å lese disse sensorene."
+          }
+        }
+      }
+    },
+    "deprecated_yaml_modbus": {
+      "title": "Modbus YAML-konfigurasjon støttes ikke lenger",
+      "description": "Seksjonen `modbus` under `solaredge_modbus_multi` i `configuration.yaml` støttes ikke lenger og blir ignorert. Fjern den fra YAML-konfigurasjonen din."
+    },
+    "deprecated_keep_modbus_open": {
+      "title": "Alternativet «Hold Modbus-tilkoblingen åpen» er erstattet",
+      "description": "Alternativet «Hold Modbus-tilkoblingen åpen» er erstattet av «Lukk tilkoblingen etter avstemning» i konfigurasjonen til denne integrasjonen. Se på det nye alternativet hvis du trenger samme oppførsel."
+    }
+  }
+}
