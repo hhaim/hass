@@ -150,11 +150,10 @@ group:
   room0:
     name: room0 sensors
     entities:
-        - binary_sensor.alarm4
-        - binary_sensor.alarm5
-        - binary_sensor.alarm6
         - binary_sensor.motion_sensor_158d0002b48209
         - binary_sensor.motion_sensor_158d0002b7d548
+        - binary_sensor.motion_sensor_158d000ab710b1
+        - binary_sensor.motion_sensor_158d0002b7f8b4
   
   garden_entrance0:
     name: garden entrance sensors 
