@@ -185,6 +185,12 @@ input_boolean:
     name: Disable events
   eventm_test:   # test the event manager 
     name: Trigger 
+  alarm_debug_mask:
+    name: Alarm Debug Mask
+  alarm_debug_bell:
+    name: Alarm Debug Bell
+  alarm_debug_siren:
+    name: Alarm Debug Siren
 
 variable:
 

@@ -49,3 +49,11 @@ scrape_configs:
       scheme: http
       static_configs:
         - targets: ['10.0.0.57:8090']
+
+    - job_name: appdgo
+      scheme: http
+      metrics_path: /metrics
+      scrape_interval: 30s
+      scrape_timeout: 10s
+      static_configs:
+        - targets: ["hass.hhaim.home:8084"]

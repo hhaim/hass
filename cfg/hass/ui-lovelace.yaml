@@ -326,8 +326,10 @@ views:
         title: Alarm control 
         show_header_toggle: true
         entities:
-          - switch.alarm_s0
-          - switch.alarm_s1
+          - input_boolean.alarm_debug_mask
+          - input_boolean.alarm_debug_bell
+          - input_boolean.alarm_debug_siren
+
 
   - title: Alarm-All
     id: alarm
