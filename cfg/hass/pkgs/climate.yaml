@@ -14,6 +14,13 @@ variable:
           friendly_name: 'Heat Index second floor'
           unit_of_measurement: "C"
 
+      heat_index_neta:
+        value: 0
+        restore: true
+        attributes:
+          friendly_name: 'Heat Index Neta'
+          unit_of_measurement: "C"
+
       heat_index2:
         value: 0
         restore: true
