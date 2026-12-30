@@ -183,11 +183,17 @@ utility_meter:
     periodically_resetting: false
        
 lovelace:
-  ## put here
-  mode: yaml
+  resource_mode: yaml
   resources:
     - url: /local/multiple-entity-row.js?v=4.2.0
       type: module
+  dashboards:
+    lovelace:
+      mode: yaml
+      filename: ui-lovelace.yaml
+      title: Overview
+      icon: mdi:view-dashboard
+      show_in_sidebar: true
 
 
 automation: !include automations.yaml
