@@ -39,6 +39,8 @@ cloudflare_dns:
   
 # Enables the frontend
 frontend:
+  extra_module_url:
+    - /local/redirect-home-overview.js
 
 # Enables configuration UI
 config:
@@ -144,13 +146,6 @@ hebcal:
 #  debug: true
 
 system_health:
-
-influxdb:
-  host: !secret local_host
-  port: 8428
-  username: !secret influx_user
-  password: !secret influx_password
-  database: hass_db
 
 prometheus:
   namespace: hass

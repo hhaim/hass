@@ -1,19 +1,34 @@
-"""variable implementation for Homme Assistant."""
-import asyncio
-import logging
+"""Variable implementation for Home Assistant."""
 import json
+import logging
+from collections.abc import Mapping
 from typing import Any, Dict, Optional
 
 import voluptuous as vol
 
-from homeassistant.core import HomeAssistant, ServiceCall, callback
-from homeassistant.const import CONF_NAME, ATTR_ICON
-from homeassistant.helpers import config_validation as cv
+from homeassistant.const import (
+    ATTR_FRIENDLY_NAME,
+    ATTR_ICON,
+    ATTR_UNIT_OF_MEASUREMENT,
+    CONF_NAME,
+    STATE_UNAVAILABLE,
+    STATE_UNKNOWN,
+)
+from homeassistant.core import (
+    Event,
+    EventStateChangedData,
+    HomeAssistant,
+    ServiceCall,
+    State,
+    callback,
+)
 from homeassistant.exceptions import TemplateError
+from homeassistant.helpers import config_validation as cv, entity_registry
+from homeassistant.helpers.entity import entity_sources
 from homeassistant.helpers.entity_component import EntityComponent
+from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.helpers.typing import ConfigType
-from homeassistant.helpers.entity import Entity
 
 
 _LOGGER = logging.getLogger(__name__)
@@ -31,6 +46,7 @@ ATTR_VALUE_TEMPLATE = "value_template"
 ATTR_ATTRIBUTES = "attributes"
 ATTR_ATTRIBUTES_TEMPLATE = "attributes_template"
 ATTR_REPLACE_ATTRIBUTES = "replace_attributes"
+ATTR_RESTORED = "restored"
 
 SERVICE_SET_VARIABLE = "set_variable"
 SERVICE_SET_VARIABLE_SCHEMA = vol.Schema(
@@ -91,7 +107,7 @@ async def async_set_variable(
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Set up variables."""
-    component = EntityComponent(_LOGGER, DOMAIN, hass)
+    component = EntityComponent[Variable](_LOGGER, DOMAIN, hass)
 
     entities = []
 
@@ -108,7 +124,43 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             Variable(variable_id, name, value, attributes, restore)
         )
 
+    registry = entity_registry.async_get(hass)
+
     @callback
+    def async_make_state_adoptable(state: State | None) -> None:
+        if (
+            state is None
+            or ATTR_RESTORED in state.attributes
+            or state.entity_id in entity_sources(hass)
+            or registry.async_is_registered(state.entity_id)
+        ):
+            return
+
+        # The entity platform can take ownership of a restored placeholder.
+        # Keep the early writer's state until the variable publishes its own.
+        hass.states.async_set(
+            state.entity_id,
+            state.state,
+            {**state.attributes, ATTR_RESTORED: True},
+            context=state.context,
+        )
+
+    @callback
+    def async_handle_startup_write(event: Event[EventStateChangedData]) -> None:
+        state = event.data["new_state"]
+        if state is hass.states.get(event.data["entity_id"]):
+            async_make_state_adoptable(state)
+
+    unsubscribe = async_track_state_change_event(
+        hass, [entity.entity_id for entity in entities], async_handle_startup_write
+    )
+    try:
+        for entity in entities:
+            async_make_state_adoptable(hass.states.get(entity.entity_id))
+        await component.async_add_entities(entities)
+    finally:
+        unsubscribe()
+
     async def async_set_variable_service(call: ServiceCall) -> None:
         """Handle calls to the set_variable service."""
         entity_id = ENTITY_ID_FORMAT.format(call.data.get(ATTR_VARIABLE))
@@ -123,7 +175,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
                 call.data.get(ATTR_REPLACE_ATTRIBUTES, False),
             )
         else:
-            _LOGGER.warning("Failed to set unknown variable: %s", entity_id)
+            _LOGGER.warning("Cannot update unregistered variable: %s", entity_id)
 
     hass.services.async_register(
         DOMAIN,
@@ -132,7 +184,6 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         schema=SERVICE_SET_VARIABLE_SCHEMA,
     )
 
-    await component.async_add_entities(entities)
     return True
 
 
@@ -151,27 +202,62 @@ class Variable(RestoreEntity):
         self.entity_id = ENTITY_ID_FORMAT.format(variable_id)
         self._attr_name = name
         self._value = value
-        self._attributes = attributes or {}
+        self._configured_attributes = dict(attributes or {})
+        self._configured_metadata = {
+            key: self._configured_attributes[key]
+            for key in (ATTR_FRIENDLY_NAME, ATTR_UNIT_OF_MEASUREMENT)
+            if key in self._configured_attributes
+        }
+        self._attributes = self._configured_attributes.copy()
         self._restore = restore
         self._attr_should_poll = False
 
     async def async_added_to_hass(self) -> None:
         """Run when entity about to be added."""
         await super().async_added_to_hass()
-        
         if self._restore:
-            # If variable state has been saved, restore it
-            if (last_state := await self.async_get_last_state()) is not None:
-                self._value = last_state.state
-                # Optionally restore attributes (commented out in original)
-                if last_state.attributes:
-                     self._attributes.update(last_state.attributes)
+            state = await self.async_get_last_state()
+            if state is None:
+                state = self.hass.states.get(self.entity_id)
+                if state is not None and state.state in (STATE_UNKNOWN, STATE_UNAVAILABLE):
+                    state = None
+            if state is not None:
+                self._value = state.state
+                self._merge_attributes(state.attributes)
 
+        self.async_on_remove(
+            async_track_state_change_event(
+                self.hass, self.entity_id, self._async_state_changed
+            )
+        )
+
+    def _merge_attributes(
+        self, attributes: Mapping[str, Any], *, replace: bool = False
+    ) -> None:
+        base = self._configured_attributes if replace else self._attributes
+        self._attributes = {**base, **attributes, **self._configured_metadata}
+        self._attributes.pop(ATTR_RESTORED, None)
+
+    @callback
+    def _async_state_changed(self, event: Event[EventStateChangedData]) -> None:
+        """Keep direct state writes synchronized with the registered variable."""
+        state = event.data["new_state"]
+        if state is None or state is not self.hass.states.get(self.entity_id):
+            return
+
+        current_value = STATE_UNKNOWN if self._value is None else str(self._value)
+        if state.state != current_value:
+            self._value = state.state
+        self._merge_attributes(state.attributes)
+        if self._attributes != state.attributes:
+            self.hass.states.async_set(
+                self.entity_id, state.state, self._attributes, context=state.context
+            )
 
     @property
     def name(self) -> Optional[str]:
         """Return the name of the variable."""
-        return self._attr_name
+        return self._configured_metadata.get(ATTR_FRIENDLY_NAME, self._attr_name)
 
     @property
     def icon(self) -> Optional[str]:
@@ -200,34 +286,19 @@ class Variable(RestoreEntity):
     ) -> None:
         """Update variable."""
         current_state = self.hass.states.get(self.entity_id)
-        updated_attributes = None
         updated_value = None
 
-        # Handle attributes update
-        if not replace_attributes and self._attributes:
-            updated_attributes = dict(self._attributes)
-
-        if attributes is not None:
-            if updated_attributes is not None:
-                updated_attributes.update(attributes)
-            else:
-                updated_attributes = attributes
-
-        elif attributes_template is not None:
+        if attributes is None and attributes_template is not None:
             attributes_template.hass = self.hass
 
             try:
                 rendered_attributes = attributes_template.async_render(
                     {"variable": current_state}, parse_result=False
                 )
-                
                 attributes_data = json.loads(rendered_attributes)
 
                 if isinstance(attributes_data, dict):
-                    if updated_attributes is not None:
-                        updated_attributes.update(attributes_data)
-                    else:
-                        updated_attributes = attributes_data
+                    attributes = attributes_data
 
             except (TemplateError, json.JSONDecodeError, ValueError) as ex:
                 _LOGGER.error(
@@ -254,11 +325,10 @@ class Variable(RestoreEntity):
                 )
 
         # Apply updates
-        if updated_attributes is not None:
-            self._attributes = updated_attributes
+        if attributes is not None:
+            self._merge_attributes(attributes, replace=replace_attributes)
 
         if updated_value is not None:
             self._value = updated_value
 
-        # NEW: Use async_write_ha_state() instead of async_schedule_update_ha_state()
         self.async_write_ha_state()

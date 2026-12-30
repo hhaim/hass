@@ -139,7 +139,7 @@ class Ubus:
             username = self.username
         if password is None:
             password = self.password
-        result = self["session"]["login"](username=username, password=password)
+        result = self._do_request("call", "session", "login", username=username, password=password)
         if "ubus_rpc_session" not in result:
             raise UbusException("Login failed, got no ubus_rpc_session: %s" % result)
         self._session_id = result["ubus_rpc_session"]

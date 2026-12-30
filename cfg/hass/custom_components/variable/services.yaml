@@ -17,7 +17,9 @@ set_variable:
     attributes_template:
       description: template (optional) Attributes to set or update from a template ( should return a json object )
     replace_attributes:
-      description: boolean ( optional ) Replace or merge current attributes (default false = merge)
+      description: >-
+        Replace runtime attributes. YAML attributes supply the defaults.
+        The configured friendly name and unit are preserved.
 
  
 
