@@ -1,5 +1,6 @@
 readme.txt filter=git-crypt diff=git-crypt
 .env       filter=git-crypt diff=git-crypt
+netdc/cfg/dnscrypt-proxy/localhost.pem filter=git-crypt diff=git-crypt
 
 .gitattributes !filter !diff
 

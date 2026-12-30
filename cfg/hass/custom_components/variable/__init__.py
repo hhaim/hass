@@ -74,17 +74,18 @@ async def async_set_variable(
     replace_attributes: bool = False,
 ) -> None:
     """Set variable via service call."""
+    data = {
+        ATTR_VARIABLE: variable,
+        ATTR_VALUE: value,
+        ATTR_VALUE_TEMPLATE: value_template,
+        ATTR_ATTRIBUTES: attributes,
+        ATTR_ATTRIBUTES_TEMPLATE: attributes_template,
+        ATTR_REPLACE_ATTRIBUTES: replace_attributes,
+    }
     await hass.services.async_call(
         DOMAIN,
         SERVICE_SET_VARIABLE,
-        {
-            ATTR_VARIABLE: variable,
-            ATTR_VALUE: value,
-            ATTR_VALUE_TEMPLATE: value_template,
-            ATTR_ATTRIBUTES: attributes,
-            ATTR_ATTRIBUTES_TEMPLATE: attributes_template,
-            ATTR_REPLACE_ATTRIBUTES: replace_attributes,
-        },
+        {key: field for key, field in data.items() if field is not None},
     )
 
 
@@ -216,7 +217,7 @@ class Variable(RestoreEntity):
             attributes_template.hass = self.hass
 
             try:
-                rendered_attributes = await attributes_template.async_render(
+                rendered_attributes = attributes_template.async_render(
                     {"variable": current_state}, parse_result=False
                 )
                 
@@ -242,7 +243,7 @@ class Variable(RestoreEntity):
         elif value_template is not None:
             try:
                 value_template.hass = self.hass
-                updated_value = await value_template.async_render(
+                updated_value = value_template.async_render(
                     {"variable": current_state}, parse_result=False
                 )
             except TemplateError as ex:
