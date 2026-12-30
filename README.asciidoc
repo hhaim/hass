@@ -122,10 +122,7 @@ This chip has two mqtt async responses(interrupt and status) and it is tedious t
 
 ==== dnsmasq tracker 
 
-(does not work with docker-compose version)
-Using script to trigger tracker from link:https://jpmens.net/2013/10/21/tracking-dhcp-leases-with-dnsmasq/[tracking-dhcp] 
-use custom component to let hass known link:custom_components/device_tracker/mqtt_dnsmasq.py[mqtt_dnsmasq.py]
-to get the info from link:linux_services/dnsmasq.sh[dnsmasq.sh]
+The legacy Home Assistant tracker was removed because no tracker configuration was found in this checkout. The standalone link:linux_services/dnsmasq.sh[DHCP-to-MQTT example] is still available, and the dnsmasq hook is disabled in the checked-in Compose configuration.
 
 
 ==== Irrigation based on Weather actual data 

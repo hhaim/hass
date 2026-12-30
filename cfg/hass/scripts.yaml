@@ -1,0 +1,18 @@
+telegram_notify:
+  alias: Send a Telegram notification
+  mode: queued
+  fields:
+    message:
+      required: true
+      selector:
+        text:
+    title:
+      selector:
+        text:
+  sequence:
+    - action: notify.send_message
+      target:
+        entity_id: notify.telegram_home
+      data:
+        message: "{{ message }}"
+        title: "{{ title | default('', true) }}"

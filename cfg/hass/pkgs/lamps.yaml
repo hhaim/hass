@@ -65,30 +65,30 @@ switch:
 
 
 
-  - platform: template
-    switches:
-      shutter11:
-        friendly_name: shutter11
-        value_template: "{{ is_state('switch.rshutter11', 'off') }}"
+template:
+  - switch:
+      - name: shutter11
+        default_entity_id: switch.shutter11
+        state: "{{ is_state('switch.rshutter11', 'off') }}"
         turn_on:
-          service: switch.turn_off
-          data:
-            entity_id: switch.rshutter11
+          - action: switch.turn_off
+            target:
+              entity_id: switch.rshutter11
         turn_off:
-          service: switch.turn_on
-          data:
-            entity_id: switch.rshutter11
-      shutter12:
-        friendly_name: shutter12
-        value_template: "{{ is_state('switch.rshutter12', 'off') }}"
+          - action: switch.turn_on
+            target:
+              entity_id: switch.rshutter11
+      - name: shutter12
+        default_entity_id: switch.shutter12
+        state: "{{ is_state('switch.rshutter12', 'off') }}"
         turn_on:
-          service: switch.turn_off
-          data:
-            entity_id: switch.rshutter12
+          - action: switch.turn_off
+            target:
+              entity_id: switch.rshutter12
         turn_off:
-          service: switch.turn_on
-          data:
-            entity_id: switch.rshutter12
+          - action: switch.turn_on
+            target:
+              entity_id: switch.rshutter12
 
 group: 
   shutter_r0:

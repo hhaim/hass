@@ -1,7 +1,7 @@
 """Midea Humidifier entries."""
 
 import logging
-from typing import Any, TypeAlias, cast
+from typing import Any, cast
 
 from homeassistant.components.humidifier import (
     HumidifierDeviceClass,
@@ -12,15 +12,17 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_DEVICE_ID, CONF_SWITCHES, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from midealocal.device import DeviceType
-from midealocal.devices.a1 import MideaA1Device
-from midealocal.devices.fd import MideaFDDevice
+from midealan.device import DeviceType
+from midealan.devices.a1 import MideaA1Device
+from midealan.devices.fd import MideaFDDevice
 
 from .const import DEVICES, DOMAIN
 from .midea_devices import MIDEA_DEVICES
 from .midea_entity import MideaEntity
 
 _LOGGER = logging.getLogger(__name__)
+
+TANK_FULL_LEVEL = 100
 
 
 async def async_setup_entry(
@@ -47,7 +49,7 @@ async def async_setup_entry(
     async_add_entities(devs)
 
 
-MideaHumidifierDevice: TypeAlias = MideaFDDevice | MideaA1Device
+type MideaHumidifierDevice = MideaFDDevice | MideaA1Device
 
 
 class MideaHumidifier(MideaEntity, HumidifierEntity):
@@ -79,6 +81,26 @@ class MideaHumidifier(MideaEntity, HumidifierEntity):
         """Midea Humidifier available modes."""
         return cast("list", self._device.modes)
 
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Midea Humidifier extra state attributes."""
+        attrs: dict[str, Any] = dict(super().extra_state_attributes or {})
+
+        # Water tank status reported by the device as attribute "tank".
+        tank = self._device.get_attribute("tank")
+        attrs["tank"] = tank
+
+        # For A1 devices, use the library's pre-calculated tank_full attribute.
+        # For other devices (like FD), assume 100 or more means the tank is full.
+        if self._device.device_type == DeviceType.A1:
+            attrs["tank_full"] = self._device.get_attribute("tank_full")
+        else:
+            attrs["tank_full"] = (
+                isinstance(tank, (int, float)) and tank >= TANK_FULL_LEVEL
+            )
+
+        return attrs
+
     def set_humidity(self, humidity: int) -> None:
         """Midea Humidifier set humidity."""
         self._device.set_attribute("target_humidity", humidity)
@@ -92,15 +114,15 @@ class MideaHumidifier(MideaEntity, HumidifierEntity):
         """Midea Humidifier is on."""
         return cast("bool", self._device.get_attribute(attr="power"))
 
-    def turn_on(self, **kwargs: Any) -> None:  # noqa: ANN401, ARG002
+    def turn_on(self, **kwargs: Any) -> None:  # ruff:ignore[any-type, unused-method-argument]
         """Midea Humidifier turn on."""
         self._device.set_attribute(attr="power", value=True)
 
-    def turn_off(self, **kwargs: Any) -> None:  # noqa: ANN401, ARG002
+    def turn_off(self, **kwargs: Any) -> None:  # ruff:ignore[any-type, unused-method-argument]
         """Midea Humidifier turn off."""
         self._device.set_attribute(attr="power", value=False)
 
-    def update_state(self, status: Any) -> None:  # noqa: ANN401, ARG002
+    def update_state(self, status: Any) -> None:  # ruff:ignore[any-type, unused-method-argument]
         """Midea Humidifier update state."""
         if not self.hass:
             _LOGGER.warning(
@@ -109,7 +131,7 @@ class MideaHumidifier(MideaEntity, HumidifierEntity):
                 type(self),
             )
             return
-        self.schedule_update_ha_state()
+        self.schedule_update_if_running()
 
 
 class MideaA1Humidifier(MideaHumidifier):

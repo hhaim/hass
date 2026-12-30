@@ -2,7 +2,7 @@
 
 import functools as ft
 import logging
-from typing import Any, ClassVar, TypeAlias, cast
+from typing import Any, ClassVar, cast
 
 from homeassistant.components.water_heater import (
     WaterHeaterEntity,
@@ -14,6 +14,7 @@ from homeassistant.const import (
     CONF_DEVICE_ID,
     CONF_SWITCHES,
     PRECISION_HALVES,
+    PRECISION_TENTHS,
     PRECISION_WHOLE,
     STATE_OFF,
     STATE_ON,
@@ -22,20 +23,21 @@ from homeassistant.const import (
 )
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from midealocal.device import DeviceType
-from midealocal.devices.c3 import DeviceAttributes as C3Attributes
-from midealocal.devices.c3 import MideaC3Device
-from midealocal.devices.cd import DeviceAttributes as CDAttributes
-from midealocal.devices.cd import MideaCDDevice
-from midealocal.devices.e2 import DeviceAttributes as E2Attributes
-from midealocal.devices.e2 import MideaE2Device
-from midealocal.devices.e3 import MideaE3Device
-from midealocal.devices.e6 import DeviceAttributes as E6Attributes
-from midealocal.devices.e6 import MideaE6Device
+from midealan.device import DeviceType
+from midealan.devices.c3 import DeviceAttributes as C3Attributes
+from midealan.devices.c3 import MideaC3Device
+from midealan.devices.cd import DeviceAttributes as CDAttributes
+from midealan.devices.cd import MideaCDDevice
+from midealan.devices.e2 import DeviceAttributes as E2Attributes
+from midealan.devices.e2 import MideaE2Device
+from midealan.devices.e3 import MideaE3Device
+from midealan.devices.e6 import DeviceAttributes as E6Attributes
+from midealan.devices.e6 import MideaE6Device
 
-from .const import DEVICES, DOMAIN
+from .const import DEVICES, DOMAIN, supports_device
 from .midea_devices import MIDEA_DEVICES
 from .midea_entity import MideaEntity
+from .native_temperature import NativeTemperatureCompat
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -65,8 +67,10 @@ async def async_setup_entry(
         "dict",
         MIDEA_DEVICES[device.device_type]["entities"],
     ).items():
-        if config["type"] == Platform.WATER_HEATER and (
-            config.get("default") or entity_key in extra_switches
+        if (
+            config["type"] == Platform.WATER_HEATER
+            and supports_device(device.model, device.subtype, config)
+            and (config.get("default") or entity_key in extra_switches)
         ):
             if device.device_type == DeviceType.E2:
                 devs.append(MideaE2WaterHeater(device, entity_key))
@@ -81,12 +85,12 @@ async def async_setup_entry(
     async_add_entities(devs)
 
 
-MideaWaterHeaterDevice: TypeAlias = (
+type MideaWaterHeaterDevice = (
     MideaE2Device | MideaE3Device | MideaC3Device | MideaE6Device | MideaCDDevice
 )
 
 
-class MideaWaterHeater(MideaEntity, WaterHeaterEntity):
+class MideaWaterHeater(NativeTemperatureCompat, MideaEntity, WaterHeaterEntity):
     """Midea Water Heater Entries Base Class."""
 
     _device: MideaWaterHeaterDevice
@@ -103,8 +107,15 @@ class MideaWaterHeater(MideaEntity, WaterHeaterEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        """Midea Water Heater extra state attributes."""
-        attrs: dict[str, Any] = self._device.attributes
+        """Midea Water Heater extra state attributes.
+
+        Only the non-native target-temperature step hint is exposed. Returning
+        the whole device attribute dict rewrote this control entity's recorder
+        row whenever any telemetry value drifted, even while the water heater
+        state was unchanged; that telemetry is already available through the
+        dedicated sensor entities.
+        """
+        attrs: dict[str, Any] = {}
         if hasattr(self._device, "temperature_step"):
             attrs["target_temperature_step"] = self._device.temperature_step
         return attrs
@@ -125,7 +136,7 @@ class MideaWaterHeater(MideaEntity, WaterHeaterEntity):
         return float(PRECISION_WHOLE)
 
     @property
-    def temperature_unit(self) -> UnitOfTemperature:
+    def native_temperature_unit(self) -> UnitOfTemperature:
         """Midea Water Heater temperature unix."""
         return UnitOfTemperature.CELSIUS
 
@@ -142,16 +153,16 @@ class MideaWaterHeater(MideaEntity, WaterHeaterEntity):
         )
 
     @property
-    def current_temperature(self) -> float:
+    def native_current_temperature(self) -> float:
         """Midea Water Heater current temperature."""
         return cast("float", self._device.get_attribute("current_temperature"))
 
     @property
-    def target_temperature(self) -> float:
+    def native_target_temperature(self) -> float:
         """Midea Water Heater target temperature."""
         return cast("float", self._device.get_attribute("target_temperature"))
 
-    def set_temperature(self, **kwargs: Any) -> None:  # noqa: ANN401
+    def set_temperature(self, **kwargs: Any) -> None:  # ruff:ignore[any-type]
         """Midea Water Heater set temperature."""
         if ATTR_TEMPERATURE not in kwargs:
             return
@@ -170,23 +181,23 @@ class MideaWaterHeater(MideaEntity, WaterHeaterEntity):
             return None
         return cast("list", self._device.preset_modes)
 
-    def turn_on(self, **kwargs: Any) -> None:  # noqa: ANN401, ARG002
+    def turn_on(self, **kwargs: Any) -> None:  # ruff:ignore[any-type, unused-method-argument]
         """Midea Water Heater turn on."""
         self._device.set_attribute(attr="power", value=True)
 
-    def turn_off(self, **kwargs: Any) -> None:  # noqa: ANN401, ARG002
+    def turn_off(self, **kwargs: Any) -> None:  # ruff:ignore[any-type, unused-method-argument]
         """Midea Water Heater turn off."""
         self._device.set_attribute(attr="power", value=False)
 
-    async def async_turn_on(self, **kwargs: Any) -> None:  # noqa: ANN401
+    async def async_turn_on(self, **kwargs: Any) -> None:  # ruff:ignore[any-type]
         """Midea Water Heater async turn on."""
         await self.hass.async_add_executor_job(ft.partial(self.turn_on, **kwargs))
 
-    async def async_turn_off(self, **kwargs: Any) -> None:  # noqa: ANN401
+    async def async_turn_off(self, **kwargs: Any) -> None:  # ruff:ignore[any-type]
         """Midea Water Heater async off."""
         await self.hass.async_add_executor_job(ft.partial(self.turn_off, **kwargs))
 
-    def update_state(self, status: Any) -> None:  # noqa: ANN401, ARG002
+    def update_state(self, status: Any) -> None:  # ruff:ignore[any-type, unused-method-argument]
         """Midea Water Heater update state."""
         if not self.hass:
             _LOGGER.warning(
@@ -195,7 +206,7 @@ class MideaWaterHeater(MideaEntity, WaterHeaterEntity):
                 type(self),
             )
             return
-        self.schedule_update_ha_state()
+        self.schedule_update_if_running()
 
 
 class MideaE2WaterHeater(MideaWaterHeater):
@@ -243,6 +254,16 @@ class MideaE3WaterHeater(MideaWaterHeater):
         super().__init__(device, entity_key)
 
     @property
+    def supported_features(self) -> WaterHeaterEntityFeature:
+        """Midea E3 Water Heater supported features."""
+        # E3 implements turn_on/turn_off and reports on/off state, so advertise
+        # ON_OFF to self-document that support (matches E2).
+        return (
+            WaterHeaterEntityFeature.TARGET_TEMPERATURE
+            | WaterHeaterEntityFeature.ON_OFF
+        )
+
+    @property
     def min_temp(self) -> float:
         """Midea E3 Water Heater min temperature."""
         return E3_TEMPERATURE_MIN
@@ -277,6 +298,27 @@ class MideaC3WaterHeater(MideaWaterHeater):
         super().__init__(device, entity_key)
 
     @property
+    def precision(self) -> float:
+        """Midea C3 Water Heater precision (tank T5 is reported in 0.1 °C)."""
+        return float(PRECISION_TENTHS)
+
+    @property
+    def target_temperature_step(self) -> float | None:
+        """Midea C3 Water Heater target temperature step (from the device)."""
+        step = self._device.temperature_step
+        return None if step is None else float(step)
+
+    @property
+    def supported_features(self) -> WaterHeaterEntityFeature:
+        """Midea C3 Water Heater supported features."""
+        # C3 implements turn_on/turn_off (dhw_power) and reports on/off state,
+        # so advertise ON_OFF to self-document that support (matches E2).
+        return (
+            WaterHeaterEntityFeature.TARGET_TEMPERATURE
+            | WaterHeaterEntityFeature.ON_OFF
+        )
+
+    @property
     def current_operation(self) -> str:
         """Midea C3 Water Heater current operation."""
         return str(
@@ -288,7 +330,7 @@ class MideaC3WaterHeater(MideaWaterHeater):
         )
 
     @property
-    def current_temperature(self) -> float:
+    def native_current_temperature(self) -> float:
         """Midea C3 Water Heater current temperature."""
         return cast(
             "float",
@@ -296,11 +338,11 @@ class MideaC3WaterHeater(MideaWaterHeater):
         )
 
     @property
-    def target_temperature(self) -> float:
+    def native_target_temperature(self) -> float:
         """Midea C3 Water Heater target temperature."""
         return cast("float", self._device.get_attribute(C3Attributes.dhw_target_temp))
 
-    def set_temperature(self, **kwargs: Any) -> None:  # noqa: ANN401
+    def set_temperature(self, **kwargs: Any) -> None:  # ruff:ignore[any-type]
         """Midea C3 Water Heater set temperature."""
         if ATTR_TEMPERATURE not in kwargs:
             return
@@ -317,11 +359,11 @@ class MideaC3WaterHeater(MideaWaterHeater):
         """Midea C3 Water Heater max temperature."""
         return cast("float", self._device.get_attribute(C3Attributes.dhw_temp_max))
 
-    def turn_on(self, **kwargs: Any) -> None:  # noqa: ANN401, ARG002
+    def turn_on(self, **kwargs: Any) -> None:  # ruff:ignore[any-type, unused-method-argument]
         """Midea C3 Water Heater turn on."""
         self._device.set_attribute(attr=C3Attributes.dhw_power, value=True)
 
-    def turn_off(self, **kwargs: Any) -> None:  # noqa: ANN401, ARG002
+    def turn_off(self, **kwargs: Any) -> None:  # ruff:ignore[any-type, unused-method-argument]
         """Midea C3 Water Heater turn off."""
         self._device.set_attribute(attr=C3Attributes.dhw_power, value=False)
 
@@ -357,6 +399,16 @@ class MideaE6WaterHeater(MideaWaterHeater):
         ]
 
     @property
+    def supported_features(self) -> WaterHeaterEntityFeature:
+        """Midea E6 Water Heater supported features."""
+        # E6 implements turn_on/turn_off and reports on/off state, so advertise
+        # ON_OFF to self-document that support (matches E2).
+        return (
+            WaterHeaterEntityFeature.TARGET_TEMPERATURE
+            | WaterHeaterEntityFeature.ON_OFF
+        )
+
+    @property
     def current_operation(self) -> str:
         """Midea E6 Water Heater current operation."""
         if self._use == 0:  # for heating
@@ -378,16 +430,16 @@ class MideaE6WaterHeater(MideaWaterHeater):
         )
 
     @property
-    def current_temperature(self) -> float:
+    def native_current_temperature(self) -> float:
         """Midea E6 Water Heater current temperature."""
         return cast("float", self._device.get_attribute(self._current_temperature_attr))
 
     @property
-    def target_temperature(self) -> float:
+    def native_target_temperature(self) -> float:
         """Midea E6 Water Heater target temperature."""
         return cast("float", self._device.get_attribute(self._target_temperature_attr))
 
-    def set_temperature(self, **kwargs: Any) -> None:  # noqa: ANN401
+    def set_temperature(self, **kwargs: Any) -> None:  # ruff:ignore[any-type]
         """Midea E6 Water Heater set temperature."""
         if ATTR_TEMPERATURE not in kwargs:
             return
@@ -399,7 +451,7 @@ class MideaE6WaterHeater(MideaWaterHeater):
         """Midea E6 Water Heater min temperature."""
         min_temperature = cast(
             "list[str]",
-            self._device.get_attribute(E6Attributes.min_temperature),
+            self._device.get_attribute(E6Attributes.temperature_min),
         )
         return cast(
             "float",
@@ -411,18 +463,18 @@ class MideaE6WaterHeater(MideaWaterHeater):
         """Midea E6 Water Heater max temperature."""
         max_temperature = cast(
             "list[str]",
-            self._device.get_attribute(E6Attributes.max_temperature),
+            self._device.get_attribute(E6Attributes.temperature_max),
         )
         return cast(
             "float",
             max_temperature[self._use],
         )
 
-    def turn_on(self, **kwargs: Any) -> None:  # noqa: ANN401, ARG002
+    def turn_on(self, **kwargs: Any) -> None:  # ruff:ignore[any-type, unused-method-argument]
         """Midea E6 Water Heater turn on."""
         self._device.set_attribute(attr=self._power_attr, value=True)
 
-    def turn_off(self, **kwargs: Any) -> None:  # noqa: ANN401, ARG002
+    def turn_off(self, **kwargs: Any) -> None:  # ruff:ignore[any-type, unused-method-argument]
         """Midea E6 Water Heater turn off."""
         self._device.set_attribute(attr=self._power_attr, value=False)
 
@@ -441,6 +493,7 @@ class MideaCDWaterHeater(MideaWaterHeater):
         """Midea CD Water Heater supported features."""
         return (
             WaterHeaterEntityFeature.TARGET_TEMPERATURE
+            | WaterHeaterEntityFeature.ON_OFF
             | WaterHeaterEntityFeature.OPERATION_MODE
         )
 

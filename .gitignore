@@ -8,3 +8,4 @@ apps/__pycache__/
 picture/
 __pycache__/
 *.pyc
+/cfg/hass/.storage/midea_ac_lan/

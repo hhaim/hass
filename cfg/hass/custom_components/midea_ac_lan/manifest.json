@@ -1,14 +1,20 @@
 {
   "domain": "midea_ac_lan",
   "name": "Midea AC LAN",
-  "codeowners": ["@wuwentao", "@rokam", "@chemelli74", "@Necroneco"],
+  "codeowners": [
+    "@wuwentao"
+  ],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/wuwentao/midea_ac_lan#readme",
   "integration_type": "device",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/wuwentao/midea_ac_lan/issues",
-  "loggers": ["midealocal"],
-  "requirements": ["midea-local==6.5.0"],
-  "version": "v0.6.10"
+  "loggers": [
+    "midealan"
+  ],
+  "requirements": [
+    "midea-lan==2026.12.0"
+  ],
+  "version": "2026.12.0"
 }

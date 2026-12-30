@@ -12,8 +12,9 @@ else:
     from homeassistant.helpers.entity import (  # type: ignore[attr-defined]
         DeviceInfo,
     )
+from homeassistant.helpers.device_registry import CONNECTION_NETWORK_MAC, format_mac
 from homeassistant.helpers.entity import Entity
-from midealocal.device import MideaDevice
+from midealan.device import MideaDevice
 
 from .const import DOMAIN
 from .midea_devices import MIDEA_DEVICES
@@ -27,14 +28,20 @@ class MideaEntity(Entity):
     def __init__(self, device: MideaDevice, entity_key: str) -> None:
         """Initialize Midea base entity."""
         self._device = device
-        self._device.register_update(self.update_state)
         self._config = cast(
             "dict",
             MIDEA_DEVICES[self._device.device_type]["entities"],
         )[entity_key]
         self._entity_key = entity_key
+        self._attribute_key = self._config.get("attribute", entity_key)
+        self._state_attribute_key = self._config.get(
+            "state_attribute",
+            self._attribute_key,
+        )
         self._unique_id = f"{DOMAIN}.{self._device.device_id}_{entity_key}"
-        self.entity_id = self._unique_id
+        # Keep entity_id unset so HA restores the registry value for existing
+        # users and applies its configured format when an ID is explicitly
+        # recreated. The unique_id above remains the stable registry key.
         self._device_name = self._device.name
 
         # HA language setting:
@@ -43,7 +50,7 @@ class MideaEntity(Entity):
         # Entity name translation based on hass.config.language
         # add language in /config/configuration.yaml will disable web UI setting
         # homeassistant:
-        #    language: zh-Hans  # noqa: ERA001
+        #    language: zh-Hans  # ruff:ignore[commented-out-code]
 
         # Translating the name and attributes of entities:
         # https://developers.home-assistant.io/blog/2023/03/27/entity_name_translations/#translating-entity-name
@@ -52,7 +59,13 @@ class MideaEntity(Entity):
         # translation in translations/<lang>.json.
         # If translation exists -> UI shows the translated string.
         # If translation not found -> fallback to "name" / device_class / entity_id.
-        self._attr_translation_key = self._config.get("translation_key")
+        # translation_key_by_model: a model whose panel names differ (e.g. a
+        # dishwasher's programs) can use its own key, so its state names match.
+        by_model = self._config.get("translation_key_by_model", {})
+        self._attr_translation_key = by_model.get(
+            str(self._device.model),
+            self._config.get("translation_key"),
+        )
 
         # has_entity_name: MUST be True in modern HA (old False behavior is deprecated).
         self._attr_has_entity_name = True
@@ -74,23 +87,39 @@ class MideaEntity(Entity):
         # Example: device_class = temperature -> "Temperature".
         elif "device_class" in self._config:
             self._attr_name = None  # Let HA generate from device_class
-        # Step 4: Nothing available,
+        # Step 4: Nothing available (no translation_key, no name, no
+        # device_class). With has_entity_name=True HA already prepends the
+        # device name, so the entity's own name must be None — the entity then
+        # represents the device's main feature and shows just the device name.
+        # (The previous fallback embedded the device name itself, yielding a
+        # doubled "DeviceName DeviceName", or "DeviceName None" when a null
+        # "name" key was present.)
         else:
-            self._attr_name = (
-                f"{self._device_name} {self._config.get('name')}"
-                if "name" in self._config
-                else f"{self._device_name}"
-            )
+            self._attr_name = None
+
+        # Optional entity registry hints from the device config:
+        # - entity_category: mark an entity as CONFIG/DIAGNOSTIC so HA groups it
+        #   away from the main controls.
+        # - entity_registry_enabled_default: hide noisy/raw entities by default;
+        #   users can still opt in from the entity registry.
+        entity_category = self._config.get("entity_category")
+        if entity_category is not None:
+            self._attr_entity_category = entity_category
+        registry_enabled_default = self._config.get(
+            "entity_registry_enabled_default",
+        )
+        if registry_enabled_default is not None:
+            self._attr_entity_registry_enabled_default = registry_enabled_default
 
     @property
     def device(self) -> MideaDevice:
-        """Return device structure."""
+        """Underlying Midea device instance."""
         return self._device
 
     @property
     def device_info(self) -> DeviceInfo:
-        """Return device info."""
-        return {
+        """Device registry info for the entity."""
+        info: DeviceInfo = {
             "manufacturer": "Midea",
             "model": f"{MIDEA_DEVICES[self._device.device_type]['name']} "
             f"{self._device.model}"
@@ -98,32 +127,109 @@ class MideaEntity(Entity):
             "identifiers": {(DOMAIN, str(self._device.device_id))},
             "name": self._device_name,
         }
+        if self._device.mac:
+            info["connections"] = {
+                (CONNECTION_NETWORK_MAC, format_mac(self._device.mac)),
+            }
+        if self._device.serial_number:
+            info["serial_number"] = self._device.serial_number
+        return info
 
     @property
     def unique_id(self) -> str:
-        """Return entity unique id."""
+        """Unique id of the entity."""
         return self._unique_id
 
     @property
     def should_poll(self) -> bool:
-        """Return true is integration should poll."""
+        """Whether the integration should poll for updates."""
         return False
 
     @property
     def available(self) -> bool:
-        """Return entity availability."""
-        return bool(self._device.available)
+        """Whether the entity is available."""
+        if not self._device.available:
+            return False
+        state_attribute = self._config.get("available_attribute")
+        if state_attribute and not self._device.get_attribute(state_attribute):
+            return False
+        value_attribute = self._config.get("available_value_attribute")
+        return (
+            value_attribute is None
+            or self._device.get_attribute(value_attribute) is not None
+        )
 
     @property
     def icon(self) -> str:
-        """Return entity icon."""
+        """Icon for the entity."""
         return cast("str", self._config.get("icon"))
 
+    async def async_added_to_hass(self) -> None:
+        """Subscribe to device updates once the entity is added to HA.
+
+        Registering the callback here (rather than in ``__init__``) ensures an
+        entity that is constructed but never added to HA never receives updates,
+        which avoids the recurring "HASS is None" warnings.
+        """
+        await super().async_added_to_hass()
+        self._device.register_update(self.update_state)
+
+    async def async_will_remove_from_hass(self) -> None:
+        """Unsubscribe from device updates when the entity is removed from HA."""
+        await super().async_will_remove_from_hass()
+        self._device.unregister_update(self.update_state)
+
     @callback
-    def update_state(self, status: Any) -> None:  # noqa: ANN401
+    def schedule_update_if_running(self) -> None:
+        """Schedule a state write unless HA is shutting down.
+
+        Shared by the base ``update_state`` and by the per-device-type
+        subclasses that override it (climate, fan, light, water_heater,
+        humidifier), so the shutdown guard lives in exactly one place and the
+        main control entities are protected too (issues #798 and #809).
+
+        The caller is responsible for the ``self.hass is None`` guard.
+
+        Raises:
+            RuntimeError: If ``schedule_update_ha_state()`` fails for a reason
+                other than the event loop being closed during shutdown.
+
+        """
+        if self.hass.is_stopping:
+            _LOGGER.debug(
+                "MideaEntity update_state for %s [%s]: HASS is stopping",
+                self.name,
+                type(self),
+            )
+            return
+
+        # A device background thread can still deliver an update after the HA
+        # event loop has been closed during shutdown. Scheduling a state write
+        # then raises RuntimeError because the loop is already closed (issues
+        # #798 and #809). The is_stopping guard above covers the common case,
+        # but a race remains between that check and the schedule call, so also
+        # guard against the closed loop and swallow the residual RuntimeError.
+        if self.hass.loop.is_closed():
+            return
+        try:
+            self.schedule_update_ha_state()
+        except RuntimeError:
+            # Only swallow the shutdown race; re-raise any unrelated RuntimeError.
+            if not self.hass.loop.is_closed():
+                raise
+            _LOGGER.debug(
+                "Ignoring update for %s: event loop closed during shutdown",
+                self.name,
+            )
+
+    @callback
+    def update_state(self, status: Any) -> None:  # ruff:ignore[any-type]
         """Update entity state."""
         if not self.hass:
-            _LOGGER.warning(
+            # Defensive guard for the is_stopping access below. Since the update
+            # callback is now registered in async_added_to_hass (#869), hass is
+            # always set on the normal path, so this is debug (like is_stopping).
+            _LOGGER.debug(
                 "MideaEntity update_state for %s [%s] with status %s: HASS is None",
                 self.name,
                 type(self),
@@ -131,14 +237,11 @@ class MideaEntity(Entity):
             )
             return
 
-        if self.hass.is_stopping:
-            _LOGGER.debug(
-                "MideaEntity update_state for %s [%s] with status %s: HASS is stopping",
-                self.name,
-                type(self),
-                status,
-            )
+        if (
+            self._state_attribute_key not in status
+            and "available" not in status
+            and self._config.get("available_attribute") not in status
+        ):
             return
 
-        if self._entity_key in status or "available" in status:
-            self.schedule_update_ha_state()
+        self.schedule_update_if_running()

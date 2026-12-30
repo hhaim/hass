@@ -9,7 +9,7 @@ The solution is to check uptime and add diff to the counter value
 import logging
 import json
 import re
-from datetime import timedelta
+from collections.abc import Callable
 from typing import Optional, Any, Dict
 
 import voluptuous as vol
@@ -58,7 +58,7 @@ from homeassistant.components import mqtt
 import homeassistant.helpers.config_validation as cv
 from homeassistant.helpers.typing import  ConfigType
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
-from homeassistant.helpers.event import (async_track_point_in_utc_time,async_track_time_interval)
+from homeassistant.helpers.event import async_call_later
 from homeassistant.util import dt as dt_util
 from homeassistant.helpers.restore_state import RestoreEntity
 
@@ -146,11 +146,11 @@ class MqttTasmotaCounter(RestoreEntity):
         self._short_topic = stopic
                 
         self._expire_after = config.get(CONF_EXPIRE_AFTER)
-        self._couner_id = config.get(CONF_ID)
+        self._cancel_expiry: Callable[[], None] | None = None
+        self._counter_key = f"C{pindex}"
         self._qos = DEFAULT_QOS
         self._unit_of_measurement = config.get(CONF_UNIT_OF_MEASUREMENT)
         self._template = config.get(CONF_VALUE_TEMPLATE)
-        self._mqtt_update = True
         self._icon = config.get(CONF_ICON)
         self._available = True
         self._attr_unique_id = f"tasmota_{slugify(stopic)}_{slugify(str(pindex)) if pindex else 'main'}"
@@ -158,11 +158,6 @@ class MqttTasmotaCounter(RestoreEntity):
         self._sub_state = None
         self._sub_availability = None
         
-        # start keepalive 
-        if self._expire_after is not None and self._expire_after > 0:
-            async_track_time_interval(
-                 self.hass, self._async_keepalive, timedelta(seconds=self._expire_after))
-
     @property
     def device_info(self) -> DeviceInfo:
         """Return device information for this entity."""
@@ -223,7 +218,7 @@ class MqttTasmotaCounter(RestoreEntity):
             },
          )
 
-        self._sub_state = await subscription.async_subscribe_topics(
+        await subscription.async_subscribe_topics(
             self.hass,
             self._sub_state)
 
@@ -238,74 +233,76 @@ class MqttTasmotaCounter(RestoreEntity):
          )
 
         # Subscribe to availability topic
-        self._sub_availability = await subscription.async_subscribe_topics(
+        await subscription.async_subscribe_topics(
             self.hass,
             self._sub_availability
         )
+        self._schedule_expiry()
 
     async def async_will_remove_from_hass(self):
-        """Unsubscribe when removed."""
-        self._sub_state = await subscription.async_unsubscribe_topics(
+        """Cancel expiry and unsubscribe when removed."""
+        self._cancel_expiration()
+        self._sub_state = subscription.async_unsubscribe_topics(
             self.hass, self._sub_state
         )
-        self._sub_availability = await subscription.async_unsubscribe_topics(
+        self._sub_availability = subscription.async_unsubscribe_topics(
             self.hass, self._sub_availability
         )
 
 
-    #COUNTER":{"C1":0}
-    def update_mqtt_sensor (self,payload):
-        CNT='COUNTER'
+    def update_mqtt_sensor(self, payload):
+        """Process readings for this counter channel."""
         try:
             message = json.loads(payload)
-            if CNT in message:
-                c='C{}'.format(self._couner_id)
-                new_counter=int(message[CNT][c])
-                self.update_counter(new_counter)
-            else:
-               _LOGGER.error("Unable to find %s in payload %s", CNT,payload)
-               return
-        except ValueError:
-            # If invalid JSON
-          _LOGGER.error("Unable to parse payload as JSON: %s", payload)
-          return
+        except (TypeError, ValueError):
+            _LOGGER.warning("Invalid counter JSON for %s", self.entity_id)
+            return
+        if not isinstance(message, dict):
+            return
+        counters = message.get("COUNTER")
+        if not isinstance(counters, dict) or self._counter_key not in counters:
+            return
+        try:
+            new_counter = int(counters[self._counter_key])
+        except (TypeError, ValueError, OverflowError):
+            _LOGGER.warning("Invalid %s reading for %s", self._counter_key, self.entity_id)
+            return
+        self.update_counter(new_counter)
 
+    def _cancel_expiration(self) -> None:
+        if self._cancel_expiry is not None:
+            self._cancel_expiry()
+            self._cancel_expiry = None
 
-    async def _async_keepalive(self,time=None):
-        # kind of watchdog 
-        if self._mqtt_update:
-            self._mqtt_update = False
-        else:
-            self._m_state = STATE_UNKNOWN
-            self.async_write_ha_state()
+    def _schedule_expiry(self) -> None:
+        if self._expire_after:
+            self._cancel_expiration()
+            self._cancel_expiry = async_call_later(
+                self.hass, self._expire_after, self._expire_counter
+            )
 
+    @callback
+    def _expire_counter(self, _now) -> None:
+        self._cancel_expiry = None
+        self._state = STATE_UNKNOWN
+        self.async_write_ha_state()
 
-    def update_counter(self,new_counter):
-        if self._valid_ref:
-            diff = 0  
-            if new_counter > self._old_value:
-                  diff = new_counter - self._old_value
-            else:
-               self._old_value = new_counter
-               self.update_state_value ()
-               self.async_write_ha_state()
-
-            if diff == 0:
-                return;
+    def update_counter(self, new_counter: int) -> None:
+        if self._valid_ref and new_counter > self._old_value:
+            diff = new_counter - self._old_value
             if diff > self._max_valid_diff:
-                _LOGGER.error("diff is too high (%d) somthing is wrong new:(%d) - old:(%d) ", diff,new_counter ,self._old_value)
-                diff = self._max_valid_diff
-            else:
-               self._mqtt_update = True
-               self._value += diff
-               self._old_value = new_counter
-               self.update_state_value ()
-               self.async_write_ha_state()
-        else:
-            # set new value 
-            self._old_value = new_counter
-            self._valid_ref = True
-            self.async_write_ha_state()
+                _LOGGER.warning(
+                    "Ignoring counter jump for %s from %d to %d",
+                    self.entity_id, self._old_value, new_counter,
+                )
+                return
+            self._value += diff
+
+        self._old_value = new_counter
+        self._valid_ref = True
+        self.update_state_value()
+        self._schedule_expiry()
+        self.async_write_ha_state()
 
 
     def update_state_value (self):
@@ -434,8 +431,9 @@ class MqttTasmotaCounter(RestoreEntity):
         # Update valid reference flag based on uptime
         self._valid_ref = self._uptime_sec > 0
         
-        # Update the state after restoration
-        self.update_state_value()
+        # A stale value stays unknown until a new reading arrives.
+        if state.state != STATE_UNKNOWN:
+            self.update_state_value()
         
         _LOGGER.info(
             "State restoration completed for %s: value=%s, old_value=%s, uptime=%s, valid_ref=%s",

@@ -22,7 +22,7 @@
           "account": "Fiók",
           "password": "Jelszó"
         },
-        "description": "Jelentkezzen be és tárolja el Midea-fiókját, kizárólag a készülékei információinak a megszerzéséhez.\nAz összes készülékének beállítása után eltávolíthatja ezt a konfigurációt.",
+        "description": "Jelentkezzen be, és kérje le a készülék tokenjét.\n\n\nJelenleg csak személyes SmartHome- és Meiju-fiókokkal lehet lekérni a készülékek Tokenjeit. Részletekért lásd a README dokumentációt.",
         "title": "Bejelentkezés"
       },
       "discovery": {
@@ -63,6 +63,60 @@
   },
   "entity": {
     "binary_sensor": {
+      "defrosting": {
+        "name": "Leolvasztás"
+      },
+      "door_auto_open": {
+        "name": "Automatikus ajtónyitás (utolsó program)"
+      },
+      "uv": {
+        "name": "UV"
+      },
+      "dry": {
+        "name": "Szárítás"
+      },
+      "dry_status": {
+        "name": "Szárítás folyamatban"
+      },
+      "storage_status": {
+        "name": "Tárolás aktív"
+      },
+      "waterswitch": {
+        "name": "Vízkapcsoló"
+      },
+      "water_lack": {
+        "name": "Vízhiány"
+      },
+      "wifi_unabled": {
+        "name": "WiFi letiltva"
+      },
+      "auto_throw": {
+        "name": "Automatikus adagolás"
+      },
+      "lock_power": {
+        "name": "Bekapcsolás-zár"
+      },
+      "beep_control": {
+        "name": "Hangjelzés"
+      },
+      "light_btn_on": {
+        "name": "Gombvilágítás"
+      },
+      "light_strip_on": {
+        "name": "Fénycsík"
+      },
+      "warm_power": {
+        "name": "Fűtés üzem"
+      },
+      "cold_power": {
+        "name": "Hűtés üzem"
+      },
+      "sleep_power": {
+        "name": "Alvó üzem"
+      },
+      "pump_on": {
+        "name": "Szivattyú be"
+      },
       "bar_door": {
         "name": "Bar Door"
       },
@@ -84,6 +138,12 @@
       "burning_state": {
         "name": "Burning State"
       },
+      "clean_scale": {
+        "name": "Vízkőmentesítés"
+      },
+      "clean_sink_ponding": {
+        "name": "Vízgyűjtő medence"
+      },
       "cleaning_reminder": {
         "name": "Cleaning Reminder"
       },
@@ -92,6 +152,15 @@
       },
       "cooking": {
         "name": "Cooking"
+      },
+      "dissipate_heat": {
+        "name": "Hőelvezetés"
+      },
+      "door": {
+        "name": "Ajtó"
+      },
+      "error_code": {
+        "name": "Hibakód"
       },
       "filter_change_reminder": {
         "name": "Filter Change Reminder"
@@ -108,6 +177,9 @@
       "flex_zone_door_overtime": {
         "name": "Flex Zone Door"
       },
+      "flip_side": {
+        "name": "Megfordítás"
+      },
       "freezer_door": {
         "name": "Freezer Door"
       },
@@ -120,11 +192,38 @@
       "heating": {
         "name": "Heating"
       },
+      "dispensing": {
+        "name": "Vízadagolás"
+      },
+      "lack_water": {
+        "name": "Vízhiány"
+      },
+      "standby": {
+        "name": "Készenlét"
+      },
+      "hot_water_dispensing": {
+        "name": "Forróvíz-adagolás"
+      },
+      "fault": {
+        "name": "Hiba"
+      },
       "heating_working": {
         "name": "Heating Working Status"
       },
+      "high_temperature": {
+        "name": "Magas hőmérséklet"
+      },
+      "high_temperature_lock": {
+        "name": "Magas hőmérséklet zárolás"
+      },
+      "high_temperature_work": {
+        "name": "Magas hőmérséklet üzemmód"
+      },
       "keep_warm": {
         "name": "Keep Warm"
+      },
+      "leak_water": {
+        "name": "Vízszivárgás"
       },
       "lid_status": {
         "name": "Lid Status"
@@ -138,11 +237,41 @@
       "middle_compartment_preheating": {
         "name": "Middle Compartment Preheating"
       },
+      "top_elec_heat": {
+        "name": "Felső elektromos fűtés"
+      },
+      "bottom_elec_heat": {
+        "name": "Alsó elektromos fűtés"
+      },
+      "mute_effect": {
+        "name": "Némítás hatása"
+      },
+      "mute_status": {
+        "name": "Némítás állapota"
+      },
+      "multi_terminal": {
+        "name": "Több terminál"
+      },
       "oilcup_full": {
         "name": "Oil-cup Full"
       },
+      "ota": {
+        "name": "OTA"
+      },
+      "pre_heat": {
+        "name": "Előmelegítés"
+      },
+      "probe": {
+        "name": "Mérőpálca"
+      },
+      "probe_mode": {
+        "name": "Mérőpálca mód"
+      },
       "protection": {
         "name": "Protection"
+      },
+      "reaction": {
+        "name": "Reakció"
       },
       "refrigerator_door": {
         "name": "Refrigerator Door"
@@ -153,11 +282,92 @@
       "rinse_aid": {
         "name": "Rinse Aid Shortage"
       },
+      "rsj_stand_by": {
+        "name": "Készenlét"
+      },
       "salt": {
         "name": "Salt Shortage"
       },
       "seat_status": {
         "name": "Seat Status"
+      },
+      "smart_grid": {
+        "name": "Okos hálózat"
+      },
+      "eco": {
+        "name": "ECO"
+      },
+      "maintenance_reminder": {
+        "name": "Karbantartási emlékeztető"
+      },
+      "dr_enable": {
+        "name": "Igényválasz"
+      },
+      "electric_rod_exception": {
+        "name": "Elektromos fűtőszál hibája"
+      },
+      "ac_heater_priority": {
+        "name": "Hőszivattyú elsőbbség"
+      },
+      "high_temp_reminder": {
+        "name": "Magas hőmérséklet emlékeztető"
+      },
+      "new_version_water_heater": {
+        "name": "Bővített vízmelegítő protokoll"
+      },
+      "heat_recovery_status": {
+        "name": "Hővisszanyerés"
+      },
+      "holiday_mode": {
+        "name": "Nyaralási mód"
+      },
+      "hybrid_motion_mode": {
+        "name": "Hibrid mozgás mód"
+      },
+      "support_boost_mode": {
+        "name": "Boost mód támogatása"
+      },
+      "support_silent_mode": {
+        "name": "Csendes mód támogatása"
+      },
+      "support_remaining_hot_water": {
+        "name": "Maradék melegvíz támogatása"
+      },
+      "support_electric_mode": {
+        "name": "Elektromos mód támogatása"
+      },
+      "support_auto_disinfect": {
+        "name": "Automatikus fertőtlenítés támogatása"
+      },
+      "support_force_e_heating": {
+        "name": "Kényszerített elektromos fűtés támogatása"
+      },
+      "support_tou": {
+        "name": "Időalapú használat támogatása"
+      },
+      "support_ac_heater_priority": {
+        "name": "Hőszivattyú elsőbbség támogatása"
+      },
+      "support_heat_recovery": {
+        "name": "Hővisszanyerés támogatása"
+      },
+      "support_heat_pump_mode": {
+        "name": "Hőszivattyú mód támogatása"
+      },
+      "support_smart_mode": {
+        "name": "Intelligens mód támogatása"
+      },
+      "support_negative_temperature": {
+        "name": "Negatív hőmérséklet támogatása"
+      },
+      "maintain_warn": {
+        "name": "Karbantartási figyelmeztetés"
+      },
+      "order1_effect": {
+        "name": "1. ütemezés aktív"
+      },
+      "order2_effect": {
+        "name": "2. ütemezés aktív"
       },
       "status_dhw": {
         "name": "DHW status"
@@ -206,6 +416,563 @@
       },
       "zone2_water_temp_mode": {
         "name": "Zone2 Water-temperature Mode"
+      },
+      "microcrystal_fresh": {
+        "name": "Mikrokristályos frissítés"
+      },
+      "electronic_smell": {
+        "name": "Szagtalanító sterilizálás"
+      },
+      "water_pump_running": {
+        "name": "Vízszivattyú működik"
+      },
+      "filter_status": {
+        "name": "Szűrő riasztás"
+      },
+      "standby_status": {
+        "name": "Készenléti állapot"
+      },
+      "out_water": {
+        "name": "Vízkiadás"
+      },
+      "out_hot_water": {
+        "name": "Melegvíz-kiadás"
+      },
+      "backflow": {
+        "name": "Visszafolyás"
+      },
+      "sleep_status": {
+        "name": "Alvó állapot"
+      },
+      "alarm_on": {
+        "name": "Hiba - Riasztás"
+      },
+      "aux_heat_on": {
+        "name": "Fűtőbetét - Kiegészítő hőforrás"
+      },
+      "compressor_on": {
+        "name": "Kompresszor - Működik"
+      },
+      "cool_capability": {
+        "name": "Képesség - Hűtés"
+      },
+      "crankcase_heater_on": {
+        "name": "Fűtőbetét - Forgattyúház"
+      },
+      "dhw_capability": {
+        "name": "Képesség - HMV"
+      },
+      "disinfect_run": {
+        "name": "HMV - Fertőtlenítés fut"
+      },
+      "double_zone": {
+        "name": "Képesség - Két zóna"
+      },
+      "eco_function_state": {
+        "name": "Üzemmód - ECO funkció"
+      },
+      "eco_timer_state": {
+        "name": "Üzemmód - ECO időzítő"
+      },
+      "heat_capability": {
+        "name": "Képesség - Fűtés"
+      },
+      "hmi_energy_ana_set_en": {
+        "name": "Képesség - Energiaelemzés (HMI)"
+      },
+      "ibh1_on": {
+        "name": "Fűtőbetét - IBH1"
+      },
+      "ibh2_on": {
+        "name": "Fűtőbetét - IBH2"
+      },
+      "load_output_tbh": {
+        "name": "Fűtőbetét - Tároló (TBH)"
+      },
+      "pump_c_running": {
+        "name": "Pump_C - Kevert kör 2. zóna"
+      },
+      "pump_d_running": {
+        "name": "Pump_D - HMV"
+      },
+      "pump_i_running": {
+        "name": "Pump_I - Belső"
+      },
+      "pump_o_running": {
+        "name": "Pump_O - Külső"
+      },
+      "pump_s_running": {
+        "name": "Pump_S - Napkollektor"
+      },
+      "remote_onoff": {
+        "name": "Képesség - Távoli be/ki"
+      },
+      "room_thermal_state": {
+        "name": "Állapot - Szobatermosztát"
+      },
+      "room_thermal_support": {
+        "name": "Képesség - Szobatermosztát"
+      },
+      "status_cool": {
+        "name": "Állapot - Hűtés"
+      },
+      "sv1_open": {
+        "name": "SV1 - Szelep (HMV)"
+      },
+      "sv2_open": {
+        "name": "SV2 - Szelep (Fűtés)"
+      },
+      "sv3_open": {
+        "name": "SV3 - Szelep"
+      },
+      "sys_energy_ana_en": {
+        "name": "Képesség - Energiaelemzés (Rendszer)"
+      },
+      "tbh_control": {
+        "name": "Képesség - TBH vezérlés"
+      },
+      "time_set": {
+        "name": "Képesség - Idő beállítva"
+      },
+      "ac_air_direction": {
+        "name": "AC légirány"
+      },
+      "ac_cooling_fan": {
+        "name": "AC hűtőventilátor"
+      },
+      "ac_draining_pump": {
+        "name": "AC leeresztő szivattyú"
+      },
+      "ac_low_temperature": {
+        "name": "AC alacsony hőmérséklet"
+      },
+      "ac_over_temperature": {
+        "name": "AC túlmelegedés"
+      },
+      "ac_swing": {
+        "name": "AC lengetés"
+      },
+      "ac_water_full": {
+        "name": "AC víztartály tele"
+      },
+      "b2_downstair_clean_tips": {
+        "name": "Gőzsütő alsó tisztítás tipp"
+      },
+      "b2_downstair_door": {
+        "name": "Gőzsütő alsó ajtó"
+      },
+      "b2_downstair_fresh_water": {
+        "name": "Gőzsütő alsó frissvíz"
+      },
+      "b2_downstair_light": {
+        "name": "Gőzsütő alsó világítás"
+      },
+      "b2_downstair_lock": {
+        "name": "Gőzsütő alsó zár"
+      },
+      "b2_downstair_must_clean_tips": {
+        "name": "Gőzsütő alsó kötelező tisztítás tipp"
+      },
+      "b2_downstair_water_shortage": {
+        "name": "Gőzsütő alsó vízhiány"
+      },
+      "b2_upstair_clean_tips": {
+        "name": "Gőzsütő felső tisztítás tipp"
+      },
+      "b2_upstair_door": {
+        "name": "Gőzsütő felső ajtó"
+      },
+      "b2_upstair_fresh_water": {
+        "name": "Gőzsütő felső frissvíz"
+      },
+      "b2_upstair_light": {
+        "name": "Gőzsütő felső világítás"
+      },
+      "b2_upstair_lock": {
+        "name": "Gőzsütő felső zár"
+      },
+      "b2_upstair_must_clean_tips": {
+        "name": "Gőzsütő felső kötelező tisztítás tipp"
+      },
+      "b2_upstair_water_shortage": {
+        "name": "Gőzsütő felső vízhiány"
+      },
+      "b3_downstair_door": {
+        "name": "Gőzszekrény alsó ajtó"
+      },
+      "b3_downstair_door_lock": {
+        "name": "Gőzszekrény alsó ajtózár"
+      },
+      "b3_downstair_infrared": {
+        "name": "Gőzszekrény alsó infravörös"
+      },
+      "b3_downstair_ultraviolet": {
+        "name": "Gőzszekrény alsó ultraibolya"
+      },
+      "b3_upstair_door": {
+        "name": "Gőzszekrény felső ajtó"
+      },
+      "b3_upstair_door_lock": {
+        "name": "Gőzszekrény felső ajtózár"
+      },
+      "b3_upstair_infrared": {
+        "name": "Gőzszekrény felső infravörös"
+      },
+      "b3_upstair_ultraviolet": {
+        "name": "Gőzszekrény felső ultraibolya"
+      },
+      "b6_tvoc_status": {
+        "name": "Páraelszívó TVOC állapot"
+      },
+      "b6_delay_gear_linkage": {
+        "name": "Páraelszívó késleltetett fokozat összekapcsolás"
+      },
+      "b6_delay_time": {
+        "name": "Páraelszívó késleltetési idő"
+      },
+      "b6_gesture_status": {
+        "name": "Páraelszívó kézmozdulat állapot"
+      },
+      "b6_infrared_status": {
+        "name": "Páraelszívó infravörös állapot"
+      },
+      "b6_lock": {
+        "name": "Páraelszívó zár"
+      },
+      "b6_power_on_light": {
+        "name": "Páraelszívó bekapcsoláskor világítás"
+      },
+      "b6_smoke_detector": {
+        "name": "Páraelszívó füstérzékelő"
+      },
+      "b6_smoke_stove_linkage": {
+        "name": "Páraelszívó füst-főzőlap összekapcsolás"
+      },
+      "b7_left_dry_burning": {
+        "name": "Gázfőzőlap bal szárazon égés"
+      },
+      "b7_left_dry_burning_invalid": {
+        "name": "Gázfőzőlap bal szárazon égés érvénytelen"
+      },
+      "b7_left_gas_leakage": {
+        "name": "Gázfőzőlap bal gázszivárgás"
+      },
+      "b7_left_has_fire": {
+        "name": "Gázfőzőlap bal van láng"
+      },
+      "b7_left_has_pot": {
+        "name": "Gázfőzőlap bal van edény"
+      },
+      "b7_right_dry_burning": {
+        "name": "Gázfőzőlap jobb szárazon égés"
+      },
+      "b7_right_dry_burning_invalid": {
+        "name": "Gázfőzőlap jobb szárazon égés érvénytelen"
+      },
+      "b7_right_gas_leakage": {
+        "name": "Gázfőzőlap jobb gázszivárgás"
+      },
+      "b7_right_has_fire": {
+        "name": "Gázfőzőlap jobb van láng"
+      },
+      "b7_right_has_pot": {
+        "name": "Gázfőzőlap jobb van edény"
+      },
+      "bf_door": {
+        "name": "Sütő ajtó"
+      },
+      "bf_error": {
+        "name": "Sütő hiba"
+      },
+      "bf_flip": {
+        "name": "Sütő átfordítás"
+      },
+      "bf_hightemp_error": {
+        "name": "Sütő magas hőmérséklet hiba"
+      },
+      "bf_hightemp_lock": {
+        "name": "Sütő magas hőmérséklet zár"
+      },
+      "bf_hightemp_over": {
+        "name": "Sütő magas hőmérséklet túllépés"
+      },
+      "bf_hotwind": {
+        "name": "Sütő forrólevegő"
+      },
+      "bf_hotwind_set": {
+        "name": "Sütő forrólevegő beállítás"
+      },
+      "bf_hydrops_full": {
+        "name": "Sütő kondenzvíztartály tele"
+      },
+      "bf_light": {
+        "name": "Sütő világítás"
+      },
+      "bf_lock": {
+        "name": "Sütő zár"
+      },
+      "bf_off_fromapp": {
+        "name": "Sütő kikapcsolás alkalmazásból"
+      },
+      "bf_on_smart": {
+        "name": "Sütő intelligens bekapcsolás"
+      },
+      "bf_order": {
+        "name": "Sütő időzítés"
+      },
+      "bf_order_time_isabsolute": {
+        "name": "Sütő időzítés abszolút idő"
+      },
+      "bf_overheat": {
+        "name": "Sütő túlmelegedés"
+      },
+      "bf_preheat": {
+        "name": "Sütő előmelegítés"
+      },
+      "bf_preheat_done": {
+        "name": "Sütő előmelegítés kész"
+      },
+      "bf_preheat_set": {
+        "name": "Sütő előmelegítés beállítás"
+      },
+      "bf_probe": {
+        "name": "Sütő maghőmérő"
+      },
+      "bf_probe_meat": {
+        "name": "Sütő maghőmérő hús"
+      },
+      "bf_radiating": {
+        "name": "Sütő sugárzás"
+      },
+      "bf_repair_cook": {
+        "name": "Sütő főzés helyreállítás"
+      },
+      "bf_sabbath": {
+        "name": "Sütő sabbat üzemmód"
+      },
+      "bf_scalehandling_remind": {
+        "name": "Sütő vízkőmentesítés emlékeztető"
+      },
+      "bf_sensor": {
+        "name": "Sütő érzékelő"
+      },
+      "bf_stove_1": {
+        "name": "Sütő főzőzóna 1"
+      },
+      "bf_stove_2": {
+        "name": "Sütő főzőzóna 2"
+      },
+      "bf_stove_3": {
+        "name": "Sütő főzőzóna 3"
+      },
+      "bf_stove_4": {
+        "name": "Sütő főzőzóna 4"
+      },
+      "bf_stove_5": {
+        "name": "Sütő főzőzóna 5"
+      },
+      "bf_temp_fahrenheit": {
+        "name": "Sütő hőmérséklet Fahrenheit"
+      },
+      "bf_time_synchronization": {
+        "name": "Sütő időszinkronizálás"
+      },
+      "bf_turntable": {
+        "name": "Sütő forgótányér"
+      },
+      "bf_turntable_reset": {
+        "name": "Sütő forgótányér visszaállítás"
+      },
+      "bf_upload_interval": {
+        "name": "Sütő feltöltési időköz"
+      },
+      "bf_voice_identify": {
+        "name": "Sütő hangfelismerés"
+      },
+      "bf_voice_module": {
+        "name": "Sütő hangmodul"
+      },
+      "bf_water_box": {
+        "name": "Sütő víztartály"
+      },
+      "bf_water_change": {
+        "name": "Sütő vízcsere"
+      },
+      "bf_water_shortage": {
+        "name": "Sütő vízhiány"
+      },
+      "bf_wintersummertime": {
+        "name": "Sütő nyári-téli időszámítás"
+      },
+      "e7_left_bottom_has_pot": {
+        "name": "Indukció bal alsó van edény"
+      },
+      "e7_left_has_pot": {
+        "name": "Indukció bal van edény"
+      },
+      "e7_left_top_has_pot": {
+        "name": "Indukció bal felső van edény"
+      },
+      "e7_right_bottom_has_pot": {
+        "name": "Indukció jobb alsó van edény"
+      },
+      "e7_right_has_pot": {
+        "name": "Indukció jobb van edény"
+      },
+      "e7_right_top_has_pot": {
+        "name": "Indukció jobb felső van edény"
+      },
+      "sp_fandrying_door": {
+        "name": "Edénytartó ventilátoros szárítás ajtó"
+      },
+      "sp_fandrying_setting_automode": {
+        "name": "Edénytartó ventilátoros szárítás automatikus üzemmód beállítás"
+      },
+      "sp_fandrying_setting_linkage": {
+        "name": "Edénytartó ventilátoros szárítás összekapcsolás beállítás"
+      },
+      "sp_fandrying_setting_linkcooker": {
+        "name": "Edénytartó ventilátoros szárítás főzőkészülék-összekapcsolás"
+      },
+      "sp_fandrying_setting_sync": {
+        "name": "Edénytartó ventilátoros szárítás szinkronizálás beállítás"
+      },
+      "sp_heatingdisk_door": {
+        "name": "Edénytartó melegítőlap ajtó"
+      },
+      "sp_heatingdisk_setting_automode": {
+        "name": "Edénytartó melegítőlap automatikus üzemmód beállítás"
+      },
+      "sp_heatingdisk_setting_linkage": {
+        "name": "Edénytartó melegítőlap összekapcsolás beállítás"
+      },
+      "sp_heatingdisk_setting_linkcooker": {
+        "name": "Edénytartó melegítőlap főzőkészülék-összekapcsolás"
+      },
+      "sp_heatingdisk_setting_sync": {
+        "name": "Edénytartó melegítőlap szinkronizálás beállítás"
+      },
+      "sp_uvc_door": {
+        "name": "Edénytartó UVC ajtó"
+      },
+      "sp_uvc_setting_automode": {
+        "name": "Edénytartó UVC automatikus üzemmód beállítás"
+      },
+      "sp_uvc_setting_linkage": {
+        "name": "Edénytartó UVC összekapcsolás beállítás"
+      },
+      "sp_uvc_setting_linkcooker": {
+        "name": "Edénytartó UVC főzőkészülék-összekapcsolás"
+      },
+      "sp_uvc_setting_sync": {
+        "name": "Edénytartó UVC szinkronizálás beállítás"
+      },
+      "total_water_shortage": {
+        "name": "Vízhiány"
+      },
+      "door_open": {
+        "name": "Ajtó Nyitva"
+      },
+      "turntable": {
+        "name": "Forgótányér"
+      },
+      "lack_box": {
+        "name": "Hiányzó Tartály"
+      },
+      "change_water": {
+        "name": "Vízcsere Emlékeztető"
+      },
+      "ramadan": {
+        "name": "Ramadán"
+      },
+      "laundry_appointment": {
+        "name": "Foglalás"
+      },
+      "has_token": {
+        "name": "Van token"
+      },
+      "humidify": {
+        "name": "Párásítás"
+      },
+      "speedy": {
+        "name": "Gyorsmosás"
+      },
+      "lock": {
+        "name": "Gyerekzár"
+      },
+      "beforehand_wash": {
+        "name": "Előmosás"
+      },
+      "steam_wash": {
+        "name": "Gőzmosás"
+      },
+      "add_rinse": {
+        "name": "Extra öblítés"
+      },
+      "wind_dispel": {
+        "name": "Friss levegő"
+      },
+      "remote_control_flag": {
+        "name": "Távvezérlés"
+      },
+      "gas_warn": {
+        "name": "Gázriasztás"
+      },
+      "left_smart_bl": {
+        "name": "Bal égő: Intelligens szárazonfutás-védelem"
+      },
+      "right_smart_bl": {
+        "name": "Jobb égő: Intelligens szárazonfutás-védelem"
+      },
+      "menu_mark": {
+        "name": "Menüjelölés"
+      },
+      "fan": {
+        "name": "Ventilátor"
+      },
+      "light": {
+        "name": "Világítás"
+      },
+      "aux_load": {
+        "name": "Segédterhelés"
+      },
+      "half_heat": {
+        "name": "Féltartályos fűtés"
+      },
+      "fast_hot_power": {
+        "name": "Gyorsfűtés"
+      },
+      "water_flow": {
+        "name": "Vízáramlás"
+      }
+    },
+    "button": {
+      "filter_reset": {
+        "name": "Szűrőemlékeztető visszaállítása"
+      },
+      "start_delayed": {
+        "name": "Késleltetett indítás"
+      },
+      "pause": {
+        "name": "Szünet"
+      },
+      "resume": {
+        "name": "Folytatás"
+      },
+      "cancel": {
+        "name": "Megszakítás"
+      },
+      "start": {
+        "name": "Indítás"
+      },
+      "laundry_cancel_appointment": {
+        "name": "Foglalás törlése"
+      },
+      "left_power": {
+        "name": "Bal égő begyújtása"
+      },
+      "right_power": {
+        "name": "Jobb égő begyújtása"
       }
     },
     "climate": {
@@ -214,11 +981,32 @@
       },
       "climate_zone2": {
         "name": "Zone2 Thermostat"
+      },
+      "climate_key": {
+        "state_attributes": {
+          "fan_mode": {
+            "state": {
+              "silent": "Csendes",
+              "full": "Teljes"
+            }
+          }
+        }
       }
     },
     "fan": {
+      "fan": {
+        "name": "Ventilátor"
+      },
       "fresh_air": {
         "name": "Fresh Air"
+      },
+      "fresh_air_exhaust": {
+        "name": "Frisslevegő elszívás"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Világítás"
       }
     },
     "lock": {
@@ -227,6 +1015,48 @@
       }
     },
     "number": {
+      "work_status": {
+        "name": "Működési állapot"
+      },
+      "function_num": {
+        "name": "Funkció száma"
+      },
+      "fire_level": {
+        "name": "Fűtési szint"
+      },
+      "time_reserve_hr": {
+        "name": "Foglalási órák"
+      },
+      "time_reserve_min": {
+        "name": "Foglalási percek"
+      },
+      "definite_time_hr": {
+        "name": "Időzítő órái"
+      },
+      "definite_time_min": {
+        "name": "Időzítő percei"
+      },
+      "curtain_position": {
+        "name": "Pozíció"
+      },
+      "storage_set_time": {
+        "name": "Tárolás időtartama"
+      },
+      "delay_minutes": {
+        "name": "Késleltetés"
+      },
+      "wash_region": {
+        "name": "Mosási zóna"
+      },
+      "water_level": {
+        "name": "Vízszint"
+      },
+      "water_strong_level": {
+        "name": "Víznyomásszint"
+      },
+      "heating_target_temperature": {
+        "name": "Fűtés célhőmérséklet"
+      },
       "dry_level": {
         "name": "Dry Level"
       },
@@ -238,20 +1068,364 @@
       },
       "water_temp_level": {
         "name": "Water Temperature Level"
+      },
+      "fan_speed_percent": {
+        "name": "Ventilátor sebesség százalék"
+      },
+      "vacation_days": {
+        "name": "Vakáció napok"
+      },
+      "max_temperature": {
+        "name": "Maximális cél hőmérséklet"
+      },
+      "disinfection_temperature": {
+        "name": "Fertőtlenítési hőmérséklet"
+      },
+      "schedule_mode": {
+        "name": "Ütemezési mód"
+      },
+      "leak_water_protection_value": {
+        "name": "Vízszivárgás védelem értéke"
+      },
+      "flushing_days": {
+        "name": "Regenerálási napok"
+      },
+      "water_hardness": {
+        "name": "Víz keménység"
+      },
+      "boil_temperature": {
+        "name": "Forralási célhőmérséklet"
+      },
+      "keep_warm_time": {
+        "name": "Melegen tartási idő"
+      },
+      "ai_voice_volume": {
+        "name": "AI hang hangerő"
+      },
+      "screen_luminance": {
+        "name": "Képernyő Fényereje"
+      },
+      "volume": {
+        "name": "Hangerő"
+      },
+      "temperature_number": {
+        "name": "Cél Hőmérséklet"
+      },
+      "temperature_above_number": {
+        "name": "Cél Felső Hőmérséklet"
+      },
+      "temperature_underside_number": {
+        "name": "Cél Alsó Hőmérséklet"
+      },
+      "probe_temperature_number": {
+        "name": "Cél Szonda Hőmérséklet"
+      },
+      "steam_quantity_number": {
+        "name": "Gőzmennyiség"
+      },
+      "hour_set": {
+        "name": "Óra Beállítás"
+      },
+      "minute_set": {
+        "name": "Perc Beállítás"
+      },
+      "second_set": {
+        "name": "Másodperc Beállítás"
+      },
+      "dryer_timed_extra": {
+        "name": "Szárítási idő meghosszabbítása"
+      },
+      "e9_volume": {
+        "name": "Kenyérméret"
+      },
+      "color": {
+        "name": "Héjszín"
+      },
+      "dosing": {
+        "name": "Hozzávalók adagolása"
+      },
+      "bake_temperature": {
+        "name": "Sütési hőmérséklet"
+      },
+      "time_cuisine_hr": {
+        "name": "Sütési idő (óra)"
+      },
+      "time_cuisine_min": {
+        "name": "Sütési idő (perc)"
+      },
+      "control_cmd_code": {
+        "name": "Parancskód"
+      },
+      "auto_off_screen_type": {
+        "name": "Automatikus képernyő-kikapcsolás típusa"
+      },
+      "theme": {
+        "name": "Téma"
+      },
+      "night_volume": {
+        "name": "Éjszakai hangerő"
+      },
+      "voice_volume": {
+        "name": "Beszédhangerő"
+      },
+      "sleep_start_hour": {
+        "name": "Alvó mód kezdési órája"
+      },
+      "sleep_start_minute": {
+        "name": "Alvó mód kezdési perce"
+      },
+      "sleep_duration_hour": {
+        "name": "Alvó mód időtartama (óra)"
+      },
+      "sleep_duration_minute": {
+        "name": "Alvó mód időtartama (perc)"
+      },
+      "brightness": {
+        "name": "Fényerő"
+      },
+      "left_button_work_mode": {
+        "name": "Bal gomb működési módja"
+      },
+      "middle_button_work_mode": {
+        "name": "Középső gomb működési módja"
+      },
+      "right_button_work_mode": {
+        "name": "Jobb gomb működési módja"
+      },
+      "watt": {
+        "name": "Mikrohullámú teljesítmény"
+      },
+      "weight": {
+        "name": "Súly"
+      },
+      "speed": {
+        "name": "Sebesség"
+      },
+      "set_work_temp": {
+        "name": "Működési hőmérséklet"
+      },
+      "set_keep_warm_temp": {
+        "name": "Melegen tartási hőmérséklet"
+      },
+      "set_work_time": {
+        "name": "Működési idő"
+      },
+      "set_keep_warm_time": {
+        "name": "Melegen tartási idő"
+      },
+      "appoint_time": {
+        "name": "Időzített indítás"
+      },
+      "code_id": {
+        "name": "Receptkód"
+      },
+      "work_mode": {
+        "name": "Működési mód"
+      },
+      "time_warm_hr": {
+        "name": "Melegen tartási idő (óra)"
+      },
+      "time_warm_min": {
+        "name": "Melegen tartási idő (perc)"
+      },
+      "cmd_id": {
+        "name": "Parancsazonosító"
+      },
+      "left_gear_set": {
+        "name": "Bal égő: Fokozat"
+      },
+      "right_gear_set": {
+        "name": "Jobb égő: Fokozat"
+      },
+      "left_temp_set": {
+        "name": "Bal égő: Célhőmérséklet"
+      },
+      "right_temp_set": {
+        "name": "Jobb égő: Célhőmérséklet"
+      },
+      "target_temperature": {
+        "name": "Célhőmérséklet"
       }
     },
     "select": {
+      "curtain_status": {
+        "name": "Függöny",
+        "state": {
+          "open": "Nyitás",
+          "close": "Zárás",
+          "stop": "Leállítás"
+        }
+      },
+      "curtain_direction": {
+        "name": "Irány",
+        "state": {
+          "positive": "Pozitív",
+          "reverse": "Fordított"
+        }
+      },
+      "aux_heat_mode": {
+        "name": "Kiegészítő fűtés mód",
+        "state": {
+          "off": "Ki",
+          "aux_heat": "Kiegészítő fűtés",
+          "aux_only": "Csak kiegészítő fűtés"
+        }
+      },
+      "program": {
+        "name": "Program",
+        "state": {
+          "auto_wash": "Automatikus",
+          "strong_wash": "Intenzív",
+          "standard_wash": "Normál",
+          "universal_wash": "Univerzális",
+          "eco_wash": "ECO",
+          "glass_wash": "Üveg",
+          "hour_wash": "1 óra",
+          "fast_wash": "Gyors",
+          "soak_wash": "Áztatás",
+          "90min": "90 perc",
+          "self_clean": "Öntisztítás",
+          "fruit_wash": "Gyümölcs",
+          "self_define": "Egyéni",
+          "germ": "Csírátlanítás",
+          "whisper_wash": "Csendes",
+          "bowl_wash": "Tálak",
+          "kill_germ": "Higiénia",
+          "sea_food_wash": "Tenger gyümölcsei",
+          "hot_pot_wash": "Hot pot",
+          "quiet_night_wash": "Csendes éjszaka",
+          "less_wash": "Kímélő",
+          "max_rapid_wash": "Ultragyors",
+          "oil_net_wash": "Zsírszűrő",
+          "cloud_wash": "Felhőprogram",
+          "single_dry": "Csak szárítás",
+          "single_disinfect": "Csak fertőtlenítés",
+          "high_temp_wash": "Magas hőmérséklet",
+          "wash_dry": "Mosás és szárítás",
+          "anion1": "Ionos frissítés"
+        }
+      },
+      "load": {
+        "name": "Töltet",
+        "state": {
+          "0": "Teljes",
+          "2": "Fél"
+        }
+      },
+      "cur_quantify": {
+        "name": "Aktuális mennyiségi előbeállítás",
+        "state": {
+          "none": "Nincs",
+          "preset_1": "1. előbeállítás",
+          "preset_2": "2. előbeállítás",
+          "preset_3": "3. előbeállítás",
+          "preset_4": "4. előbeállítás",
+          "preset_5": "5. előbeállítás"
+        }
+      },
+      "heating_mode": {
+        "name": "Fűtési mód",
+        "state": {
+          "user": "Felhasználó",
+          "activity": "Aktivitás",
+          "sleep": "Alvás",
+          "unknown": "Ismeretlen"
+        }
+      },
       "detect_mode": {
-        "name": "Detect Mode"
+        "name": "Detect Mode",
+        "state": {
+          "off": "Ki",
+          "pm_2_5": "PM 2.5",
+          "methanal": "Methanal"
+        }
       },
       "direction": {
-        "name": "Direction"
+        "name": "Direction",
+        "state": {
+          "oscillate": "Oszcillálás"
+        }
       },
       "fan_speed": {
-        "name": "Fan Speed"
+        "name": "Fan Speed",
+        "state": {
+          "auto": "Automatikus",
+          "standby": "Készenlét",
+          "low": "Alacsony",
+          "medium": "Közepes",
+          "high": "Magas"
+        }
+      },
+      "fresh_air_exhaust_mode": {
+        "name": "Frisslevegő elszívás sebessége",
+        "state": {
+          "off": "Ki",
+          "silent": "Alacsony",
+          "high": "Magas",
+          "full": "Teljes"
+        }
+      },
+      "fresh_air_mode": {
+        "name": "Frisslevegő sebessége",
+        "state": {
+          "off": "Ki",
+          "low": "Alacsony",
+          "medium": "Közepes",
+          "high": "Magas",
+          "full": "Teljes"
+        }
       },
       "mode": {
-        "name": "Mode"
+        "name": "Üzemmód",
+        "state": {
+          "standby": "Készenlét",
+          "auto": "Automatikus",
+          "manual": "Manuális",
+          "sleep": "Alvó",
+          "fast": "Gyors",
+          "smoke": "Füst",
+          "off": "Ki",
+          "heat_high": "Fűtés (magas)",
+          "heat_low": "Fűtés (alacsony)",
+          "bath": "Fürdés",
+          "blow": "Fújás",
+          "ventilation": "Szellőztetés",
+          "dry": "Szárítás",
+          "keep_warm": "Melegen tartás",
+          "stero_baking": "Térbeli sütés",
+          "whole_baking": "Teljes sütés",
+          "up_down_baking": "Alsó-felső sütés",
+          "unfreeze": "Kiolvasztás",
+          "hot_air_convection": "Forrólevegős légkeverés",
+          "power_saving": "Energiatakarékos",
+          "center_baking": "Középső sütés",
+          "rotary_baking": "Forgó sütés",
+          "fermentation": "Kelesztés",
+          "stoving": "Szárítás",
+          "down_baking": "Alsó sütés",
+          "pizza": "Pizza",
+          "up_infrared_fan": "Felső infravörös ventilátor",
+          "microwave": "Mikrohullám",
+          "fish": "Hal",
+          "meat": "Hús",
+          "egg": "Tojás",
+          "seafood": "Tenger gyümölcsei",
+          "steam_clean": "Gőztisztítás",
+          "common": "Általános",
+          "grain": "Gabonafélék",
+          "rice": "Rizs",
+          "zymosis": "Erjesztés",
+          "heat": "Újramelegítés",
+          "furring_clean": "Vízkőmentesítés",
+          "disinfect": "Fertőtlenítés",
+          "vegetable": "Zöldség",
+          "chop": "Aprított étel",
+          "none": "Kézi",
+          "red_wine": "Vörösbor",
+          "white_wine": "Fehérbor",
+          "sparkling": "Pezsgő",
+          "beer": "Sör"
+        }
       },
       "oscillation_angle": {
         "name": "Oscillation Angle"
@@ -259,8 +1433,16 @@
       "oscillation_mode": {
         "name": "Oscillation Mode"
       },
+      "rate_select": {
+        "name": "Power Rate Limit"
+      },
       "screen_display": {
-        "name": "Screen Display"
+        "name": "Screen Display",
+        "state": {
+          "bright": "Világos",
+          "dim": "Halvány",
+          "off": "Ki"
+        }
       },
       "silent_level": {
         "name": "Silent Level"
@@ -268,13 +1450,572 @@
       "tilting_angle": {
         "name": "Tilting Angle"
       },
+      "wash_mode": {
+        "name": "Mosási mód",
+        "state": {
+          "neutral_gear": "Nincs",
+          "auto_wash": "Automatikus",
+          "strong_wash": "Intenzív",
+          "standard_wash": "Normál",
+          "universal_wash": "Univerzális",
+          "eco_wash": "ECO",
+          "glass_wash": "Üveg",
+          "hour_wash": "1 óra",
+          "fast_wash": "Gyors",
+          "soak_wash": "Áztatás",
+          "90min": "90 perc",
+          "self_clean": "Öntisztítás",
+          "fruit_wash": "Gyümölcs",
+          "self_define": "Egyéni",
+          "germ": "Csírátlanítás",
+          "whisper_wash": "Csendes",
+          "bowl_wash": "Tálak",
+          "kill_germ": "Higiénia",
+          "sea_food_wash": "Tenger gyümölcsei",
+          "hot_pot_wash": "Hot pot",
+          "quiet_night_wash": "Csendes éjszaka",
+          "less_wash": "Kímélő",
+          "max_rapid_wash": "Ultragyors",
+          "oil_net_wash": "Zsírszűrő",
+          "cloud_wash": "Felhőprogram",
+          "single_dry": "Csak szárítás",
+          "single_disinfect": "Csak fertőtlenítés",
+          "high_temp_wash": "Magas hőmérséklet",
+          "wash_dry": "Mosás és szárítás",
+          "anion1": "Ionos frissítés"
+        }
+      },
       "water_level_set": {
         "name": "Water Level Setting"
+      },
+      "wind_lr_angle": {
+        "name": "Légáramlás vízszintes",
+        "state": {
+          "off": "Ki",
+          "left": "Bal",
+          "left_mid": "Bal-közép",
+          "middle": "Közép",
+          "right_mid": "Jobb-közép",
+          "right": "Jobb"
+        }
+      },
+      "wind_ud_angle": {
+        "name": "Légáramlás függőleges",
+        "state": {
+          "off": "Ki",
+          "up": "Fel",
+          "up_mid": "Fel-közép",
+          "middle": "Közép",
+          "down_mid": "Le-közép",
+          "down": "Le"
+        }
+      },
+      "work_status_select": {
+        "name": "Működési állapot beállítása",
+        "state": {
+          "save_power": "Energiatakarékos",
+          "standby": "Készenlét",
+          "work": "Működik",
+          "pause": "Szüneteltetve",
+          "work_finish": "Befejezve",
+          "order": "Késleltetés",
+          "pause_c": "Szüneteltetve C",
+          "three": "Három",
+          "self_inspection": "Önellenőrzés",
+          "query_version": "Verzió Lekérdezés",
+          "demo": "Demó",
+          "ramadan": "Ramadán",
+          "after_checking": "Ellenőrzés Után",
+          "wait_to_start": "Indításra Vár",
+          "ff": "Ismeretlen",
+          "cancel": "Megszakítva",
+          "end": "Befejezve",
+          "appointment": "Időzített indítás",
+          "reservation": "Előjegyzés",
+          "none": "Nincs"
+        }
+      },
+      "x9b_fire_power_select": {
+        "name": "Teljesítmény",
+        "state": {
+          "high_power": "Magas",
+          "medium_high_power": "Közepes-Magas",
+          "medium_power": "Közepes",
+          "medium_low_power": "Közepes-Alacsony",
+          "low_power": "Alacsony",
+          "ff": "Ismeretlen"
+        }
+      },
+      "door": {
+        "name": "Ajtó",
+        "state": {
+          "open": "Nyitás",
+          "close": "Zárás"
+        }
+      },
+      "dryer_program_control": {
+        "name": "Szárítóprogram",
+        "state": {
+          "mixed_wash": "Vegyes",
+          "wool": "Gyapjú",
+          "night_dry": "Éjszakai szárítás",
+          "big_dry": "Nagy méretű ruhák",
+          "small_piece_dry": "Kis méretű ruhák",
+          "baby_clothes": "Babaruha",
+          "down_jacket": "Pehelykabát",
+          "quick_dry": "Gyorsszárítás",
+          "cotton": "Pamut és len",
+          "shirt": "Ingek",
+          "jean": "Farmer",
+          "underwear": "Fehérnemű",
+          "school_uniform": "Iskolai egyenruha",
+          "silk": "Selyem",
+          "towel": "Fürdőtörölköző",
+          "chiffon": "Sifon",
+          "polar_fleece": "Polár",
+          "hanfu": "Hanfu",
+          "hanfu_tang": "Hanfu™ Tang stílus",
+          "hanfu_song": "Hanfu™ Song stílus",
+          "hanfu_ming": "Hanfu™ Ming stílus",
+          "hanfu_modern": "Hanfu™ Modern stílus",
+          "sun_quilt": "Paplanszellőztetés",
+          "bucket_self_clean": "Dobtisztítás",
+          "steam_care": "Gőzápolás",
+          "fixed_time_dry": "Időzített szárítás",
+          "warm_clothes": "Ruhamelegítés",
+          "cold_air_fresh_air": "Hideg levegős frissítés",
+          "sterilize_mite": "Fertőtlenítés és atkamentesítés",
+          "bracket_dry": "Állványos szárítás",
+          "pet_sterilize": "Háziállat fertőtlenítés",
+          "sport_clothes": "Sportruházat",
+          "outdoor": "Szabadtéri ruházat",
+          "quick_drying_clothes": "Gyorsan száradó ruhák",
+          "yoga": "Jógaruha",
+          "air_wash": "Légmosás",
+          "fiber": "Műszálas",
+          "bedsheet": "Lepedők",
+          "plush": "Plüss",
+          "dehumidify": "Páramentesítés",
+          "hot_air_dry": "Meleg levegős szárítás",
+          "standard": "Normál",
+          "fresh_air": "Frissítés",
+          "low_temp_dry": "Alacsony hőmérsékletű szárítás",
+          "eco_dry": "Energiatakarékos szárítás",
+          "quick_dry_30": "Gyorsszárítás 30 perc",
+          "intelligent_dry": "Intelligens szárítás",
+          "big": "Nagy méretű ruhák",
+          "western_trouser": "Szövetnadrág",
+          "dehumidification": "Páramentesítés",
+          "smart_dry": "Okos szárítás",
+          "four_piece_suit": "Ágyneműgarnitúra",
+          "quick_dry_20": "Gyorsszárítás 20 perc",
+          "steam_sterilize": "Gőzfertőtlenítés",
+          "enzyme": "Enzimes",
+          "big_60": "Nagy méretű ruhák 60",
+          "steam_no_iron": "Gőzös vasalásmentes ápolás",
+          "bed_clothes": "Ágynemű",
+          "little_fast_dry": "Gyorsszárítás kis adag",
+          "wool_nurse": "Gyapjúápolás",
+          "fresh_remove_smell": "Szagtalanító frissítés",
+          "sterilize": "Fertőtlenítés"
+        }
+      },
+      "dryer_dryness_control": {
+        "name": "Szárazsági fok",
+        "state": {
+          "ready_to_wear": "Viselésre kész",
+          "storage": "Tárolás"
+        }
+      },
+      "dryer_temperature_control": {
+        "name": "Szárítási hőmérséklet",
+        "state": {
+          "standard": "Normál",
+          "low": "Alacsony"
+        }
+      },
+      "washer_program_control": {
+        "name": "Mosóprogram",
+        "state": {
+          "water_mixed_wash": "Vegyes mosás",
+          "fast_wash": "Gyors mosás 15 perc",
+          "single_dehytration": "Csak centrifugálás",
+          "rinsing_dehydration": "Öblítés és centrifugálás",
+          "fast_wash_30": "Gyors mosás 30 perc",
+          "big": "Nagy darabok",
+          "tub_clean": "Dobtisztítás",
+          "deep_tub_clean": "Mély dobtisztítás",
+          "down_jacket": "Pehelykabátok",
+          "new_water_cotton": "Pamut és len",
+          "baby_clothes": "Babaruhák",
+          "shirt": "Ingek",
+          "wool": "Gyapjú",
+          "water_underwear": "Fehérnemű",
+          "silk": "Selyem",
+          "jacket": "Szabadtéri kabátok",
+          "new_clothes_wash": "Új ruhák",
+          "jean": "Farmer",
+          "water_fiber": "Műszálas anyagok",
+          "water_eco": "Energiatakarékos",
+          "water_intelligent": "Okos mosás",
+          "water_steep": "Áztatásos mosás",
+          "water_cold_wash": "Hideg mosás",
+          "sterilization_wash": "Sterilizáló mosás",
+          "water_remove_mite_wash": "Atkamentesítés",
+          "disinfection_wash": "Fertőtlenítő mosás",
+          "stain_wash": "Folttisztító mosás",
+          "sport_clothes": "Sportruházat",
+          "yoga": "Jógaruhák",
+          "quick_drying_clothes": "Gyorsan száradó ruhák"
+        }
+      },
+      "washer_temperature_control": {
+        "name": "Vízhőmérséklet",
+        "state": {
+          "20": "20 °C",
+          "30": "30 °C",
+          "40": "40 °C",
+          "60": "60 °C",
+          "95": "95 °C",
+          "cold": "Hideg"
+        }
+      },
+      "washer_spin_speed_control": {
+        "name": "Centrifugálási sebesség",
+        "state": {
+          "0": "Nincs centrifugálás",
+          "400": "400 rpm",
+          "600": "600 rpm",
+          "800": "800 rpm",
+          "1000": "1000 rpm",
+          "1200": "1200 rpm",
+          "1400": "1400 rpm"
+        }
+      },
+      "washer_rinse_count": {
+        "name": "Öblítések száma",
+        "state": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        }
+      },
+      "washer_water_level_control": {
+        "name": "Vízszint",
+        "state": {
+          "auto": "Automatikus",
+          "l1": "L1",
+          "l2": "L2",
+          "l3": "L3",
+          "l4": "L4"
+        }
+      },
+      "washer_detergent_control": {
+        "name": "Mosószer adagolás",
+        "state": {
+          "smart": "Okos",
+          "off": "Ki",
+          "l1": "L1",
+          "l2": "L2",
+          "l3": "L3",
+          "l4": "L4"
+        }
+      },
+      "washer_wash_time_control": {
+        "name": "Mosási idő (perc)"
+      },
+      "washer_spin_time_control": {
+        "name": "Centrifugálási idő (perc)"
+      },
+      "updown": {
+        "name": "Emelés/Süllyesztés",
+        "state": {
+          "pause": "Szünet",
+          "up": "Fel",
+          "down": "Le"
+        }
+      },
+      "drink_style": {
+        "name": "Ital típusa",
+        "state": {
+          "hot_drink": "Forró ital",
+          "warm_drink": "Meleg ital"
+        }
+      }
+    },
+    "time": {
+      "timing_regeneration": {
+        "name": "Időzített regenerálás"
+      },
+      "laundry_appointment_finish": {
+        "name": "Befejezési idő (foglalás beállítása)"
       }
     },
     "sensor": {
+      "response_type": {
+        "name": "Válasz",
+        "state": {
+          "response_normal": "Normál válasz",
+          "response_error_e2": "E2 hiba",
+          "response_error": "Hiba"
+        }
+      },
+      "time_work_hr": {
+        "name": "Működési idő (óra)"
+      },
+      "time_work_min": {
+        "name": "Működési idő (perc)"
+      },
+      "time_warm_hr": {
+        "name": "Melegen tartási idő (óra)"
+      },
+      "time_warm_min": {
+        "name": "Melegen tartási idő (perc)"
+      },
+      "time_running_hr": {
+        "name": "Működési órák"
+      },
+      "time_running_min": {
+        "name": "Működési percek"
+      },
+      "time_surplus_hr": {
+        "name": "Hátralévő órák"
+      },
+      "time_surplus_min": {
+        "name": "Hátralévő percek"
+      },
+      "work_stage": {
+        "name": "Működési szakasz"
+      },
+      "software_version": {
+        "name": "Szoftververzió"
+      },
+      "evaporator_temperature": {
+        "name": "Elpárologtató hőmérséklete"
+      },
+      "db_running_status": {
+        "name": "Mosógép állapota"
+      },
+      "db_progress": {
+        "name": "Mosógép folyamata"
+      },
+      "db_program": {
+        "name": "Mosógép program"
+      },
+      "db_remain_time": {
+        "name": "Mosógép hátralévő idő"
+      },
+      "db_wash_time": {
+        "name": "Mosógép mosási idő"
+      },
+      "db_dehydration_time": {
+        "name": "Mosógép centrifugálási idő"
+      },
+      "db_dehydration_speed": {
+        "name": "Mosógép centrifugálási sebesség"
+      },
+      "db_water_level": {
+        "name": "Mosógép vízszint"
+      },
+      "db_temperature": {
+        "name": "Mosógép hőmérséklet"
+      },
+      "db_rinse_count": {
+        "name": "Mosógép öblítések száma"
+      },
+      "db_detergent": {
+        "name": "Mosógép mosószer"
+      },
+      "db_softener": {
+        "name": "Mosógép öblítőszer"
+      },
+      "db_appointment_time": {
+        "name": "Mosógép időzítés"
+      },
+      "db_appointment_end_time": {
+        "name": "Mosógép időzítés vége"
+      },
+      "db_error_code": {
+        "name": "Mosógép hibakód"
+      },
+      "db_water_consumption": {
+        "name": "Mosógép vízfogyasztás"
+      },
+      "db_power_consumption": {
+        "name": "Mosógép energiafogyasztás"
+      },
+      "dc_running_status": {
+        "name": "Szárítógép állapota"
+      },
+      "dc_dry_status": {
+        "name": "Szárítási állapot"
+      },
+      "dc_program": {
+        "name": "Szárítógép program"
+      },
+      "dc_remain_time": {
+        "name": "Szárítógép hátralévő idő"
+      },
+      "dc_dry_time": {
+        "name": "Szárítási idő"
+      },
+      "dc_intensity": {
+        "name": "Szárítógép intenzitás"
+      },
+      "dc_appointment_time": {
+        "name": "Szárítógép időzítés"
+      },
+      "dc_appointment_end_time": {
+        "name": "Szárítógép időzítés vége"
+      },
+      "dc_error_code": {
+        "name": "Szárítógép hibakód"
+      },
+      "dc_water_consumption": {
+        "name": "Szárítógép vízfogyasztás"
+      },
+      "dc_power_consumption": {
+        "name": "Szárítógép energiafogyasztás"
+      },
+      "dishwasher_mode": {
+        "name": "Mód",
+        "state": {
+          "neutral_gear": "Nincs",
+          "auto_wash": "Automatikus",
+          "strong_wash": "Intenzív",
+          "standard_wash": "Normál",
+          "universal_wash": "Univerzális",
+          "eco_wash": "ECO",
+          "glass_wash": "Üveg",
+          "hour_wash": "1 óra",
+          "fast_wash": "Gyors",
+          "soak_wash": "Áztatás",
+          "90min": "90 perc",
+          "self_clean": "Öntisztítás",
+          "fruit_wash": "Gyümölcs",
+          "self_define": "Egyéni",
+          "germ": "Csírátlanítás",
+          "whisper_wash": "Csendes",
+          "bowl_wash": "Tálak",
+          "kill_germ": "Higiénia",
+          "sea_food_wash": "Tenger gyümölcsei",
+          "hot_pot_wash": "Hot pot",
+          "quiet_night_wash": "Csendes éjszaka",
+          "less_wash": "Kímélő",
+          "max_rapid_wash": "Ultragyors",
+          "oil_net_wash": "Zsírszűrő",
+          "cloud_wash": "Felhőprogram",
+          "single_dry": "Csak szárítás",
+          "single_disinfect": "Csak fertőtlenítés",
+          "high_temp_wash": "Magas hőmérséklet",
+          "wash_dry": "Mosás és szárítás",
+          "anion1": "Ionos frissítés"
+        }
+      },
+      "dishwasher_status": {
+        "name": "Állapot",
+        "state": {
+          "power_off": "Kikapcsolva",
+          "cancel": "Tétlen",
+          "delay": "Késleltetett indítás",
+          "running": "Működik",
+          "error": "Hiba"
+        }
+      },
+      "dishwasher_progress": {
+        "name": "Folyamat",
+        "state": {
+          "idle": "Tétlen",
+          "pre_wash": "Előmosás",
+          "wash": "Mosás",
+          "rinse": "Öblítés",
+          "dry": "Szárítás",
+          "complete": "Befejezve"
+        }
+      },
+      "operator": {
+        "name": "Futási állapot",
+        "state": {
+          "start": "Működik",
+          "pause": "Szüneteltetve"
+        }
+      },
+      "wrong_operation": {
+        "name": "Hibás művelet"
+      },
+      "filter_wash_time": {
+        "name": "A szűrő tisztítása óta eltelt mosogatási idő"
+      },
+      "dry_set_min": {
+        "name": "Szárítási idő"
+      },
+      "clean_left_hour": {
+        "name": "Hátralévő tisztítás"
+      },
+      "kitchenware_left_hour": {
+        "name": "Hátralévő edények"
+      },
+      "device_version": {
+        "name": "Eszközverzió"
+      },
+      "throw_percent": {
+        "name": "Adagolási szint"
+      },
+      "delay_remaining": {
+        "name": "Késleltetett indításig hátralévő idő"
+      },
+      "three_way_mode": {
+        "name": "Háromjáratú mód"
+      },
+      "heating_unit_type": {
+        "name": "Fűtőegység típusa"
+      },
+      "return_temperature": {
+        "name": "Visszatérő hőmérséklet"
+      },
+      "heating_temperature": {
+        "name": "Fűtési hőmérséklet"
+      },
+      "heating_gap_temperature": {
+        "name": "Fűtési hiszterézis hőmérséklet"
+      },
+      "user_mode_target_temperature": {
+        "name": "Felhasználói mód célhőmérséklet"
+      },
+      "activity_mode_target_temperature": {
+        "name": "Aktivitás mód célhőmérséklet"
+      },
+      "sleep_mode_target_temperature": {
+        "name": "Alvó mód célhőmérséklet"
+      },
+      "last_time": {
+        "name": "Üzemidő"
+      },
+      "flow_volume": {
+        "name": "Térfogatáram"
+      },
       "bathing_leaving_temperature": {
         "name": "Bathing Leaving Water Temperature"
+      },
+      "bf_status": {
+        "name": "Állapot",
+        "state": {
+          "save_power": "Energiatakarékos",
+          "standby": "Készenlét",
+          "work": "Működik",
+          "work_finish": "Befejezett",
+          "order": "Késleltetés",
+          "pause": "Szünet",
+          "pause_c": "Szünet C",
+          "three": "Három",
+          "wait_to_start": "Várakozás indításra",
+          "self_inspection": "Önellenőrzés",
+          "query_version": "Verzió lekérdezés",
+          "demo": "Demó",
+          "after_checking": "Ellenőrzés után",
+          "unknown": "Ismeretlen"
+        }
       },
       "bottom_compartment_remaining": {
         "name": "Bottom Compartment Remaining"
@@ -286,10 +2027,16 @@
         "name": "Bottom Compartment Temperature"
       },
       "bottom_temperature": {
-        "name": "Bottom Temperature"
+        "name": "Alsó hőmérséklet"
       },
       "bright": {
         "name": "Bright Level"
+      },
+      "cbs_version": {
+        "name": "CBS verzió"
+      },
+      "cloudmenuid": {
+        "name": "Felhő menü ID"
       },
       "compressor_temperature": {
         "name": "Compressor Temperature"
@@ -297,11 +2044,20 @@
       "condenser_temperature": {
         "name": "Condenser Temperature"
       },
+      "cur_probe_temperature": {
+        "name": "Jelenlegi mérőpálca hőmérséklet"
+      },
+      "cur_temperature_above": {
+        "name": "Jelenlegi felső hőmérséklet"
+      },
+      "cur_temperature_underside": {
+        "name": "Jelenlegi alsó hőmérséklet"
+      },
       "current_energy_consumption": {
         "name": "Current Energy Consumption"
       },
       "current_temperature": {
-        "name": "Current Temperature"
+        "name": "Jelenlegi hőmérséklet"
       },
       "dehydration_speed": {
         "name": "dehydration speed"
@@ -309,14 +2065,88 @@
       "dehydration_time": {
         "name": "dehydration time"
       },
+      "dehydration_time_value": {
+        "name": "Víztelenítési idő értéke"
+      },
+      "temperature": {
+        "name": "Hőmérséklet"
+      },
+      "wash_time_value": {
+        "name": "Mosási idő értéke"
+      },
+      "stains": {
+        "name": "Foltok"
+      },
+      "dirty_degree": {
+        "name": "Szennyezettség mértéke"
+      },
       "detergent": {
         "name": "detergent"
+      },
+      "intensity": {
+        "name": "Intenzitás"
+      },
+      "dryness_level": {
+        "name": "Szárazsági szint"
+      },
+      "dry_temperature": {
+        "name": "Szárítási hőmérséklet"
+      },
+      "door_warn": {
+        "name": "Ajtó figyelmeztetés"
+      },
+      "ai_switch": {
+        "name": "AI kapcsoló"
+      },
+      "material": {
+        "name": "Anyag"
+      },
+      "water_box": {
+        "name": "Víztartály"
       },
       "energy_consumption": {
         "name": "Energy Consumption"
       },
+      "error": {
+        "name": "Hiba",
+        "state": {
+          "no_error": "Nincs hiba",
+          "e1_position_not_found": "E1 Pozíció nem található",
+          "e2_photo_sensor_no_signal": "E2 Fotóérzékelő nincs jel",
+          "e3_motor_not_running": "E3 Motor nem fut",
+          "e4_wrong_position": "E4 Hibás pozíció",
+          "e1_motor_fault": "E1 Motor hiba",
+          "e5_communication_fault": "E5 Kommunikációs hiba",
+          "e6_salt_sensor_fault": "E6 Sóérzékelő hiba",
+          "e7_chlorine_sterilization_fault": "E7 Klór sterilizációs hiba"
+        }
+      },
       "error_code": {
-        "name": "Error Code"
+        "name": "Hibakód"
+      },
+      "humidify_feedback": {
+        "name": "Páratartalom visszajelzés"
+      },
+      "temperature_feedback": {
+        "name": "Hőmérséklet visszajelzés"
+      },
+      "humidify_mode": {
+        "name": "Párásítási mód"
+      },
+      "estimated_energy_consumption": {
+        "name": "Becsült energiafogyasztás"
+      },
+      "estimated_water_consumption": {
+        "name": "Becsült vízfogyasztás"
+      },
+      "execute_status": {
+        "name": "Végrehajtási állapot",
+        "state": {
+          "ok": "OK",
+          "status_nonsupport": "Állapot nem támogatott",
+          "function_nonsupport": "Funkció nem támogatott",
+          "param_range_error": "Paramétertartomány hiba"
+        }
       },
       "fan_level": {
         "name": "Fan level"
@@ -341,6 +2171,23 @@
       },
       "filter3_life": {
         "name": "Filter3 Life Level"
+      },
+      "fire_power": {
+        "name": "Tűzereje",
+        "state": {
+          "fire_power_0": "Szint 0",
+          "fire_power_1": "Szint 1",
+          "fire_power_2": "Szint 2",
+          "fire_power_3": "Szint 3",
+          "fire_power_4": "Szint 4",
+          "fire_power_5": "Szint 5",
+          "fire_power_6": "Szint 6",
+          "fire_power_7": "Szint 7",
+          "fire_power_8": "Szint 8",
+          "fire_power_9": "Szint 9",
+          "fire_power_10": "Szint 10",
+          "unknown": "Ismeretlen"
+        }
       },
       "flex_zone_actual_temp": {
         "name": "Flex Zone Actual Temperature"
@@ -372,14 +2219,23 @@
       "indoor_humidity": {
         "name": "Indoor Humidity"
       },
+      "target_humidity": {
+        "name": "Célpáratartalom"
+      },
       "indoor_temperature": {
         "name": "Indoor Temperature"
       },
       "keep_warm_remaining": {
         "name": "Keep Warm Remaining"
       },
+      "fault_code": {
+        "name": "Hibakód"
+      },
       "keep_warm_time": {
         "name": "Keep Warm Time"
+      },
+      "left_salt": {
+        "name": "Maradék só"
       },
       "middle_compartment_remaining": {
         "name": "Middle Compartment Remaining"
@@ -390,6 +2246,9 @@
       "middle_compartment_temperature": {
         "name": "Middle Compartment Temperature"
       },
+      "minute_set": {
+        "name": "Perc beállítása"
+      },
       "mode": {
         "name": "Mode"
       },
@@ -398,6 +2257,70 @@
       },
       "outdoor_temperature": {
         "name": "Outdoor Temperature"
+      },
+      "comp_run_freq": {
+        "name": "Kompresszor frekvenciája"
+      },
+      "outdoor_fan_speed": {
+        "name": "Kültéri ventilátor fordulatszáma"
+      },
+      "unit_mode_run": {
+        "name": "Egység üzemmódja",
+        "state": {
+          "off": "Ki",
+          "auto": "Automatikus",
+          "cool": "Hűtés",
+          "heat": "Fűtés",
+          "dhw": "HMV"
+        }
+      },
+      "odu_target_fre": {
+        "name": "Cél kompresszorfrekvencia"
+      },
+      "odu_voltage": {
+        "name": "Kültéri egység feszültsége"
+      },
+      "odu_comp_current": {
+        "name": "Kompresszor áramerőssége"
+      },
+      "exv_current": {
+        "name": "Elektronikus expanziós szelep nyitása"
+      },
+      "fg_capacity_need": {
+        "name": "Kapacitásigény"
+      },
+      "pressure_high": {
+        "name": "Hűtőközeg nyomása (magas oldal)"
+      },
+      "pressure_low": {
+        "name": "Hűtőközeg nyomása (alacsony oldal)"
+      },
+      "temp_t1": {
+        "name": "T1 hőmérséklet-érzékelő"
+      },
+      "temp_t2": {
+        "name": "Lemezes hőcserélő hőmérséklete (T2)"
+      },
+      "temp_t2b": {
+        "name": "Lemezes hőcserélő kimeneti hőmérséklete (T2B)"
+      },
+      "temp_t3": {
+        "name": "Kültéri hőcserélő hőmérséklete (T3)"
+      },
+      "temp_tp": {
+        "name": "Nyomócső hőmérséklete (TP)"
+      },
+      "temp_th": {
+        "name": "Szívási hőmérséklet (TH)"
+      },
+      "temp_tf": {
+        "name": "Teljesítménymodul hőmérséklete (TF)"
+      },
+      "people_number": {
+        "name": "Személyek száma"
+      },
+      "probe_temperature": {
+        "name": "Mérőpálca hőmérséklet"
       },
       "program": {
         "name": "Program"
@@ -408,11 +2331,20 @@
       "realtime_power": {
         "name": "Realtime Power"
       },
+      "pmv": {
+        "name": "PMV"
+      },
       "refrigerator_actual_temp": {
         "name": "Refrigerator Actual Temperature"
       },
       "refrigerator_setting_temp": {
         "name": "Refrigerator Setting Temperature"
+      },
+      "regeneration_left_seconds": {
+        "name": "Regenerálás hátralévő másodperc"
+      },
+      "remaining_days": {
+        "name": "Hátralévő napok"
       },
       "right_flex_zone_actual_temp": {
         "name": "Right Flex Zone Actual Temperature"
@@ -426,11 +2358,20 @@
       "rinse_level": {
         "name": "rinse level"
       },
+      "salt_setting": {
+        "name": "Só beállítása"
+      },
       "seat_temperature": {
         "name": "Seat Temperature"
       },
+      "second_set": {
+        "name": "Másodperc beállítása"
+      },
       "soak_time": {
         "name": "soak time"
+      },
+      "soft_available": {
+        "name": "Elérhető lágy víz"
       },
       "softener": {
         "name": "softener"
@@ -440,6 +2381,12 @@
       },
       "status": {
         "name": "Status"
+      },
+      "steam_quantity": {
+        "name": "Gőz mennyisége"
+      },
+      "stepnum": {
+        "name": "Jelenlegi lépés"
       },
       "storage_remaining": {
         "name": "Storage Remaining"
@@ -452,6 +2399,12 @@
       },
       "target_temperature": {
         "name": "Target Temperature"
+      },
+      "temperature_above": {
+        "name": "Felső hőmérséklet"
+      },
+      "temperature_underside": {
+        "name": "Alsó hőmérséklet"
       },
       "time_remaining": {
         "name": "Time Remaining"
@@ -474,11 +2427,14 @@
       "total_produced_energy": {
         "name": "Total produced energy"
       },
+      "totalstep": {
+        "name": "Összes lépés"
+      },
       "tvoc": {
         "name": "TVOC"
       },
       "wash_level": {
-        "name": "rinse count"
+        "name": "Mosási szint"
       },
       "wash_strength": {
         "name": "wash strength"
@@ -489,19 +2445,2307 @@
       "water_consumption": {
         "name": "Water Consumption"
       },
+      "no_obsolete_water_mode": {
+        "name": "Pangóvízmentes mód",
+        "state": {
+          "water_quality_priority": "Vízminőség elsőbbsége",
+          "water_saving_priority": "Víztakarékosság elsőbbsége",
+          "custom": "Egyéni"
+        }
+      },
+      "input_temperature_sensing": {
+        "name": "Bemeneti hőmérséklet"
+      },
+      "water_consumption_average": {
+        "name": "Átlagos vízfogyasztás"
+      },
+      "water_consumption_big": {
+        "name": "Vízfogyasztás"
+      },
       "water_temperature": {
         "name": "Water Temperature"
       },
       "water_level": {
         "name": "Water Level"
       },
+      "wind": {
+        "name": "Szél"
+      },
+      "typeinfo": {
+        "name": "Típusinformáció"
+      },
+      "use_days": {
+        "name": "Használati napok"
+      },
+      "elec_heat": {
+        "name": "Elektromos fűtés"
+      },
+      "water_pump": {
+        "name": "Vízszivattyú"
+      },
+      "four_way": {
+        "name": "Négyjáratú szelep"
+      },
+      "back_water": {
+        "name": "Visszatérő víz"
+      },
+      "sterilize": {
+        "name": "Sterilizálás"
+      },
+      "disinfection_temperature": {
+        "name": "Fertőtlenítési hőmérséklet"
+      },
+      "max_temperature": {
+        "name": "Maximális cél hőmérséklet"
+      },
+      "max_temperature_upper_limit": {
+        "name": "Maximális hőmérséklet felső határa"
+      },
+      "max_temperature_lower_limit": {
+        "name": "Maximális hőmérséklet alsó határa"
+      },
+      "disinfection_temperature_upper_limit": {
+        "name": "Fertőtlenítési hőmérséklet felső határa"
+      },
+      "disinfection_temperature_lower_limit": {
+        "name": "Fertőtlenítési hőmérséklet alsó határa"
+      },
+      "dr_option": {
+        "name": "Igényválasz opció"
+      },
+      "remaining_hot_water_max": {
+        "name": "Maximális maradék melegvíz"
+      },
+      "force_e_heating_status": {
+        "name": "Kényszerített elektromos fűtés állapota"
+      },
+      "holiday_max": {
+        "name": "Maximális nyaralási időtartam"
+      },
+      "holiday_min": {
+        "name": "Minimális nyaralási időtartam"
+      },
+      "timer_step_gap": {
+        "name": "Időzítő lépés"
+      },
+      "vacation_start_year": {
+        "name": "Vakáció kezdő év"
+      },
+      "vacation_start_month": {
+        "name": "Vakáció kezdő hónap"
+      },
+      "vacation_start_day": {
+        "name": "Vakáció kezdő nap"
+      },
+      "auto_sterilize_week": {
+        "name": "Automatikus sterilizálás hét"
+      },
+      "auto_sterilize_hour": {
+        "name": "Automatikus sterilizálás óra"
+      },
+      "auto_sterilize_minute": {
+        "name": "Automatikus sterilizálás perc"
+      },
+      "weight": {
+        "name": "Súly"
+      },
+      "work_mode": {
+        "name": "Munkamód",
+        "state": {
+          "microwave": "Mikrohullám",
+          "microwave_1": "Mikrohullám 1",
+          "microwave_2": "Mikrohullám 2",
+          "microwave_3": "Mikrohullám 3",
+          "microwave_4": "Mikrohullám 4",
+          "microwave_5": "Mikrohullám 5",
+          "microwave_steam_above_tube": "Mikrohullám Gőz Felső Cső",
+          "microwave_double_tube": "Mikrohullám Dupla Cső",
+          "microwave_hot_wind_tube_fan": "Mikrohullám Forró levegő Cső Ventilátor",
+          "microwave_underside_tube_hot_wind_tube_fan": "Mikrohullám Alsó Cső Forró levegő Ventilátor",
+          "microwave_double_tube_hot_wind_tube_fan": "Mikrohullám Dupla Cső Forró levegő Ventilátor",
+          "microwave_steam": "Mikrohullám Gőz",
+          "microwave_steam_1": "Mikrohullám Gőz 1",
+          "unfreeze": "Kiolvasztás",
+          "unfreeze_1": "Kiolvasztás 1",
+          "unfreeze_2": "Kiolvasztás 2",
+          "unfreeze_3": "Kiolvasztás 3",
+          "unfreeze_t": "Kiolvasztás T",
+          "microwave_above_tube": "Mikrohullám Felső Cső",
+          "microwave_above_tube_1": "Mikrohullám Felső Cső 1",
+          "microwave_above_tube_2": "Mikrohullám Felső Cső 2",
+          "microwave_above_tube_fan": "Mikrohullám Felső Cső Ventilátor",
+          "fast_unfreeze": "Gyors Kiolvasztás",
+          "fresh_unfreeze": "Friss Kiolvasztás",
+          "microwave_zymosis": "Mikrohullám Erjesztés",
+          "pure_steam": "Tiszta Gőz",
+          "pure_steam_1": "Tiszta Gőz 1",
+          "pure_steam_2": "Tiszta Gőz 2",
+          "pure_steam_3": "Tiszta Gőz 3",
+          "pure_steam_4": "Tiszta Gőz 4",
+          "pure_steam_5": "Tiszta Gőz 5",
+          "pure_steam_6": "Tiszta Gőz 6",
+          "pure_steam_7": "Tiszta Gőz 7",
+          "pure_steam_8": "Tiszta Gőz 8",
+          "pure_steam_9": "Tiszta Gőz 9",
+          "steam_above_tube": "Gőz Felső Cső",
+          "steam_underside_tube": "Gőz Alsó Cső",
+          "steam_double_tube": "Gőz Dupla Cső",
+          "steam_hot_wind_tube_fan": "Gőz Forró levegő Cső Ventilátor",
+          "steam_hot_wind_tube_fan_1": "Gőz Forró levegő Cső Ventilátor 1",
+          "steam_hot_wind_tube_fan_2": "Gőz Forró levegő Cső Ventilátor 2",
+          "steam_hot_wind_tube": "Gőz Forró levegő Cső",
+          "steam_double_tube_fan": "Gőz Dupla Cső Ventilátor",
+          "steam_above_inside_outside_tube_fan": "Gőz Felső Belső Külső Cső Ventilátor",
+          "steam_above_inside_tube_fan": "Gőz Felső Belső Cső Ventilátor",
+          "above_tube": "Felső Cső",
+          "underside_tube": "Alsó Cső",
+          "double_tube": "Dupla Cső",
+          "hot_wind_tube_fan": "Forró levegő Cső Ventilátor",
+          "pure_preheat": "Tiszta Előmelegítés",
+          "pure_preheat_2": "Tiszta Előmelegítés 2",
+          "above_tube_hot_wind_tube_fan": "Felső Cső Forró levegő Ventilátor",
+          "underside_tube_hot_wind_tube_fan": "Alsó Cső Forró levegő Ventilátor",
+          "zymosis": "Erjesztés",
+          "double_tube_hot_wind_tube_fan": "Dupla Cső Forró levegő Ventilátor",
+          "above_tube_revolve": "Felső Cső Forgó",
+          "underside_tube_revolve": "Alsó Cső Forgó",
+          "double_tube_revolve": "Dupla Cső Forgó",
+          "hot_wind_tube_fan_revolve": "Forró levegő Cső Ventilátor Forgó",
+          "warm": "Melegen tartás",
+          "double_tube_fan": "Dupla Cső Ventilátor",
+          "double_tube_fan_1": "Dupla Cső Ventilátor 1",
+          "double_tube_fan_2": "Dupla Cső Ventilátor 2",
+          "double_tube_fan_3": "Dupla Cső Ventilátor 3",
+          "above_inside_tube_revolve": "Felső Belső Cső Forgó",
+          "above_inside_tube_fan": "Felső Belső Cső Ventilátor",
+          "above_inside_outside_tube_revolve": "Felső Belső Külső Cső Forgó",
+          "above_inside_outside_tube_fan": "Felső Belső Külső Cső Ventilátor",
+          "above_inside_underside_tube": "Felső Belső Alsó Cső",
+          "above_inside_underside_tube_1": "Felső Belső Alsó Cső 1",
+          "above_inside_underside_tube_fan": "Felső Belső Alsó Cső Ventilátor",
+          "above_inside_underside_tube_fan_1": "Felső Belső Alsó Cső Ventilátor 1",
+          "above_inside_tube": "Felső Belső Cső",
+          "above_inside_outside_tube": "Felső Belső Külső Cső",
+          "underside_tube_fan": "Alsó Cső Ventilátor",
+          "above_tube_fan": "Felső Cső Ventilátor",
+          "above_tube_fan_1": "Felső Cső Ventilátor 1",
+          "above_tube_fan_2": "Felső Cső Ventilátor 2",
+          "scale_clean": "Vízkőmentesítés",
+          "clean": "Tisztítás",
+          "remove_odor": "Szageltávolítás",
+          "remove_odor_2": "Szageltávolítás 2",
+          "high_temperature_clean": "Magas hőmérséklet Tisztítás",
+          "dining_utensils_clean": "Étkészlet Tisztítás",
+          "auto_menu": "Automata menü",
+          "eco": "Eco",
+          "above_tube_1": "Felső Cső 1",
+          "above_tube_2": "Felső Cső 2",
+          "above_tube_3": "Felső Cső 3",
+          "underside_tube_1": "Alsó Cső 1",
+          "underside_tube_2": "Alsó Cső 2",
+          "double_tube_1": "Dupla Cső 1",
+          "double_tube_2": "Dupla Cső 2",
+          "double_tube_3": "Dupla Cső 3",
+          "double_tube_4": "Dupla Cső 4",
+          "double_tube_5": "Dupla Cső 5",
+          "double_tube_6": "Dupla Cső 6",
+          "hot_wind_tube_fan_1": "Forró levegő Cső Ventilátor 1",
+          "hot_wind_tube_fan_2": "Forró levegő Cső Ventilátor 2",
+          "hot_wind_tube_fan_3": "Forró levegő Cső Ventilátor 3",
+          "hot_wind_tube_fan_4": "Forró levegő Cső Ventilátor 4",
+          "hot_wind_tube_fan_5": "Forró levegő Cső Ventilátor 5",
+          "double_tube_hot_wind_tube_fan_1": "Dupla Cső Forró levegő Ventilátor 1",
+          "double_tube_hot_wind_tube_fan_2": "Dupla Cső Forró levegő Ventilátor 2",
+          "double_tube_hot_wind_tube_fan_3": "Dupla Cső Forró levegő Ventilátor 3",
+          "double_tube_hot_wind_tube_fan_4": "Dupla Cső Forró levegő Ventilátor 4",
+          "double_tube_hot_wind_tube_fan_5": "Dupla Cső Forró levegő Ventilátor 5",
+          "unknown": "Ismeretlen"
+        }
+      },
       "working_time": {
         "name": "Working Time"
+      },
+      "humidity": {
+        "name": "Páratartalom"
+      },
+      "variable_mode": {
+        "name": "Változó mód",
+        "state": {
+          "none": "Nincs",
+          "soft_freezing": "Kíméletes fagyasztás",
+          "zero_fresh": "Nulla fokos frissen tartás",
+          "cold_drink": "Hideg ital",
+          "fresh_product": "Friss élelmiszer",
+          "partial_freezing": "Részleges fagyasztás",
+          "dry_zone": "Száraz zóna",
+          "freeze_warm": "Fagyasztás / Melegen tartás",
+          "baby": "Anya és baba",
+          "treasure": "Csemege",
+          "zero": "Nulla fok"
+        }
+      },
+      "compressor_frequency": {
+        "name": "Kompresszor frekvencia"
+      },
+      "target_compressor_frequency": {
+        "name": "Cél kompresszor frekvencia"
+      },
+      "compressor_current": {
+        "name": "Kompresszor áramerősség"
+      },
+      "compressor_voltage": {
+        "name": "Kompresszor feszültség"
+      },
+      "compressor_cumulative_hours": {
+        "name": "A kompresszor összesített üzemideje"
+      },
+      "defrost_phase": {
+        "name": "Leolvasztási fázis",
+        "state": {
+          "inactive": "Inaktív",
+          "starting": "Indítás",
+          "active": "Aktív",
+          "ending": "Befejezés"
+        }
+      },
+      "outdoor_fan_actual_speed": {
+        "name": "Kültéri ventilátor tényleges fordulatszáma"
+      },
+      "outdoor_fan_target_speed": {
+        "name": "A kültéri ventilátor célfordulatszáma"
+      },
+      "compressor_current_runtime": {
+        "name": "A kompresszor aktuális üzemideje (készülékérték)"
+      },
+      "compressor_power": {
+        "name": "Kompresszor teljesítmény"
+      },
+      "indoor_ambient_temperature": {
+        "name": "Beltéri környezeti hőmérséklet(T1)"
+      },
+      "indoor_coil_temperature": {
+        "name": "Beltéri hőcserélő hőmérséklet(T2)"
+      },
+      "outdoor_coil_temperature": {
+        "name": "Kültéri hőcserélő hőmérséklet(T3)"
+      },
+      "outdoor_ambient_temperature": {
+        "name": "Kültéri környezeti hőmérséklet(T4)"
+      },
+      "discharge_pipe_temperature": {
+        "name": "Nyomócső hőmérséklet(TP)"
+      },
+      "indoor_fan_speed": {
+        "name": "Beltéri ventilátor sebesség"
+      },
+      "target_indoor_fan_speed": {
+        "name": "Cél beltéri ventilátor sebesség"
+      },
+      "velocity": {
+        "name": "Sebesség"
+      },
+      "filter4_life": {
+        "name": "4. szűrő élettartama"
+      },
+      "filter5_life": {
+        "name": "5. szűrő élettartama"
+      },
+      "filter1_maxlife": {
+        "name": "1. szűrő élettartam-korlát"
+      },
+      "filter2_maxlife": {
+        "name": "2. szűrő élettartam-korlát"
+      },
+      "filter3_maxlife": {
+        "name": "3. szűrő élettartam-korlát"
+      },
+      "filter4_maxlife": {
+        "name": "4. szűrő élettartam-korlát"
+      },
+      "filter5_maxlife": {
+        "name": "5. szűrő élettartam-korlát"
+      },
+      "hot_pot_temperature": {
+        "name": "Forróvíz hőmérséklet"
+      },
+      "ice_gall_status": {
+        "name": "Jégtartály állapota"
+      },
+      "water_kind": {
+        "name": "Víz típusa",
+        "state": {
+          "idle": "Tétlen",
+          "warm": "Meleg",
+          "cold": "Hideg"
+        }
+      },
+      "heat_start": {
+        "name": "Fűtés indítás",
+        "state": {
+          "heating": "Fűtés",
+          "keep_warm": "Melegen tartás"
+        }
+      },
+      "comp_total_run_time": {
+        "name": "Energia - Kompresszor üzemidő"
+      },
+      "dc_bus_voltage": {
+        "name": "Kültéri egység - DC busz feszültség"
+      },
+      "dc_current": {
+        "name": "Kültéri egység - DC busz áram"
+      },
+      "disinfect_set_weekday": {
+        "name": "HMV - Fertőtlenítés napja"
+      },
+      "disinfect_start_hour": {
+        "name": "HMV - Fertőtlenítés kezdő óra"
+      },
+      "disinfect_start_minutes": {
+        "name": "HMV - Fertőtlenítés kezdő perc"
+      },
+      "error_code_description": {
+        "name": "Hiba - Leírás"
+      },
+      "hydbox_subtype": {
+        "name": "Info - Hidraulikus modul altípus"
+      },
+      "hydrobox_capacity": {
+        "name": "Info - Hidraulikus modul teljesítmény"
+      },
+      "idu_software_version_str": {
+        "name": "Info - Beltéri egység szoftververzió"
+      },
+      "idu_t1s1": {
+        "name": "Hőmérséklet - 1. zóna számított (T1s)"
+      },
+      "idu_t1s2": {
+        "name": "Hőmérséklet - 2. zóna számított (T1s)"
+      },
+      "current_unit_capacity": {
+        "name": "Aktuális egységteljesítmény (nyers)"
+      },
+      "instant_power0": {
+        "name": "Teljesítmény - Fűtési fogyasztás"
+      },
+      "instant_renew_power0": {
+        "name": "Teljesítmény - Megújuló fűtési teljesítmény"
+      },
+      "machine_type": {
+        "name": "Info - Gép típusa"
+      },
+      "odu_model": {
+        "name": "Info - Kültéri egység modellkód"
+      },
+      "odu_software_version_str": {
+        "name": "Info - Kültéri egység szoftververzió"
+      },
+      "room_rel_hum": {
+        "name": "Relatív páratartalom"
+      },
+      "t5s": {
+        "name": "Hőmérséklet T5s - HMV alapjel"
+      },
+      "tas": {
+        "name": "Hőmérséklet Tas - Levegő alapjel"
+      },
+      "temp_t4": {
+        "name": "Hőmérséklet T4 - Külső levegő"
+      },
+      "temp_t5": {
+        "name": "Hőmérséklet T5 - HMV tároló"
+      },
+      "temp_ta": {
+        "name": "Hőmérséklet Ta - Szobalevegő"
+      },
+      "temp_tb_t1": {
+        "name": "Hőmérséklet TB-T1 - Puffertartály felső"
+      },
+      "temp_tb_t2": {
+        "name": "Hőmérséklet TB-T2 - Puffertartály alsó"
+      },
+      "temp_tsolar": {
+        "name": "Hőmérséklet Tsolar - Napkollektor"
+      },
+      "temp_tw2": {
+        "name": "Hőmérséklet Tw2 - 2. zóna víz"
+      },
+      "temp_tw_in": {
+        "name": "Hőmérséklet Tw_in - Vízbemenet"
+      },
+      "temp_tw_out": {
+        "name": "Hőmérséklet Tw_out - Vízkimenet"
+      },
+      "water_flow": {
+        "name": "Víz - Térfogatáram"
+      },
+      "water_pressure": {
+        "name": "Víz - Nyomás"
+      },
+      "hmi_sn_code": {
+        "name": "Info - HMI sorozatszám"
+      },
+      "zone1_temp_set": {
+        "name": "Hőmérséklet - 1. zóna alapjel"
+      },
+      "zone2_temp_set": {
+        "name": "Hőmérséklet - 2. zóna alapjel"
+      },
+      "ac_air_direction_gear": {
+        "name": "AC légirány fokozat"
+      },
+      "ac_air_direction_max_angle": {
+        "name": "AC légirány max. szög"
+      },
+      "ac_air_direction_min_angle": {
+        "name": "AC légirány min. szög"
+      },
+      "ac_ambient_temperature": {
+        "name": "AC környezeti hőmérséklet"
+      },
+      "ac_current_temp": {
+        "name": "AC jelenlegi hőmérséklet"
+      },
+      "ac_destination_temp": {
+        "name": "AC célhőmérséklet"
+      },
+      "ac_destination_time": {
+        "name": "AC célidő"
+      },
+      "ac_gear": {
+        "name": "AC fokozat"
+      },
+      "ac_mode": {
+        "name": "AC üzemmód",
+        "state": {
+          "air_supply": "Levegőbefúvás",
+          "dehumidification": "Páramentesítés",
+          "net_flavour": "Szagtalanítás",
+          "none": "Nincs",
+          "refrigeration": "Hűtés"
+        }
+      },
+      "ac_order_destination_time": {
+        "name": "AC időzítés célidő"
+      },
+      "ac_order_remaining_time": {
+        "name": "AC időzítés hátralévő idő"
+      },
+      "ac_remaining_time": {
+        "name": "AC hátralévő idő"
+      },
+      "ac_swing_gear": {
+        "name": "AC lengetés fokozat"
+      },
+      "ac_swing_max_angle": {
+        "name": "AC lengetés max. szög"
+      },
+      "ac_swing_min_angle": {
+        "name": "AC lengetés min. szög"
+      },
+      "ac_work_status": {
+        "name": "AC működési állapot",
+        "state": {
+          "order": "Időzítés",
+          "power_off": "Kikapcsolás",
+          "reservation": "Előjegyzés",
+          "reservation_and_order_ordering": "Előjegyzés és időzítés – időzítés folyamatban",
+          "reservation_and_order_reserving": "Előjegyzés és időzítés – előjegyzés folyamatban",
+          "working": "Működik"
+        }
+      },
+      "ai_voice_microphone_status": {
+        "name": "AI hang mikrofon állapot",
+        "state": {
+          "failure": "Meghibásodás",
+          "success": "Sikeres"
+        }
+      },
+      "ai_voice_status": {
+        "name": "AI hang állapot",
+        "state": {
+          "connecting": "Csatlakozás",
+          "off": "Ki",
+          "on": "Be"
+        }
+      },
+      "ai_voice_volume_status": {
+        "name": "AI hang hangerő állapot",
+        "state": {
+          "failure": "Meghibásodás",
+          "success": "Sikeres"
+        }
+      },
+      "b2_downstair_current_temp": {
+        "name": "Gőzsütő alsó jelenlegi hőmérséklet"
+      },
+      "b2_downstair_destination_temp": {
+        "name": "Gőzsütő alsó célhőmérséklet"
+      },
+      "b2_downstair_light_off_type": {
+        "name": "Gőzsütő alsó világítás kikapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "local": "Helyi"
+        }
+      },
+      "b2_downstair_light_on_type": {
+        "name": "Gőzsütő alsó világítás bekapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "local": "Helyi"
+        }
+      },
+      "b2_downstair_order_destination_time": {
+        "name": "Gőzsütő alsó időzítés célidő"
+      },
+      "b2_downstair_order_remaining_time": {
+        "name": "Gőzsütő alsó időzítés hátralévő idő"
+      },
+      "b2_downstair_power_off_type": {
+        "name": "Gőzsütő alsó kikapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "auto": "Automatikus",
+          "error": "Hiba",
+          "local": "Helyi",
+          "wifi": "Wi-Fi"
+        }
+      },
+      "b2_downstair_power_on_type": {
+        "name": "Gőzsütő alsó bekapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "local": "Helyi",
+          "order": "Időzítés"
+        }
+      },
+      "b2_downstair_preheating": {
+        "name": "Gőzsütő alsó előmelegítés",
+        "state": {
+          "finish": "Befejezés",
+          "none": "Nincs",
+          "preheating": "Előmelegítés"
+        }
+      },
+      "b2_downstair_recipe_after": {
+        "name": "Gőzsütő alsó recept után"
+      },
+      "b2_downstair_recipe_code": {
+        "name": "Gőzsütő alsó recept kód"
+      },
+      "b2_downstair_recipe_current_mode": {
+        "name": "Gőzsütő alsó recept aktuális üzemmód"
+      },
+      "b2_downstair_recipe_current_step": {
+        "name": "Gőzsütő alsó recept aktuális lépés"
+      },
+      "b2_downstair_recipe_off_type": {
+        "name": "Gőzsütő alsó recept kikapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "auto": "Automatikus",
+          "error": "Hiba",
+          "local": "Helyi",
+          "wifi": "Wi-Fi"
+        }
+      },
+      "b2_downstair_recipe_on_type": {
+        "name": "Gőzsütő alsó recept bekapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "local": "Helyi",
+          "order": "Időzítés"
+        }
+      },
+      "b2_downstair_recipe_total_steps": {
+        "name": "Gőzsütő alsó recept összes lépés"
+      },
+      "b2_downstair_work_destination_time": {
+        "name": "Gőzsütő alsó működés célidő"
+      },
+      "b2_downstair_work_func": {
+        "name": "Gőzsütő alsó működési funkció"
+      },
+      "b2_downstair_work_menu": {
+        "name": "Gőzsütő alsó működési menü"
+      },
+      "b2_downstair_work_remaining_time": {
+        "name": "Gőzsütő alsó működés hátralévő idő"
+      },
+      "b2_downstair_work_status": {
+        "name": "Gőzsütő alsó működési állapot",
+        "state": {
+          "auto": "Automatikus",
+          "drying": "Szárítás",
+          "finish": "Befejezés",
+          "order": "Időzítés",
+          "pause": "Szünet",
+          "power_off": "Kikapcsolás",
+          "standby": "Készenlét",
+          "working": "Működik"
+        }
+      },
+      "b2_upstair_current_temp": {
+        "name": "Gőzsütő felső jelenlegi hőmérséklet"
+      },
+      "b2_upstair_destination_temp": {
+        "name": "Gőzsütő felső célhőmérséklet"
+      },
+      "b2_upstair_light_off_type": {
+        "name": "Gőzsütő felső világítás kikapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "local": "Helyi"
+        }
+      },
+      "b2_upstair_light_on_type": {
+        "name": "Gőzsütő felső világítás bekapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "local": "Helyi"
+        }
+      },
+      "b2_upstair_order_destination_time": {
+        "name": "Gőzsütő felső időzítés célidő"
+      },
+      "b2_upstair_order_remaining_time": {
+        "name": "Gőzsütő felső időzítés hátralévő idő"
+      },
+      "b2_upstair_power_off_type": {
+        "name": "Gőzsütő felső kikapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "auto": "Automatikus",
+          "error": "Hiba",
+          "local": "Helyi",
+          "wifi": "Wi-Fi"
+        }
+      },
+      "b2_upstair_power_on_type": {
+        "name": "Gőzsütő felső bekapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "local": "Helyi",
+          "order": "Időzítés"
+        }
+      },
+      "b2_upstair_preheating": {
+        "name": "Gőzsütő felső előmelegítés",
+        "state": {
+          "finish": "Befejezés",
+          "none": "Nincs",
+          "preheating": "Előmelegítés"
+        }
+      },
+      "b2_upstair_recipe_after": {
+        "name": "Gőzsütő felső recept után"
+      },
+      "b2_upstair_recipe_code": {
+        "name": "Gőzsütő felső recept kód"
+      },
+      "b2_upstair_recipe_current_mode": {
+        "name": "Gőzsütő felső recept aktuális üzemmód"
+      },
+      "b2_upstair_recipe_current_step": {
+        "name": "Gőzsütő felső recept aktuális lépés"
+      },
+      "b2_upstair_recipe_off_type": {
+        "name": "Gőzsütő felső recept kikapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "auto": "Automatikus",
+          "error": "Hiba",
+          "local": "Helyi",
+          "wifi": "Wi-Fi"
+        }
+      },
+      "b2_upstair_recipe_on_type": {
+        "name": "Gőzsütő felső recept bekapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "local": "Helyi",
+          "order": "Időzítés"
+        }
+      },
+      "b2_upstair_recipe_total_steps": {
+        "name": "Gőzsütő felső recept összes lépés"
+      },
+      "b2_upstair_work_destination_time": {
+        "name": "Gőzsütő felső működés célidő"
+      },
+      "b2_upstair_work_func": {
+        "name": "Gőzsütő felső működési funkció"
+      },
+      "b2_upstair_work_menu": {
+        "name": "Gőzsütő felső működési menü"
+      },
+      "b2_upstair_work_remaining_time": {
+        "name": "Gőzsütő felső működés hátralévő idő"
+      },
+      "b2_upstair_work_status": {
+        "name": "Gőzsütő felső működési állapot",
+        "state": {
+          "auto": "Automatikus",
+          "drying": "Szárítás",
+          "finish": "Befejezés",
+          "order": "Időzítés",
+          "pause": "Szünet",
+          "power_off": "Kikapcsolás",
+          "standby": "Készenlét",
+          "working": "Működik"
+        }
+      },
+      "b3_disinfect_off_type": {
+        "name": "Gőzszekrény fertőtlenítés kikapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "local": "Helyi"
+        }
+      },
+      "b3_disinfect_on_type": {
+        "name": "Gőzszekrény fertőtlenítés bekapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "local": "Helyi"
+        }
+      },
+      "b3_downstair_current_temp": {
+        "name": "Gőzszekrény alsó jelenlegi hőmérséklet"
+      },
+      "b3_downstair_destination_temp": {
+        "name": "Gőzszekrény alsó célhőmérséklet"
+      },
+      "b3_downstair_destination_time": {
+        "name": "Gőzszekrény alsó célidő"
+      },
+      "b3_downstair_remaining_time": {
+        "name": "Gőzszekrény alsó hátralévő idő"
+      },
+      "b3_downstair_sensor": {
+        "name": "Gőzszekrény alsó érzékelő"
+      },
+      "b3_downstair_status": {
+        "name": "Gőzszekrény alsó állapot",
+        "state": {
+          "drying": "Szárítás",
+          "drying_pause": "Szárítás szünet",
+          "ion_drying": "Ionos szárítás",
+          "ion_drying_pause": "Ionos szárítás szünet",
+          "power_off": "Kikapcsolás",
+          "uperization": "UHT-hőkezelés",
+          "uperization_pause": "UHT-hőkezelés szünet",
+          "warm_drink": "Meleg ital",
+          "warm_drink_pause": "Meleg ital szünet"
+        }
+      },
+      "b3_thermotank_off_type": {
+        "name": "Gőzszekrény melegvíztartály kikapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "local": "Helyi"
+        }
+      },
+      "b3_thermotank_on_type": {
+        "name": "Gőzszekrény melegvíztartály bekapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "local": "Helyi"
+        }
+      },
+      "b3_upstair_current_temp": {
+        "name": "Gőzszekrény felső jelenlegi hőmérséklet"
+      },
+      "b3_upstair_destination_temp": {
+        "name": "Gőzszekrény felső célhőmérséklet"
+      },
+      "b3_upstair_destination_time": {
+        "name": "Gőzszekrény felső célidő"
+      },
+      "b3_upstair_remaining_time": {
+        "name": "Gőzszekrény felső hátralévő idő"
+      },
+      "b3_upstair_sensor": {
+        "name": "Gőzszekrény felső érzékelő"
+      },
+      "b3_upstair_status": {
+        "name": "Gőzszekrény felső állapot",
+        "state": {
+          "drying": "Szárítás",
+          "drying_pause": "Szárítás szünet",
+          "ion_drying": "Ionos szárítás",
+          "ion_drying_pause": "Ionos szárítás szünet",
+          "power_off": "Kikapcsolás",
+          "uperization": "UHT-hőkezelés",
+          "uperization_pause": "UHT-hőkezelés szünet",
+          "warm_drink": "Meleg ital",
+          "warm_drink_pause": "Meleg ital szünet"
+        }
+      },
+      "b6_tvoc_value": {
+        "name": "Páraelszívó TVOC érték",
+        "state": {
+          "excellent": "Kiváló",
+          "good": "Jó",
+          "medium": "Közepes"
+        }
+      },
+      "b6_air_duct_detection_score": {
+        "name": "Páraelszívó légcsatorna-érzékelés pontszám"
+      },
+      "b6_air_duct_detection_state": {
+        "name": "Páraelszívó légcsatorna-érzékelés állapot"
+      },
+      "b6_air_duct_detection_time": {
+        "name": "Páraelszívó légcsatorna-érzékelés idő"
+      },
+      "b6_air_duct_detection_windage": {
+        "name": "Páraelszívó légcsatorna-érzékelés légellenállás"
+      },
+      "b6_air_volume": {
+        "name": "Páraelszívó légmennyiség"
+      },
+      "b6_delay_gear_linkage_gear": {
+        "name": "Páraelszívó késleltetett fokozat összekapcsolás fokozat"
+      },
+      "b6_delay_time_value": {
+        "name": "Páraelszívó késleltetési idő értéke"
+      },
+      "b6_destination_time": {
+        "name": "Páraelszívó célidő"
+      },
+      "b6_gear": {
+        "name": "Páraelszívó fokozat"
+      },
+      "b6_gear_control_type": {
+        "name": "Páraelszívó fokozatvezérlés típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "gesture": "Kézmozdulat",
+          "linkage": "Összekapcsolás",
+          "local": "Helyi",
+          "smoke_detector": "Füstérzékelő"
+        }
+      },
+      "b6_gesture_sensitivity": {
+        "name": "Páraelszívó kézmozdulat érzékenység",
+        "state": {
+          "1": "1",
+          "2": "2",
+          "3": "3"
+        }
+      },
+      "b6_gesture_value": {
+        "name": "Páraelszívó kézmozdulat érték",
+        "state": {
+          "light": "Világítás",
+          "power": "Üzem",
+          "wind": "Szél"
+        }
+      },
+      "b6_hotclean_tips": {
+        "name": "Páraelszívó forró tisztítás tipp"
+      },
+      "b6_infrared_value": {
+        "name": "Páraelszívó infravörös érték",
+        "state": {
+          "power": "Üzem",
+          "wind": "Szél"
+        }
+      },
+      "b6_inverter_ac_frequency": {
+        "name": "Páraelszívó inverter AC frekvencia"
+      },
+      "b6_inverter_back_electromotive_force": {
+        "name": "Páraelszívó inverter ellenelektromotoros erő"
+      },
+      "b6_inverter_capacity": {
+        "name": "Páraelszívó inverter kapacitás"
+      },
+      "b6_inverter_efficiency": {
+        "name": "Páraelszívó inverter hatásfok"
+      },
+      "b6_inverter_motor_compensation_angle": {
+        "name": "Páraelszívó inverter motor kompenzációs szög"
+      },
+      "b6_inverter_motor_speed": {
+        "name": "Páraelszívó inverter motor fordulatszám"
+      },
+      "b6_inverter_q_axis_current": {
+        "name": "Páraelszívó inverter Q-tengely áram"
+      },
+      "b6_inverter_start_time": {
+        "name": "Páraelszívó inverter indítási idő"
+      },
+      "b6_inverter_temperature": {
+        "name": "Páraelszívó inverter hőmérséklet"
+      },
+      "b6_inverter_temperature_limit_sign": {
+        "name": "Páraelszívó inverter hőmérséklet-korlát jelzés"
+      },
+      "b6_inverter_voltage": {
+        "name": "Páraelszívó inverter feszültség"
+      },
+      "b6_inverter_wind_flow": {
+        "name": "Páraelszívó inverter légáram"
+      },
+      "b6_inverter_wind_presssure": {
+        "name": "Páraelszívó inverter légnyomás"
+      },
+      "b6_inverter_windage": {
+        "name": "Páraelszívó inverter légellenállás"
+      },
+      "b6_inverter_work_gear": {
+        "name": "Páraelszívó inverter működési fokozat"
+      },
+      "b6_last_hotclean_hour": {
+        "name": "Páraelszívó utolsó forró tisztítás óra"
+      },
+      "b6_light": {
+        "name": "Páraelszívó világítás"
+      },
+      "b6_light_off_type": {
+        "name": "Páraelszívó világítás kikapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "error": "Hiba",
+          "gesture": "Kézmozdulat",
+          "local": "Helyi"
+        }
+      },
+      "b6_light_on_type": {
+        "name": "Páraelszívó világítás bekapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "gesture": "Kézmozdulat",
+          "local": "Helyi"
+        }
+      },
+      "b6_lightness": {
+        "name": "Páraelszívó fényerő"
+      },
+      "b6_lock_off_type": {
+        "name": "Páraelszívó zár kikapcsolás típusa",
+        "state": {
+          "local": "Helyi"
+        }
+      },
+      "b6_lock_on_type": {
+        "name": "Páraelszívó zár bekapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "local": "Helyi"
+        }
+      },
+      "b6_power": {
+        "name": "Páraelszívó üzem",
+        "state": {
+          "delay_off": "Késleltetett kikapcsolás",
+          "off": "Ki",
+          "on": "Be"
+        }
+      },
+      "b6_power_off_type": {
+        "name": "Páraelszívó kikapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "delay": "Késleltetés",
+          "gesture": "Kézmozdulat",
+          "linkage": "Összekapcsolás",
+          "local": "Helyi"
+        }
+      },
+      "b6_power_on_type": {
+        "name": "Páraelszívó bekapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "gesture": "Kézmozdulat",
+          "linkage": "Összekapcsolás",
+          "local": "Helyi"
+        }
+      },
+      "b6_remaining_time": {
+        "name": "Páraelszívó hátralévő idő"
+      },
+      "b6_smoke_detector_value": {
+        "name": "Páraelszívó füstérzékelő érték"
+      },
+      "b6_smoke_potency": {
+        "name": "Páraelszívó füstsűrűség"
+      },
+      "b6_smoke_stove_linkage_flowin": {
+        "name": "Páraelszívó füst-főzőlap összekapcsolás beáramlás",
+        "state": {
+          "no": "Nem",
+          "yes": "Igen"
+        }
+      },
+      "b6_smoke_stove_linkage_gear": {
+        "name": "Páraelszívó füst-főzőlap összekapcsolás fokozat"
+      },
+      "b6_smoke_stove_linkage_gear_fix": {
+        "name": "Páraelszívó füst-főzőlap összekapcsolás fokozat rögzítés",
+        "state": {
+          "negative": "Negatív",
+          "positive": "Pozitív"
+        }
+      },
+      "b6_steaming": {
+        "name": "Páraelszívó gőzölés",
+        "state": {
+          "off": "Ki",
+          "on": "Be"
+        }
+      },
+      "b6_steaming_stage": {
+        "name": "Páraelszívó gőzölés szakasz"
+      },
+      "b6_wind_pressure": {
+        "name": "Páraelszívó légnyomás"
+      },
+      "b6_work_status": {
+        "name": "Páraelszívó működési állapot",
+        "state": {
+          "ai_dry_clean": "AI szárazon tisztítás",
+          "air_duct_detection": "Légcsatorna-érzékelés",
+          "check": "Ellenőrzés",
+          "clean": "Tisztítás",
+          "clean_finish": "Tisztítás kész",
+          "error": "Hiba",
+          "hotclean": "Forró tisztítás",
+          "initial": "Kezdeti",
+          "mute_gear": "Néma fokozat",
+          "power_off": "Kikapcsolás",
+          "power_off_delay": "Késleltetett kikapcsolás",
+          "standby": "Készenlét",
+          "vvvf_gear": "VVVF fokozat",
+          "working": "Működik"
+        }
+      },
+      "b7_left_current_temp": {
+        "name": "Gázfőzőlap bal jelenlegi hőmérséklet"
+      },
+      "b7_left_destination_temp": {
+        "name": "Gázfőzőlap bal célhőmérséklet"
+      },
+      "b7_left_destination_time": {
+        "name": "Gázfőzőlap bal célidő"
+      },
+      "b7_left_gear": {
+        "name": "Gázfőzőlap bal fokozat"
+      },
+      "b7_left_power_off_type": {
+        "name": "Gázfőzőlap bal kikapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "auto": "Automatikus",
+          "error": "Hiba",
+          "local": "Helyi",
+          "wifi": "Wi-Fi"
+        }
+      },
+      "b7_left_remaining_time": {
+        "name": "Gázfőzőlap bal hátralévő idő"
+      },
+      "b7_left_status": {
+        "name": "Gázfőzőlap bal állapot",
+        "state": {
+          "drying": "Szárítás",
+          "drying_pause": "Szárítás szünet",
+          "ion_drying": "Ionos szárítás",
+          "ion_drying_pause": "Ionos szárítás szünet",
+          "power_off": "Kikapcsolás",
+          "uperization": "UHT-hőkezelés",
+          "uperization_pause": "UHT-hőkezelés szünet",
+          "warm_drink": "Meleg ital",
+          "warm_drink_pause": "Meleg ital szünet"
+        }
+      },
+      "b7_left_work_time": {
+        "name": "Gázfőzőlap bal működési idő"
+      },
+      "b7_right_current_temp": {
+        "name": "Gázfőzőlap jobb jelenlegi hőmérséklet"
+      },
+      "b7_right_destination_temp": {
+        "name": "Gázfőzőlap jobb célhőmérséklet"
+      },
+      "b7_right_destination_time": {
+        "name": "Gázfőzőlap jobb célidő"
+      },
+      "b7_right_gear": {
+        "name": "Gázfőzőlap jobb fokozat"
+      },
+      "b7_right_power_off_type": {
+        "name": "Gázfőzőlap jobb kikapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "auto": "Automatikus",
+          "error": "Hiba",
+          "local": "Helyi",
+          "wifi": "Wi-Fi"
+        }
+      },
+      "b7_right_remaining_time": {
+        "name": "Gázfőzőlap jobb hátralévő idő"
+      },
+      "b7_right_status": {
+        "name": "Gázfőzőlap jobb állapot",
+        "state": {
+          "drying": "Szárítás",
+          "drying_pause": "Szárítás szünet",
+          "ion_drying": "Ionos szárítás",
+          "ion_drying_pause": "Ionos szárítás szünet",
+          "power_off": "Kikapcsolás",
+          "uperization": "UHT-hőkezelés",
+          "uperization_pause": "UHT-hőkezelés szünet",
+          "warm_drink": "Meleg ital",
+          "warm_drink_pause": "Meleg ital szünet"
+        }
+      },
+      "b7_right_work_time": {
+        "name": "Gázfőzőlap jobb működési idő"
+      },
+      "bf_cavity": {
+        "name": "Sütő sütőtér",
+        "state": {
+          "down": "Le",
+          "up": "Fel"
+        }
+      },
+      "bf_control_back": {
+        "name": "Sütő vezérlés vissza",
+        "state": {
+          "func_notsupport": "Funkció nem támogatott",
+          "status_notsupport": "Állapot nem támogatott",
+          "success": "Sikeres",
+          "value_notsupport": "Érték nem támogatott"
+        }
+      },
+      "bf_end_next": {
+        "name": "Sütő befejezés után következő"
+      },
+      "bf_fire": {
+        "name": "Sütő láng"
+      },
+      "bf_mode": {
+        "name": "Sütő üzemmód"
+      },
+      "bf_quick_btn_bake_id": {
+        "name": "Sütő gyorsgomb sütés azonosító"
+      },
+      "bf_quick_btn_bake_set": {
+        "name": "Sütő gyorsgomb sütés beállítás"
+      },
+      "bf_quick_btn_bake_time": {
+        "name": "Sütő gyorsgomb sütés idő"
+      },
+      "bf_quick_btn_microwave_id": {
+        "name": "Sütő gyorsgomb mikrohullám azonosító"
+      },
+      "bf_quick_btn_microwave_set": {
+        "name": "Sütő gyorsgomb mikrohullám beállítás"
+      },
+      "bf_quick_btn_microwave_time": {
+        "name": "Sütő gyorsgomb mikrohullám idő"
+      },
+      "bf_quick_btn_steam_id": {
+        "name": "Sütő gyorsgomb gőz azonosító"
+      },
+      "bf_quick_btn_steam_set": {
+        "name": "Sütő gyorsgomb gőz beállítás"
+      },
+      "bf_quick_btn_steam_time": {
+        "name": "Sütő gyorsgomb gőz idő"
+      },
+      "bf_recipe_code": {
+        "name": "Sütő recept kód"
+      },
+      "bf_remaining_time": {
+        "name": "Sütő hátralévő idő"
+      },
+      "bf_steam": {
+        "name": "Sütő gőz"
+      },
+      "bf_step_current": {
+        "name": "Sütő aktuális lépés"
+      },
+      "bf_step_total": {
+        "name": "Sütő összes lépés"
+      },
+      "bf_temp_down": {
+        "name": "Sütő alsó hőmérséklet"
+      },
+      "bf_temp_down_set": {
+        "name": "Sütő alsó hőmérséklet beállítás"
+      },
+      "bf_temp_probe": {
+        "name": "Sütő maghőmérő hőmérséklet"
+      },
+      "bf_temp_probe_set": {
+        "name": "Sütő maghőmérő hőmérséklet beállítás"
+      },
+      "bf_temp_up": {
+        "name": "Sütő felső hőmérséklet"
+      },
+      "bf_temp_up_set": {
+        "name": "Sütő felső hőmérséklet beállítás"
+      },
+      "bf_tips_mark": {
+        "name": "Sütő tipp jelölés",
+        "state": {
+          "apply": "Alkalmaz",
+          "change_attachments": "Tartozékcsere",
+          "door_open": "Ajtó nyitva",
+          "feed": "Adagolás",
+          "recipe_tips": "Recept tipp",
+          "stir": "Keverés"
+        }
+      },
+      "bf_weight_mount": {
+        "name": "Sütő súlymérő felszerelve"
+      },
+      "bf_weight_multiple": {
+        "name": "Sütő súly szorzó",
+        "state": {
+          "g": "G",
+          "kg": "kg",
+          "ounce": "Uncia",
+          "pound": "Font"
+        }
+      },
+      "bf_weight_unit": {
+        "name": "Sütő súly mértékegység",
+        "state": {
+          "g": "G",
+          "kg": "kg",
+          "other": "Egyéb",
+          "ounce": "Uncia",
+          "pound": "Font"
+        }
+      },
+      "bf_work_status": {
+        "name": "Sütő működési állapot",
+        "state": {
+          "after_sale": "Értékesítés utáni szerviz",
+          "check_version": "Verzió ellenőrzése",
+          "cloudmenu_setting": "Felhőmenü beállítás",
+          "demo": "Bemutató",
+          "done": "Kész",
+          "keep": "Fenntartás",
+          "love_three_seconds": "Három másodperc szeretet",
+          "open": "Nyitva",
+          "order": "Időzítés",
+          "pause": "Szünet",
+          "pause_temporarily": "Ideiglenes szünet",
+          "power_off": "Kikapcsolás",
+          "self_check": "Önellenőrzés",
+          "working": "Működik"
+        }
+      },
+      "bf_working_time": {
+        "name": "Sütő működési idő"
+      },
+      "e7_left_bottom_bridge_link": {
+        "name": "Indukció bal alsó hídkapcsolat",
+        "state": {
+          "off": "Ki",
+          "on": "Be"
+        }
+      },
+      "e7_left_bottom_destination_time": {
+        "name": "Indukció bal alsó célidő"
+      },
+      "e7_left_bottom_efficiency": {
+        "name": "Indukció bal alsó hatásfok"
+      },
+      "e7_left_bottom_gear": {
+        "name": "Indukció bal alsó fokozat"
+      },
+      "e7_left_bottom_mode": {
+        "name": "Indukció bal alsó üzemmód",
+        "state": {
+          "boiling": "Forralás",
+          "heat_preservation": "Melegen tartás",
+          "none": "Nincs",
+          "stew_soup": "Leves párolása",
+          "stir_frying": "Pirítás"
+        }
+      },
+      "e7_left_bottom_remaining_time": {
+        "name": "Indukció bal alsó hátralévő idő"
+      },
+      "e7_left_bottom_work_status": {
+        "name": "Indukció bal alsó működési állapot",
+        "state": {
+          "auto": "Automatikus",
+          "drying": "Szárítás",
+          "finish": "Befejezés",
+          "order": "Időzítés",
+          "pause": "Szünet",
+          "power_off": "Kikapcsolás",
+          "standby": "Készenlét",
+          "working": "Működik"
+        }
+      },
+      "e7_left_bottom_work_time": {
+        "name": "Indukció bal alsó működési idő"
+      },
+      "e7_left_bridge_link": {
+        "name": "Indukció bal hídkapcsolat",
+        "state": {
+          "off": "Ki",
+          "on": "Be"
+        }
+      },
+      "e7_left_destination_time": {
+        "name": "Indukció bal célidő"
+      },
+      "e7_left_efficiency": {
+        "name": "Indukció bal hatásfok"
+      },
+      "e7_left_gear": {
+        "name": "Indukció bal fokozat"
+      },
+      "e7_left_mode": {
+        "name": "Indukció bal üzemmód",
+        "state": {
+          "boiling": "Forralás",
+          "heat_preservation": "Melegen tartás",
+          "none": "Nincs",
+          "stew_soup": "Leves párolása",
+          "stir_frying": "Pirítás"
+        }
+      },
+      "e7_left_remaining_time": {
+        "name": "Indukció bal hátralévő idő"
+      },
+      "e7_left_top_bridge_link": {
+        "name": "Indukció bal felső hídkapcsolat",
+        "state": {
+          "off": "Ki",
+          "on": "Be"
+        }
+      },
+      "e7_left_top_destination_time": {
+        "name": "Indukció bal felső célidő"
+      },
+      "e7_left_top_efficiency": {
+        "name": "Indukció bal felső hatásfok"
+      },
+      "e7_left_top_gear": {
+        "name": "Indukció bal felső fokozat"
+      },
+      "e7_left_top_mode": {
+        "name": "Indukció bal felső üzemmód",
+        "state": {
+          "boiling": "Forralás",
+          "heat_preservation": "Melegen tartás",
+          "none": "Nincs",
+          "stew_soup": "Leves párolása",
+          "stir_frying": "Pirítás"
+        }
+      },
+      "e7_left_top_remaining_time": {
+        "name": "Indukció bal felső hátralévő idő"
+      },
+      "e7_left_top_work_status": {
+        "name": "Indukció bal felső működési állapot",
+        "state": {
+          "auto": "Automatikus",
+          "drying": "Szárítás",
+          "finish": "Befejezés",
+          "order": "Időzítés",
+          "pause": "Szünet",
+          "power_off": "Kikapcsolás",
+          "standby": "Készenlét",
+          "working": "Működik"
+        }
+      },
+      "e7_left_top_work_time": {
+        "name": "Indukció bal felső működési idő"
+      },
+      "e7_left_work_status": {
+        "name": "Indukció bal működési állapot",
+        "state": {
+          "auto": "Automatikus",
+          "drying": "Szárítás",
+          "finish": "Befejezés",
+          "order": "Időzítés",
+          "pause": "Szünet",
+          "power_off": "Kikapcsolás",
+          "standby": "Készenlét",
+          "working": "Működik"
+        }
+      },
+      "e7_left_work_time": {
+        "name": "Indukció bal működési idő"
+      },
+      "e7_right_bottom_bridge_link": {
+        "name": "Indukció jobb alsó hídkapcsolat",
+        "state": {
+          "off": "Ki",
+          "on": "Be"
+        }
+      },
+      "e7_right_bottom_destination_time": {
+        "name": "Indukció jobb alsó célidő"
+      },
+      "e7_right_bottom_efficiency": {
+        "name": "Indukció jobb alsó hatásfok"
+      },
+      "e7_right_bottom_gear": {
+        "name": "Indukció jobb alsó fokozat"
+      },
+      "e7_right_bottom_mode": {
+        "name": "Indukció jobb alsó üzemmód",
+        "state": {
+          "boiling": "Forralás",
+          "heat_preservation": "Melegen tartás",
+          "none": "Nincs",
+          "stew_soup": "Leves párolása",
+          "stir_frying": "Pirítás"
+        }
+      },
+      "e7_right_bottom_remaining_time": {
+        "name": "Indukció jobb alsó hátralévő idő"
+      },
+      "e7_right_bottom_work_status": {
+        "name": "Indukció jobb alsó működési állapot",
+        "state": {
+          "auto": "Automatikus",
+          "drying": "Szárítás",
+          "finish": "Befejezés",
+          "order": "Időzítés",
+          "pause": "Szünet",
+          "power_off": "Kikapcsolás",
+          "standby": "Készenlét",
+          "working": "Működik"
+        }
+      },
+      "e7_right_bottom_work_time": {
+        "name": "Indukció jobb alsó működési idő"
+      },
+      "e7_right_bridge_link": {
+        "name": "Indukció jobb hídkapcsolat",
+        "state": {
+          "off": "Ki",
+          "on": "Be"
+        }
+      },
+      "e7_right_destination_time": {
+        "name": "Indukció jobb célidő"
+      },
+      "e7_right_efficiency": {
+        "name": "Indukció jobb hatásfok"
+      },
+      "e7_right_gear": {
+        "name": "Indukció jobb fokozat"
+      },
+      "e7_right_mode": {
+        "name": "Indukció jobb üzemmód",
+        "state": {
+          "boiling": "Forralás",
+          "heat_preservation": "Melegen tartás",
+          "none": "Nincs",
+          "stew_soup": "Leves párolása",
+          "stir_frying": "Pirítás"
+        }
+      },
+      "e7_right_remaining_time": {
+        "name": "Indukció jobb hátralévő idő"
+      },
+      "e7_right_top_bridge_link": {
+        "name": "Indukció jobb felső hídkapcsolat",
+        "state": {
+          "off": "Ki",
+          "on": "Be"
+        }
+      },
+      "e7_right_top_destination_time": {
+        "name": "Indukció jobb felső célidő"
+      },
+      "e7_right_top_efficiency": {
+        "name": "Indukció jobb felső hatásfok"
+      },
+      "e7_right_top_gear": {
+        "name": "Indukció jobb felső fokozat"
+      },
+      "e7_right_top_mode": {
+        "name": "Indukció jobb felső üzemmód",
+        "state": {
+          "boiling": "Forralás",
+          "heat_preservation": "Melegen tartás",
+          "none": "Nincs",
+          "stew_soup": "Leves párolása",
+          "stir_frying": "Pirítás"
+        }
+      },
+      "e7_right_top_remaining_time": {
+        "name": "Indukció jobb felső hátralévő idő"
+      },
+      "e7_right_top_work_status": {
+        "name": "Indukció jobb felső működési állapot",
+        "state": {
+          "auto": "Automatikus",
+          "drying": "Szárítás",
+          "finish": "Befejezés",
+          "order": "Időzítés",
+          "pause": "Szünet",
+          "power_off": "Kikapcsolás",
+          "standby": "Készenlét",
+          "working": "Működik"
+        }
+      },
+      "e7_right_top_work_time": {
+        "name": "Indukció jobb felső működési idő"
+      },
+      "e7_right_work_status": {
+        "name": "Indukció jobb működési állapot",
+        "state": {
+          "auto": "Automatikus",
+          "drying": "Szárítás",
+          "finish": "Befejezés",
+          "order": "Időzítés",
+          "pause": "Szünet",
+          "power_off": "Kikapcsolás",
+          "standby": "Készenlét",
+          "working": "Működik"
+        }
+      },
+      "e7_right_work_time": {
+        "name": "Indukció jobb működési idő"
+      },
+      "electronic_version": {
+        "name": "Elektronikai verzió"
+      },
+      "error_list": {
+        "name": "Hibalista"
+      },
+      "sp_fandrying_destination_time": {
+        "name": "Edénytartó ventilátoros szárítás célidő"
+      },
+      "sp_fandrying_order_destination_time": {
+        "name": "Edénytartó ventilátoros szárítás időzítés célidő"
+      },
+      "sp_fandrying_order_remaining_time": {
+        "name": "Edénytartó ventilátoros szárítás időzítés hátralévő idő"
+      },
+      "sp_fandrying_remaining_time": {
+        "name": "Edénytartó ventilátoros szárítás hátralévő idő"
+      },
+      "sp_fandrying_setting_automode_day": {
+        "name": "Edénytartó ventilátoros szárítás automatikus üzemmód nap"
+      },
+      "sp_fandrying_setting_automode_starthour": {
+        "name": "Edénytartó ventilátoros szárítás automatikus üzemmód kezdő óra"
+      },
+      "sp_fandrying_setting_automode_startminute": {
+        "name": "Edénytartó ventilátoros szárítás automatikus üzemmód kezdő perc"
+      },
+      "sp_fandrying_status": {
+        "name": "Edénytartó ventilátoros szárítás állapot",
+        "state": {
+          "drying": "Szárítás",
+          "drying_pause": "Szárítás szünet",
+          "ion_drying": "Ionos szárítás",
+          "ion_drying_pause": "Ionos szárítás szünet",
+          "power_off": "Kikapcsolás",
+          "uperization": "UHT-hőkezelés",
+          "uperization_pause": "UHT-hőkezelés szünet",
+          "warm_drink": "Meleg ital",
+          "warm_drink_pause": "Meleg ital szünet"
+        }
+      },
+      "sp_fandrying_temperature": {
+        "name": "Edénytartó ventilátoros szárítás hőmérséklet"
+      },
+      "sp_heatingdisk_destination_time": {
+        "name": "Edénytartó melegítőlap célidő"
+      },
+      "sp_heatingdisk_order_destination_time": {
+        "name": "Edénytartó melegítőlap időzítés célidő"
+      },
+      "sp_heatingdisk_order_remaining_time": {
+        "name": "Edénytartó melegítőlap időzítés hátralévő idő"
+      },
+      "sp_heatingdisk_remaining_time": {
+        "name": "Edénytartó melegítőlap hátralévő idő"
+      },
+      "sp_heatingdisk_setting_automode_day": {
+        "name": "Edénytartó melegítőlap automatikus üzemmód nap"
+      },
+      "sp_heatingdisk_setting_automode_starthour": {
+        "name": "Edénytartó melegítőlap automatikus üzemmód kezdő óra"
+      },
+      "sp_heatingdisk_setting_automode_startminute": {
+        "name": "Edénytartó melegítőlap automatikus üzemmód kezdő perc"
+      },
+      "sp_heatingdisk_status": {
+        "name": "Edénytartó melegítőlap állapot",
+        "state": {
+          "drying": "Szárítás",
+          "drying_pause": "Szárítás szünet",
+          "ion_drying": "Ionos szárítás",
+          "ion_drying_pause": "Ionos szárítás szünet",
+          "power_off": "Kikapcsolás",
+          "uperization": "UHT-hőkezelés",
+          "uperization_pause": "UHT-hőkezelés szünet",
+          "warm_drink": "Meleg ital",
+          "warm_drink_pause": "Meleg ital szünet"
+        }
+      },
+      "sp_heatingdisk_temperature": {
+        "name": "Edénytartó melegítőlap hőmérséklet"
+      },
+      "sp_uvc_destination_time": {
+        "name": "Edénytartó UVC célidő"
+      },
+      "sp_uvc_order_destination_time": {
+        "name": "Edénytartó UVC időzítés célidő"
+      },
+      "sp_uvc_order_remaining_time": {
+        "name": "Edénytartó UVC időzítés hátralévő idő"
+      },
+      "sp_uvc_remaining_time": {
+        "name": "Edénytartó UVC hátralévő idő"
+      },
+      "sp_uvc_setting_automode_day": {
+        "name": "Edénytartó UVC automatikus üzemmód nap"
+      },
+      "sp_uvc_setting_automode_starthour": {
+        "name": "Edénytartó UVC automatikus üzemmód kezdő óra"
+      },
+      "sp_uvc_setting_automode_startminute": {
+        "name": "Edénytartó UVC automatikus üzemmód kezdő perc"
+      },
+      "sp_uvc_status": {
+        "name": "Edénytartó UVC állapot",
+        "state": {
+          "drying": "Szárítás",
+          "drying_pause": "Szárítás szünet",
+          "ion_drying": "Ionos szárítás",
+          "ion_drying_pause": "Ionos szárítás szünet",
+          "power_off": "Kikapcsolás",
+          "uperization": "UHT-hőkezelés",
+          "uperization_pause": "UHT-hőkezelés szünet",
+          "warm_drink": "Meleg ital",
+          "warm_drink_pause": "Meleg ital szünet"
+        }
+      },
+      "sp_uvc_temperature": {
+        "name": "Edénytartó UVC hőmérséklet"
+      },
+      "total_error_code": {
+        "name": "Hibakód"
+      },
+      "total_error_type": {
+        "name": "Hiba típusa"
+      },
+      "total_firewall_temp": {
+        "name": "Tűzfal hőmérséklet"
+      },
+      "total_gesture": {
+        "name": "Kézmozdulat",
+        "state": {
+          "off": "Ki",
+          "on": "Be"
+        }
+      },
+      "total_ir": {
+        "name": "IR",
+        "state": {
+          "off": "Ki",
+          "on": "Be"
+        }
+      },
+      "total_lock_off_type": {
+        "name": "Zár kikapcsolás típusa",
+        "state": {
+          "local": "Helyi"
+        }
+      },
+      "total_lock_on_type": {
+        "name": "Zár bekapcsolás típusa",
+        "state": {
+          "app": "Alkalmazás",
+          "local": "Helyi"
+        }
+      },
+      "total_shelving_unit_temp": {
+        "name": "Polctartó hőmérséklet"
+      },
+      "total_speak": {
+        "name": "Beszéd",
+        "state": {
+          "off": "Ki",
+          "on": "Be"
+        }
+      },
+      "total_tips_code": {
+        "name": "Tipp kód"
+      },
+      "total_tips_type": {
+        "name": "Tipp típusa"
+      },
+      "work_status": {
+        "name": "Munkaállapot",
+        "state": {
+          "save_power": "Energiatakarékos",
+          "standby": "Készenlét",
+          "work": "Működik",
+          "pause": "Szüneteltetve",
+          "work_finish": "Befejezve",
+          "order": "Késleltetés",
+          "pause_c": "Szüneteltetve C",
+          "three": "Három",
+          "self_inspection": "Önellenőrzés",
+          "query_version": "Verzió Lekérdezés",
+          "demo": "Demó",
+          "ramadan": "Ramadán",
+          "after_checking": "Ellenőrzés Után",
+          "wait_to_start": "Indításra Vár",
+          "ff": "Ismeretlen",
+          "cancel": "Megszakítva",
+          "end": "Befejezve",
+          "appointment": "Időzített indítás",
+          "reservation": "Előjegyzés",
+          "none": "Nincs"
+        }
+      },
+      "x9b_fire_power": {
+        "name": "Teljesítmény",
+        "state": {
+          "high_power": "Magas",
+          "medium_high_power": "Közepes-Magas",
+          "medium_power": "Közepes",
+          "medium_low_power": "Közepes-Alacsony",
+          "low_power": "Alacsony",
+          "ff": "Ismeretlen"
+        }
+      },
+      "pre_heat": {
+        "name": "Előmelegítés",
+        "state": {
+          "off": "Ki",
+          "work": "Előmelegítés",
+          "end": "Előmelegítés Kész"
+        }
+      },
+      "water_status": {
+        "name": "Vízállapot",
+        "state": {
+          "normal": "Normál",
+          "lack_box": "Hiányzó Tartály",
+          "lack_water": "Vízhiány",
+          "change_water": "Vízcsere"
+        }
+      },
+      "dissipate_heat": {
+        "name": "Hőelvezetés",
+        "state": {
+          "off": "Ki",
+          "work": "Hőelvezetés"
+        }
+      },
+      "execute": {
+        "name": "Végrehajtási Állapot",
+        "state": {
+          "ok": "OK",
+          "status_nonsupport": "Állapot Nem Támogatott",
+          "function_nonsupport": "Funkció Nem Támogatott",
+          "param_range_error": "Paraméter Tartomány Hiba"
+        }
+      },
+      "sys_time_src": {
+        "name": "Rendszeridő Forrás",
+        "state": {
+          "module": "Modul",
+          "app": "Alkalmazás",
+          "user_defined": "Felhasználó Által Megadott"
+        }
+      },
+      "cur_temperature": {
+        "name": "Jelenlegi Hőmérséklet"
+      },
+      "work_hour": {
+        "name": "Munkaóra"
+      },
+      "work_minute": {
+        "name": "Munkaperc"
+      },
+      "work_second": {
+        "name": "Munkamásodperc"
+      },
+      "panel_status": {
+        "name": "Panel állapota"
+      },
+      "cooling_capacity": {
+        "name": "Hűtési teljesítmény"
+      },
+      "cooling_cop_eer": {
+        "name": "Hűtés COP/EER"
+      },
+      "cooling_cop_eer_this_month": {
+        "name": "Hűtés COP/EER ezen a hónapon"
+      },
+      "cooling_cop_eer_this_week": {
+        "name": "Hűtés COP/EER ezen a héten"
+      },
+      "cooling_cop_eer_this_year": {
+        "name": "Hűtés COP/EER ebben az évben"
+      },
+      "cooling_cop_eer_today": {
+        "name": "Hűtés COP/EER ma"
+      },
+      "cooling_energy_consumption_this_month": {
+        "name": "Hűtés áramfogyasztás ezen a hónapon"
+      },
+      "cooling_energy_consumption_this_week": {
+        "name": "Hűtés áramfogyasztás ezen a héten"
+      },
+      "cooling_energy_consumption_this_year": {
+        "name": "Hűtés áramfogyasztás ebben az évben"
+      },
+      "cooling_energy_consumption_today": {
+        "name": "Hűtés áramfogyasztás ma"
+      },
+      "cooling_power_consumption": {
+        "name": "Hűtés elektromos teljesítményfelvétel"
+      },
+      "cooling_produced_energy_this_month": {
+        "name": "Termelt hűtési energia ezen a hónapon"
+      },
+      "cooling_produced_energy_this_week": {
+        "name": "Termelt hűtési energia ezen a héten"
+      },
+      "cooling_produced_energy_this_year": {
+        "name": "Termelt hűtési energia ebben az évben"
+      },
+      "cooling_produced_energy_today": {
+        "name": "Termelt hűtési energia ma"
+      },
+      "cooling_total_cop_eer": {
+        "name": "Hűtés összes COP/EER"
+      },
+      "cooling_total_energy_consumption": {
+        "name": "Hűtés összes áramfogyasztás"
+      },
+      "cooling_total_produced_energy": {
+        "name": "Termelt hűtési energia összesen"
+      },
+      "dhw_capacity": {
+        "name": "HMV hőteljesítmény"
+      },
+      "dhw_cop_eer": {
+        "name": "HMV COP/EER"
+      },
+      "dhw_cop_eer_this_month": {
+        "name": "HMV COP/EER ezen a hónapon"
+      },
+      "dhw_cop_eer_this_week": {
+        "name": "HMV COP/EER ezen a héten"
+      },
+      "dhw_cop_eer_this_year": {
+        "name": "HMV COP/EER ebben az évben"
+      },
+      "dhw_cop_eer_today": {
+        "name": "HMV COP/EER ma"
+      },
+      "dhw_energy_consumption_this_month": {
+        "name": "HMV áramfogyasztás ezen a hónapon"
+      },
+      "dhw_energy_consumption_this_week": {
+        "name": "HMV áramfogyasztás ezen a héten"
+      },
+      "dhw_energy_consumption_this_year": {
+        "name": "HMV áramfogyasztás ebben az évben"
+      },
+      "dhw_energy_consumption_today": {
+        "name": "HMV áramfogyasztás ma"
+      },
+      "dhw_power_consumption": {
+        "name": "HMV elektromos teljesítményfelvétel"
+      },
+      "dhw_produced_energy_this_month": {
+        "name": "Termelt HMV hőenergia ezen a hónapon"
+      },
+      "dhw_produced_energy_this_week": {
+        "name": "Termelt HMV hőenergia ezen a héten"
+      },
+      "dhw_produced_energy_this_year": {
+        "name": "Termelt HMV hőenergia ebben az évben"
+      },
+      "dhw_produced_energy_today": {
+        "name": "Termelt HMV hőenergia ma"
+      },
+      "dhw_total_cop_eer": {
+        "name": "HMV összes COP/EER"
+      },
+      "dhw_total_energy_consumption": {
+        "name": "HMV összes áramfogyasztás"
+      },
+      "dhw_total_produced_energy": {
+        "name": "Termelt HMV hőenergia összesen"
+      },
+      "heating_capacity": {
+        "name": "Fűtési hőteljesítmény"
+      },
+      "heating_cop_eer": {
+        "name": "Fűtés COP/EER"
+      },
+      "heating_cop_eer_this_month": {
+        "name": "Fűtés COP/EER ezen a hónapon"
+      },
+      "heating_cop_eer_this_week": {
+        "name": "Fűtés COP/EER ezen a héten"
+      },
+      "heating_cop_eer_this_year": {
+        "name": "Fűtés COP/EER ebben az évben"
+      },
+      "heating_cop_eer_today": {
+        "name": "Fűtés COP/EER ma"
+      },
+      "heating_energy_consumption_this_month": {
+        "name": "Fűtés áramfogyasztás ezen a hónapon"
+      },
+      "heating_energy_consumption_this_week": {
+        "name": "Fűtés áramfogyasztás ezen a héten"
+      },
+      "heating_energy_consumption_this_year": {
+        "name": "Fűtés áramfogyasztás ebben az évben"
+      },
+      "heating_energy_consumption_today": {
+        "name": "Fűtés áramfogyasztás ma"
+      },
+      "heating_power_consumption": {
+        "name": "Fűtés elektromos teljesítményfelvétel"
+      },
+      "heating_produced_energy_this_month": {
+        "name": "Termelt fűtési hőenergia ezen a hónapon"
+      },
+      "heating_produced_energy_this_week": {
+        "name": "Termelt fűtési hőenergia ezen a héten"
+      },
+      "heating_produced_energy_this_year": {
+        "name": "Termelt fűtési hőenergia ebben az évben"
+      },
+      "heating_produced_energy_today": {
+        "name": "Termelt fűtési hőenergia ma"
+      },
+      "heating_total_cop_eer": {
+        "name": "Fűtés összes COP/EER"
+      },
+      "heating_total_energy_consumption": {
+        "name": "Fűtés összes áramfogyasztás"
+      },
+      "heating_total_produced_energy": {
+        "name": "Termelt fűtési hőenergia összesen"
+      },
+      "instant_cop_eer": {
+        "name": "Pillanatnyi COP/EER"
+      },
+      "total_cop_eer": {
+        "name": "Összes COP/EER"
+      },
+      "dryer": {
+        "name": "Szárítási szint"
+      },
+      "soak_count": {
+        "name": "Áztatások száma"
+      },
+      "appointment_time": {
+        "name": "Késleltetett indításig hátralévő idő"
+      },
+      "db_last_cycle_water_consumption": {
+        "name": "Legutóbbi ciklus vízfogyasztása"
+      },
+      "power_consumption": {
+        "name": "Legutóbbi ciklus energiafogyasztása"
+      },
+      "wash_count": {
+        "name": "Mosások száma"
+      },
+      "water_state": {
+        "name": "Víztartály",
+        "state": {
+          "full": "Tele",
+          "empty": "Üres"
+        }
+      },
+      "box_state": {
+        "name": "Gőzsütő",
+        "state": {
+          "in": "Behelyezve",
+          "out": "Eltávolítva"
+        }
+      },
+      "door_state": {
+        "name": "Ajtó",
+        "state": {
+          "open": "Nyitva",
+          "close": "Zárva"
+        }
+      },
+      "f1_response_type": {
+        "name": "Válasz",
+        "state": {
+          "success": "Sikeres",
+          "fail": "Sikertelen"
+        }
+      },
+      "step_status": {
+        "name": "Lépés állapota"
+      },
+      "lid_status": {
+        "name": "Fedél állapota",
+        "state": {
+          "have_cup": "Csésze behelyezve",
+          "no_cup": "Nincs csésze"
+        }
+      },
+      "cup_status": {
+        "name": "Csésze állapota",
+        "state": {
+          "default": "Alapértelmezett",
+          "hot_cup": "Meleg csésze",
+          "cold_cup": "Hideg csésze"
+        }
+      },
+      "current_time": {
+        "name": "Aktuális idő"
+      },
+      "box1_type": {
+        "name": "1. tartály típusa"
+      },
+      "box1_status": {
+        "name": "1. tartály állapota",
+        "state": {
+          "no": "Jelen",
+          "missing": "Hiányzik"
+        }
+      },
+      "box2_type": {
+        "name": "2. tartály típusa"
+      },
+      "box2_status": {
+        "name": "2. tartály állapota",
+        "state": {
+          "no": "Jelen",
+          "missing": "Hiányzik"
+        }
+      },
+      "box3_type": {
+        "name": "3. tartály típusa"
+      },
+      "box3_status": {
+        "name": "3. tartály állapota",
+        "state": {
+          "no": "Jelen",
+          "missing": "Hiányzik"
+        }
+      },
+      "box4_type": {
+        "name": "4. tartály típusa"
+      },
+      "box4_status": {
+        "name": "4. tartály állapota",
+        "state": {
+          "no": "Jelen",
+          "missing": "Hiányzik"
+        }
+      },
+      "box5_type": {
+        "name": "5. tartály típusa"
+      },
+      "box5_status": {
+        "name": "5. tartály állapota",
+        "state": {
+          "no": "Jelen",
+          "missing": "Hiányzik"
+        }
+      },
+      "box6_type": {
+        "name": "6. tartály típusa"
+      },
+      "box6_status": {
+        "name": "6. tartály állapota",
+        "state": {
+          "no": "Jelen",
+          "missing": "Hiányzik"
+        }
+      },
+      "box7_type": {
+        "name": "7. tartály típusa"
+      },
+      "box7_status": {
+        "name": "7. tartály állapota",
+        "state": {
+          "no": "Jelen",
+          "missing": "Hiányzik"
+        }
+      },
+      "box8_type": {
+        "name": "8. tartály típusa"
+      },
+      "box8_status": {
+        "name": "8. tartály állapota",
+        "state": {
+          "no": "Jelen",
+          "missing": "Hiányzik"
+        }
+      },
+      "process_status": {
+        "name": "Folyamat állapota"
+      },
+      "time_max": {
+        "name": "Maximális idő"
+      },
+      "left_status": {
+        "name": "Bal égő: Állapot"
+      },
+      "right_status": {
+        "name": "Jobb égő: Állapot"
+      },
+      "left_gear": {
+        "name": "Bal égő: Fokozat"
+      },
+      "right_gear": {
+        "name": "Jobb égő: Fokozat"
+      },
+      "left_work_mode": {
+        "name": "Bal égő: Üzemmód"
+      },
+      "right_work_mode": {
+        "name": "Jobb égő: Üzemmód"
+      },
+      "left_temp": {
+        "name": "Bal égő: Hőmérséklet"
+      },
+      "right_temp": {
+        "name": "Jobb égő: Hőmérséklet"
+      },
+      "left_surplus_hours": {
+        "name": "Bal égő: Hátralévő idő (óra)"
+      },
+      "left_surplus_minutes": {
+        "name": "Bal égő: Hátralévő idő (perc)"
+      },
+      "right_surplus_hours": {
+        "name": "Jobb égő: Hátralévő idő (óra)"
+      },
+      "right_surplus_minutes": {
+        "name": "Jobb égő: Hátralévő idő (perc)"
+      },
+      "left_work_hours": {
+        "name": "Bal égő: Működési idő (óra)"
+      },
+      "left_work_minutes": {
+        "name": "Bal égő: Működési idő (perc)"
+      },
+      "left_work_seconds": {
+        "name": "Bal égő: Működési idő (másodperc)"
+      },
+      "right_work_hours": {
+        "name": "Jobb égő: Működési idő (óra)"
+      },
+      "right_work_minutes": {
+        "name": "Jobb égő: Működési idő (perc)"
+      },
+      "right_work_seconds": {
+        "name": "Jobb égő: Működési idő (másodperc)"
+      },
+      "tips_code": {
+        "name": "Tájékoztató kód"
+      },
+      "ambient_temperature": {
+        "name": "Környezeti hőmérséklet"
+      },
+      "compressor_level": {
+        "name": "Kompresszor fokozat"
+      },
+      "compressor_energy": {
+        "name": "Kompresszor energiája"
+      },
+      "estimated_total_energy": {
+        "name": "Becsült teljes energia"
+      },
+      "uptime": {
+        "name": "Üzemidő"
+      },
+      "defrost_time": {
+        "name": "Leolvasztási idő"
+      },
+      "aux_load_time": {
+        "name": "Segédterhelés ideje"
+      },
+      "fan_time": {
+        "name": "Ventilátor ideje"
+      },
+      "light_time": {
+        "name": "Világítás ideje"
+      },
+      "cabinet_sensor_raw": {
+        "name": "Belső érzékelő (nyers)"
+      },
+      "defrost_sensor_raw": {
+        "name": "Leolvasztás érzékelő (nyers)"
+      },
+      "ambient_sensor_raw": {
+        "name": "Környezeti érzékelő (nyers)"
+      },
+      "heat_water_level": {
+        "name": "Melegvízszint"
+      },
+      "in_temperature": {
+        "name": "Belépő víz hőmérséklete"
+      },
+      "day_water_consumption": {
+        "name": "Napi vízfogyasztás"
+      },
+      "volume": {
+        "name": "Tartály térfogata"
+      },
+      "rate": {
+        "name": "Névleges teljesítmény"
       }
     },
     "switch": {
+      "storage_mode": {
+        "name": "Gyors hűtés"
+      },
+      "freezing_mode": {
+        "name": "Gyorsfagyasztás"
+      },
+      "db_power": {
+        "name": "Mosógép bekapcsolás"
+      },
+      "dc_power": {
+        "name": "Szárítógép bekapcsolás"
+      },
+      "door_auto_open_setting": {
+        "name": "Automatikus ajtónyitás"
+      },
       "anion": {
         "name": "Anion"
+      },
+      "humidify": {
+        "name": "Párásítás"
+      },
+      "waterions": {
+        "name": "Vízionok"
+      },
+      "anophelifuge": {
+        "name": "Szúnyogriasztó"
+      },
+      "display_on_off": {
+        "name": "Kijelző"
+      },
+      "auto_power_off": {
+        "name": "Automatikus kikapcsolás"
+      },
+      "body_feeling_scan": {
+        "name": "Testérzékelés"
       },
       "aux_heating": {
         "name": "Aux Heating"
@@ -512,8 +4756,17 @@
       "breezeless": {
         "name": "Breezeless"
       },
+      "child_lock": {
+        "name": "Gyermekzár"
+      },
+      "cl_sterilization": {
+        "name": "CL sterilizálás"
+      },
       "comfort_mode": {
         "name": "Comfort Mode"
+      },
+      "degerming": {
+        "name": "Csírátlanítás"
       },
       "dhw_power": {
         "name": "DHW Power"
@@ -521,11 +4774,29 @@
       "disinfect": {
         "name": "Disinfect"
       },
+      "maintenance_reminder": {
+        "name": "Karbantartási emlékeztető"
+      },
+      "vacation_mode": {
+        "name": "Vakáció mód"
+      },
       "dry": {
-        "name": "Dry"
+        "name": "Szárítás"
+      },
+      "wet_pad_dry": {
+        "name": "Nedves betét szárítása"
+      },
+      "cold_water_single": {
+        "name": "Hideg víz egyszeri"
+      },
+      "cold_water_dot": {
+        "name": "Hideg víz pont"
       },
       "eco_mode": {
         "name": "ECO Mode"
+      },
+      "memory": {
+        "name": "Memo U"
       },
       "fast_dhw": {
         "name": "Fast DHW"
@@ -536,14 +4807,23 @@
       "frost_protect": {
         "name": "Frost Protect"
       },
+      "furnace_light": {
+        "name": "Kemence fény"
+      },
       "heating_power": {
         "name": "Heating Power"
+      },
+      "hot_wind": {
+        "name": "Forró levegő"
       },
       "indirect_wind": {
         "name": "Indirect Wind"
       },
+      "leak_water_protection": {
+        "name": "Védelem a vízszivárgás ellen"
+      },
       "light": {
-        "name": "Light"
+        "name": "Világítás"
       },
       "link_to_ac": {
         "name": "Link to AC"
@@ -564,13 +4844,25 @@
         "name": "Oscillate"
       },
       "power": {
-        "name": "Power"
+        "name": "Tápellátás"
       },
       "powerful_purify": {
         "name": "Powerful Purification"
       },
       "prompt_tone": {
         "name": "Prompt Tone"
+      },
+      "regeneration": {
+        "name": "Regenerálás"
+      },
+      "turntable": {
+        "name": "Forgótálca"
+      },
+      "water_pump": {
+        "name": "Vízszivattyú"
+      },
+      "water_way": {
+        "name": "Vízi út"
       },
       "screen_display": {
         "name": "Screen Display"
@@ -585,7 +4877,10 @@
         "name": "Silent Mode"
       },
       "sleep_mode": {
-        "name": "Sleep Mode"
+        "name": "Alvó mód"
+      },
+      "out_silent": {
+        "name": "Kültéri csendes mód"
       },
       "smart_eye": {
         "name": "Smart Eye"
@@ -596,11 +4891,23 @@
       "smelly_sensor": {
         "name": "Smelly Sensor"
       },
+      "soften": {
+        "name": "Lágyítás"
+      },
       "standby": {
         "name": "Standby"
       },
       "start": {
         "name": "Start"
+      },
+      "sterilization": {
+        "name": "Sterilizálás"
+      },
+      "dry_setting": {
+        "name": "Szárítás kapcsoló"
+      },
+      "dry_setting_7600644c": {
+        "name": "Fertőtlenítés és szárítás"
       },
       "storage": {
         "name": "Storage"
@@ -613,6 +4920,15 @@
       },
       "swing_vertical": {
         "name": "Swing Vertical"
+      },
+      "self_clean": {
+        "name": "Self Clean"
+      },
+      "ieco": {
+        "name": "iECO"
+      },
+      "sound": {
+        "name": "Sound"
       },
       "tbh": {
         "name": "TBH"
@@ -643,6 +4959,120 @@
       },
       "zone2_power": {
         "name": "Zone2 Power"
+      },
+      "boiling": {
+        "name": "Vízforralás"
+      },
+      "tea_bar_boil": {
+        "name": "Vízforraló kapcsoló"
+      },
+      "tea_bar_child_lock": {
+        "name": "Child Lock"
+      },
+      "keep_warm": {
+        "name": "Melegen tartás"
+      },
+      "tea_bar_cooling": {
+        "name": "Hűtés"
+      },
+      "screen_off": {
+        "name": "Kijelző kikapcsolása"
+      },
+      "wash": {
+        "name": "Szűrő mosás"
+      },
+      "antifreeze": {
+        "name": "Fagyvédelem"
+      },
+      "heat": {
+        "name": "Fűtés"
+      },
+      "dhw_disinfect": {
+        "name": "HMV - Fertőtlenítés"
+      },
+      "holiday_on": {
+        "name": "Üzemmód - Nyaralás"
+      },
+      "ai_voice_microphone": {
+        "name": "AI hang mikrofon"
+      },
+      "total_lock": {
+        "name": "Gyerekzár"
+      },
+      "total_power": {
+        "name": "Üzem"
+      },
+      "lock": {
+        "name": "Gyerekzár"
+      },
+      "camera": {
+        "name": "Kamera"
+      },
+      "dryer_sterilize": {
+        "name": "Többdimenziós fertőtlenítés"
+      },
+      "dryer_anti_wrinkle": {
+        "name": "Okos gyűrődésgátlás"
+      },
+      "washer_forget_free": {
+        "name": "Gondtalan ápolás"
+      },
+      "sterilize": {
+        "name": "Fertőtlenítés"
+      },
+      "baking": {
+        "name": "Melegítés"
+      },
+      "left_button": {
+        "name": "Bal gomb"
+      },
+      "middle_button": {
+        "name": "Középső gomb"
+      },
+      "right_button": {
+        "name": "Jobb gomb"
+      },
+      "show_button_name": {
+        "name": "Gomb nevének megjelenítése"
+      },
+      "close_screen_bright": {
+        "name": "Képernyő elsötétítése bezáráskor"
+      },
+      "sleep_mode_switch": {
+        "name": "Alvó mód kapcsolója"
+      },
+      "sleep_mode_mute": {
+        "name": "Némítás alvó módban"
+      },
+      "left_button_keep": {
+        "name": "Bal gomb megtartása"
+      },
+      "middle_button_keep": {
+        "name": "Középső gomb megtartása"
+      },
+      "right_button_keep": {
+        "name": "Jobb gomb megtartása"
+      },
+      "voice_control": {
+        "name": "Hangvezérlés"
+      },
+      "screen_state": {
+        "name": "Képernyő"
+      },
+      "reserve": {
+        "name": "Foglalás"
+      },
+      "b7_lock": {
+        "name": "Panelzár"
+      },
+      "eplus": {
+        "name": "Kapacitás Plusz"
+      },
+      "efficient": {
+        "name": "Intelligens energiatakarékosság"
+      },
+      "follow_me": {
+        "name": "Kövess engem"
       }
     },
     "water_heater": {
@@ -665,7 +5095,11 @@
           "refresh_interval": "Frissítési intervallum (0 azt jelenti, hogy nincs aktív frissítés)",
           "sensors": "Extra érzékelők",
           "switches": "Extra vezérlők",
-          "customize": "Személyre szabás"
+          "customize": "Személyre szabás",
+          "cloud_control": "Az eszköz vezérlése a Midea-felhőn keresztül (LAN-vezérlés nélküli eszközökhöz; minden forgalmat a Midea szerverein keresztül küld)",
+          "account": "Midea-felhőfiók (a használati statisztika érzékelőihez és a felhővezérléshez)",
+          "password": "A Midea-felhőfiók jelszava (a használati statisztika érzékelőihez és a felhővezérléshez)",
+          "server": "A fiók Midea-felhőkiszolgálója (a használati statisztika érzékelőihez és a felhővezérléshez)"
         },
         "title": "Konfigurálás"
       }

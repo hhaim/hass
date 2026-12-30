@@ -207,7 +207,7 @@ class MqttTasmotaAlarmBinarySensor(BinarySensorEntity):
             },
          )
 
-        self._sub_state = await subscription.async_subscribe_topics(
+        await subscription.async_subscribe_topics(
             self.hass,
             self._sub_state)
 
@@ -223,7 +223,7 @@ class MqttTasmotaAlarmBinarySensor(BinarySensorEntity):
          )
 
         # Subscribe to availability topic
-        self._sub_availability = await subscription.async_subscribe_topics(
+        await subscription.async_subscribe_topics(
             self.hass,
             self._sub_availability
         )
@@ -231,10 +231,10 @@ class MqttTasmotaAlarmBinarySensor(BinarySensorEntity):
 
     async def async_will_remove_from_hass(self):
         """Unsubscribe when removed."""
-        self._sub_state = await subscription.async_unsubscribe_topics(
+        self._sub_state = subscription.async_unsubscribe_topics(
             self.hass, self._sub_state
         )
-        self._sub_availability = await subscription.async_unsubscribe_topics(
+        self._sub_availability = subscription.async_unsubscribe_topics(
             self.hass, self._sub_availability
         )
 

@@ -147,7 +147,7 @@ bathroom_dehumidifier:
     
     # Optional parameters (with defaults)
     sensor_max_age_minutes: 10                  # Optional: sensor staleness check (default: 10 min)
-    notify_service: notify/telegram             # Optional: notification service for max runtime alerts
+    notify_service: script/telegram_notify             # Optional: notification service for max runtime alerts
 ```
 
 **Required Parameters:**
@@ -161,7 +161,7 @@ bathroom_dehumidifier:
 
 **Optional Parameters:**
 - `sensor_max_age_minutes`: Maximum age for sensor data (default: 10 minutes)
-- `notify_service`: Notification service for max runtime alerts (e.g., `notify/telegram`)
+- `notify_service`: Notification service for max runtime alerts (e.g., `script/telegram_notify`)
 
 ## State Transitions
 
@@ -259,7 +259,7 @@ test_humidity_switch:
     max_time_minutes: 5                    # Short for testing (5 minutes)
     cooldown_minutes: 6                    # Short cooldown for testing (6 minutes)
     enable: input_boolean.test_enable
-    notify_service: notify/telegram        # Optional: test notifications
+    notify_service: script/telegram_notify        # Optional: test notifications
 ```
 
 2. **Enable the configuration** in `apps.yaml`
@@ -383,7 +383,7 @@ my_humidity_switch:
     max_time_minutes: 120
     cooldown_minutes: 180
     enable: input_boolean.my_enable
-    notify_service: notify/telegram  # Optional
+    notify_service: script/telegram_notify  # Optional
 ```
 
 ### 2. Update Entity IDs
@@ -451,7 +451,7 @@ bathroom_dehumidifier:
     max_time_minutes: 120
     cooldown_minutes: 180
     enable: input_boolean.dehumidifier_enable
-    notify_service: notify/telegram
+    notify_service: script/telegram_notify
 ```
 
 **Benefits:**
