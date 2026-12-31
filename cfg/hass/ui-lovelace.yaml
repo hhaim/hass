@@ -274,24 +274,58 @@ views:
     cards:
       - type: entity-filter
         entities:
-            - binary_sensor.smoke_sensor_158d00024e008a
-            - binary_sensor.smoke_sensor_158d000287ae79
+            - entity: binary_sensor.smoke_sensor_158d00024e008a
+              name:
+                type: entity
+            - entity: binary_sensor.smoke_sensor_158d000287ae79
+              name:
+                type: entity
             - binary_sensor.water_leak_sensor_158d000256cd9d
-            - binary_sensor.water_leak_sensor_158d00023385f2
-            - binary_sensor.water_leak_sensor_158d000256ce72
-            - binary_sensor.water_leak_sensor_158d000256ce93
-            - binary_sensor.water_leak_sensor_158d000256cede
-            - binary_sensor.water_leak_sensor_158d00027049bb
-            - binary_sensor.motion_sensor_158d0002b48209
-            - binary_sensor.motion_sensor_158d0002b75328
-            - binary_sensor.motion_sensor_158d0002b75423
-            - binary_sensor.motion_sensor_158d0002b7d400
-            - binary_sensor.motion_sensor_158d0002b7d548
-            - binary_sensor.motion_sensor_158d0002b7f8b4
-            - binary_sensor.motion_sensor_158d0002b85a33
-            - binary_sensor.motion_sensor_158d0002c7165a
-            - binary_sensor.motion_sensor_158d000ab710b1
-            - binary_sensor.motion_sensor_158d000ab71195
+            - entity: binary_sensor.water_leak_sensor_158d00023385f2
+              name:
+                type: entity
+            - entity: binary_sensor.water_leak_sensor_158d000256ce72
+              name:
+                type: entity
+            - entity: binary_sensor.water_leak_sensor_158d000256ce93
+              name:
+                type: entity
+            - entity: binary_sensor.water_leak_sensor_158d000256cede
+              name:
+                type: entity
+            - entity: binary_sensor.water_leak_sensor_158d00027049bb
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b48209
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b75328
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b75423
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b7d400
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b7d548
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b7f8b4
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b85a33
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002c7165a
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d000ab710b1
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d000ab71195
+              name:
+                type: entity
 
         state_filter:
               - 'on'
@@ -303,24 +337,58 @@ views:
         title: graph 
         hours_to_show : 1
         entities:
-            - binary_sensor.smoke_sensor_158d00024e008a
-            - binary_sensor.smoke_sensor_158d000287ae79
+            - entity: binary_sensor.smoke_sensor_158d00024e008a
+              name:
+                type: entity
+            - entity: binary_sensor.smoke_sensor_158d000287ae79
+              name:
+                type: entity
             - binary_sensor.water_leak_sensor_158d000256cd9d
-            - binary_sensor.water_leak_sensor_158d00023385f2
-            - binary_sensor.water_leak_sensor_158d000256ce72
-            - binary_sensor.water_leak_sensor_158d000256ce93
-            - binary_sensor.water_leak_sensor_158d000256cede
-            - binary_sensor.water_leak_sensor_158d00027049bb
-            - binary_sensor.motion_sensor_158d0002b48209
-            - binary_sensor.motion_sensor_158d0002b75328
-            - binary_sensor.motion_sensor_158d0002b75423
-            - binary_sensor.motion_sensor_158d0002b7d400
-            - binary_sensor.motion_sensor_158d0002b7d548
-            - binary_sensor.motion_sensor_158d0002b7f8b4
-            - binary_sensor.motion_sensor_158d0002b85a33
-            - binary_sensor.motion_sensor_158d0002c7165a
-            - binary_sensor.motion_sensor_158d000ab710b1
-            - binary_sensor.motion_sensor_158d000ab71195
+            - entity: binary_sensor.water_leak_sensor_158d00023385f2
+              name:
+                type: entity
+            - entity: binary_sensor.water_leak_sensor_158d000256ce72
+              name:
+                type: entity
+            - entity: binary_sensor.water_leak_sensor_158d000256ce93
+              name:
+                type: entity
+            - entity: binary_sensor.water_leak_sensor_158d000256cede
+              name:
+                type: entity
+            - entity: binary_sensor.water_leak_sensor_158d00027049bb
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b48209
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b75328
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b75423
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b7d400
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b7d548
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b7f8b4
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b85a33
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002c7165a
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d000ab710b1
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d000ab71195
+              name:
+                type: entity
       
       - type: entities
         title: Alarm control 
@@ -340,25 +408,59 @@ views:
         title: all 
         show_header_toggle: true
         entities:
-            - binary_sensor.smoke_sensor_158d00024e008a
-            - binary_sensor.smoke_sensor_158d000287ae79
-            - binary_sensor.water_leak_sensor_158d00023385f2
-            - binary_sensor.water_leak_sensor_158d000256ce72
-            - binary_sensor.water_leak_sensor_158d000256ce93
-            - binary_sensor.water_leak_sensor_158d000256cede
-            - binary_sensor.water_leak_sensor_158d00027049bb
-            - binary_sensor.motion_sensor_158d0002b48209
-            - binary_sensor.motion_sensor_158d0002b75328
-            - binary_sensor.motion_sensor_158d0002b75423
-            - binary_sensor.motion_sensor_158d0002b7d400
-            - binary_sensor.motion_sensor_158d0002b7d548
-            - binary_sensor.motion_sensor_158d0002b7f8b4
-            - binary_sensor.motion_sensor_158d0002b85a33
-            - binary_sensor.motion_sensor_158d0002c7165a
-            - binary_sensor.motion_sensor_158d000ab710b1
-            - binary_sensor.motion_sensor_158d000ab71195
-            - binary_sensor.lumi_lumi_sensor_wleak_aq1
-            - binary_sensor.lumi_lumi_sensor_motion_aq2_2
+            - entity: binary_sensor.smoke_sensor_158d00024e008a
+              name:
+                type: entity
+            - entity: binary_sensor.smoke_sensor_158d000287ae79
+              name:
+                type: entity
+            - entity: binary_sensor.water_leak_sensor_158d00023385f2
+              name:
+                type: entity
+            - entity: binary_sensor.water_leak_sensor_158d000256ce72
+              name:
+                type: entity
+            - entity: binary_sensor.water_leak_sensor_158d000256ce93
+              name:
+                type: entity
+            - entity: binary_sensor.water_leak_sensor_158d000256cede
+              name:
+                type: entity
+            - entity: binary_sensor.water_leak_sensor_158d00027049bb
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b48209
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b75328
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b75423
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b7d400
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b7d548
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b7f8b4
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002b85a33
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d0002c7165a
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d000ab710b1
+              name:
+                type: entity
+            - entity: binary_sensor.motion_sensor_158d000ab71195
+              name:
+                type: entity
+            - binary_sensor.base_water_sensor1_water_leak
+            - binary_sensor.base_motion1_occupancy
 
 
   - title: Boiler
